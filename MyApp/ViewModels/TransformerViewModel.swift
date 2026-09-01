@@ -18,6 +18,20 @@ final class TransformerViewModel {
     var errorMessage: String?
     var hasCalculated: Bool = false
 
+    init() {
+#if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("transformer") {
+            transformerPowerText = "630"
+            loadPowerText = "420"
+            cosPhiText = "0.85"
+            secondaryVoltageText = "0.4"
+            ironLossText = "1.2"
+            copperLossText = "6.5"
+            calculate()
+        }
+#endif
+    }
+
     var canCalculate: Bool {
         guard let tp = parseDouble(transformerPowerText), tp > 0,
               let lp = parseDouble(loadPowerText), lp > 0,

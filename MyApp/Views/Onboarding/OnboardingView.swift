@@ -17,11 +17,18 @@ struct OnboardingView: View {
     var body: some View {
         ZStack {
             LinearGradient(
-                colors: [Color(.systemBackground), Color.accentColor.opacity(0.12)],
-                startPoint: .top,
-                endPoint: .bottom
+                colors: [AppTheme.Brand.ink, AppTheme.Brand.panel],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
             )
             .ignoresSafeArea()
+
+            Image(systemName: "bolt.fill")
+                .font(.system(size: 360, weight: .black))
+                .foregroundStyle(AppTheme.Brand.electricBlue.opacity(0.045))
+                .rotationEffect(.degrees(8))
+                .offset(x: 130, y: 80)
+                .accessibilityHidden(true)
 
             VStack(spacing: AppTheme.Spacing.large) {
                 // Skip — görünür ama baskın değil
@@ -32,7 +39,7 @@ struct OnboardingView: View {
                         onComplete()
                     }
                     .font(.footnote)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.white.opacity(0.55))
                     .opacity(isLastPage ? 0 : 1)
                 }
                 .frame(height: 20)
@@ -54,6 +61,7 @@ struct OnboardingView: View {
         .fullScreenCover(isPresented: $viewModel.showPaywall) {
             PaywallView()
         }
+        .preferredColorScheme(.dark)
     }
 
     // MARK: - Page 1: Value
@@ -93,9 +101,13 @@ struct OnboardingView: View {
         .frame(maxWidth: .infinity, minHeight: 88)
         .padding(AppTheme.Spacing.regular)
         .background(
-            category.color.opacity(0.12),
+            .white.opacity(0.08),
             in: RoundedRectangle(cornerRadius: AppTheme.CornerRadius.medium)
         )
+        .overlay {
+            RoundedRectangle(cornerRadius: AppTheme.CornerRadius.medium)
+                .stroke(category.color.opacity(0.28), lineWidth: 1)
+        }
         .accessibilityElement(children: .combine)
     }
 
@@ -118,13 +130,14 @@ struct OnboardingView: View {
 
             HStack(spacing: AppTheme.Spacing.medium) {
                 Image(systemName: "checkmark.seal.fill")
-                    .foregroundStyle(.accent)
+                    .foregroundStyle(AppTheme.Brand.amber)
                 Text(String(localized: "onboarding.tools.iecBadge"))
                     .font(.footnote.weight(.semibold))
             }
             .padding(.horizontal, AppTheme.Spacing.large)
             .padding(.vertical, AppTheme.Spacing.medium)
-            .background(.thinMaterial, in: Capsule())
+            .foregroundStyle(.white)
+            .background(.white.opacity(0.08), in: Capsule())
         }
         .frame(maxWidth: 480)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -136,12 +149,13 @@ struct OnboardingView: View {
         VStack(spacing: AppTheme.Spacing.extraLarge) {
             ZStack {
                 RoundedRectangle(cornerRadius: AppTheme.CornerRadius.large)
-                    .fill(.accent.gradient)
+                    .fill(AppTheme.Brand.amber.gradient)
                 Image(systemName: "bolt.fill")
                     .font(.system(size: 32, weight: .bold))
                     .foregroundStyle(.white)
             }
             .frame(width: 72, height: 72)
+            .shadow(color: AppTheme.Brand.amber.opacity(0.25), radius: 26, y: 12)
             .padding(.top, AppTheme.Spacing.large)
 
             pageHeader(
@@ -174,7 +188,7 @@ struct OnboardingView: View {
             }
             .padding(.horizontal, AppTheme.Spacing.regular)
             .padding(.vertical, AppTheme.Spacing.medium)
-            .background(category.color.opacity(0.12), in: Capsule())
+            .background(.white.opacity(0.08), in: Capsule())
             .foregroundStyle(category.color)
         }
         .buttonStyle(.plain)
@@ -186,12 +200,13 @@ struct OnboardingView: View {
         VStack(spacing: AppTheme.Spacing.medium) {
             Text(title)
                 .font(.title2.bold())
+                .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
                 .minimumScaleFactor(0.85)
 
             Text(subtitle)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Brand.coolText)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -209,7 +224,7 @@ struct OnboardingView: View {
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, AppTheme.Spacing.large)
-                        .background(.accent.gradient, in: RoundedRectangle(cornerRadius: AppTheme.CornerRadius.large))
+                        .background(AppTheme.Brand.electricBlue.gradient, in: RoundedRectangle(cornerRadius: AppTheme.CornerRadius.large))
                         .foregroundStyle(.white)
                 }
                 .buttonStyle(.plain)
@@ -220,7 +235,7 @@ struct OnboardingView: View {
                 } label: {
                     Text(String(localized: "onboarding.button.viewPro"))
                         .font(.subheadline.weight(.medium))
-                        .foregroundStyle(.accent)
+                        .foregroundStyle(AppTheme.Brand.amber)
                 }
                 .buttonStyle(.plain)
             } else {
@@ -233,7 +248,7 @@ struct OnboardingView: View {
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, AppTheme.Spacing.large)
-                        .background(.accent.gradient, in: RoundedRectangle(cornerRadius: AppTheme.CornerRadius.large))
+                        .background(AppTheme.Brand.electricBlue.gradient, in: RoundedRectangle(cornerRadius: AppTheme.CornerRadius.large))
                         .foregroundStyle(.white)
                 }
                 .buttonStyle(.plain)

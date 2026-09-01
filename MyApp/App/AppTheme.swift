@@ -1,6 +1,14 @@
 import SwiftUI
 
 enum AppTheme {
+    enum Brand {
+        static let ink = Color(red: 0.07, green: 0.10, blue: 0.12)
+        static let panel = Color(red: 0.10, green: 0.14, blue: 0.16)
+        static let electricBlue = Color(red: 0.10, green: 0.55, blue: 1.00)
+        static let amber = Color(red: 1.00, green: 0.66, blue: 0.16)
+        static let coolText = Color(red: 0.72, green: 0.80, blue: 0.82)
+    }
+
     enum Spacing {
         static let small: CGFloat = 4
         static let medium: CGFloat = 8

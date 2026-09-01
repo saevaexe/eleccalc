@@ -58,7 +58,8 @@ struct BreakerSelectionView: View {
 
                 CalculateButton(
                     title: String(localized: "action.calculate"),
-                    isEnabled: viewModel.canCalculate
+                    isEnabled: viewModel.canCalculate,
+                    didSucceed: { viewModel.loadCurrent != nil }
                 ) {
                     withAnimation(.spring(response: 0.5, dampingFraction: 0.8)) {
                         viewModel.calculate()
@@ -139,5 +140,17 @@ struct BreakerSelectionView: View {
                 Button(String(localized: "action.clear"), action: viewModel.clear)
             }
         }
+#if DEBUG
+        .task {
+            let arguments = ProcessInfo.processInfo.arguments
+            guard let sceneIndex = arguments.firstIndex(of: "--screenshot-scene"),
+                  arguments.indices.contains(sceneIndex + 1),
+                  arguments[sceneIndex + 1] == "breakerSelection" else { return }
+            viewModel.inputMode = .fromCurrent
+            viewModel.loadCurrentText = "125"
+            viewModel.cableAmpacityText = "160"
+            viewModel.calculate()
+        }
+#endif
     }
 }

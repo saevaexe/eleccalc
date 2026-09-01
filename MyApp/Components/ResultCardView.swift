@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct ResultCardView: View {
     let title: String
@@ -6,26 +7,69 @@ struct ResultCardView: View {
     let unit: String
     let formula: String
 
+    @State private var didCopy = false
+    @State private var copyFeedbackTrigger = 0
+
+    private var exportText: String {
+        "\(title): \(value) \(unit)\n\(formula)"
+    }
+
     var body: some View {
-        VStack(spacing: AppTheme.Spacing.regular) {
-            Text(title)
-                .font(.headline)
+        VStack(alignment: .leading, spacing: AppTheme.Spacing.regular) {
+            HStack {
+                Label(title, systemImage: "checkmark.seal.fill")
+                    .font(.subheadline.weight(.heavy))
+                    .foregroundStyle(AppTheme.Brand.electricBlue)
+                Spacer()
+                Text(unit)
+                    .font(.caption.weight(.heavy))
+                    .foregroundStyle(.secondary)
+            }
             Text(value)
-                .font(.system(size: 48, weight: .bold, design: .rounded))
+                .font(.system(size: 46, weight: .heavy, design: .rounded))
                 .foregroundStyle(.primary)
                 .contentTransition(.numericText())
-            Text(unit)
-                .font(.title3)
-                .foregroundStyle(.secondary)
             Divider()
-            Text(formula)
-                .font(.caption)
-                .foregroundStyle(.tertiary)
+            HStack(spacing: AppTheme.Spacing.medium) {
+                Image(systemName: "function")
+                    .foregroundStyle(AppTheme.Brand.amber)
+                Text(formula)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+
+            HStack(spacing: AppTheme.Spacing.regular) {
+                Button {
+                    UIPasteboard.general.string = exportText
+                    didCopy = true
+                    copyFeedbackTrigger += 1
+                    Task {
+                        try? await Task.sleep(for: .seconds(1.5))
+                        didCopy = false
+                    }
+                } label: {
+                    Label(
+                        String(localized: didCopy ? "action.copied" : "action.copy"),
+                        systemImage: didCopy ? "checkmark" : "doc.on.doc"
+                    )
+                }
+
+                ShareLink(item: exportText) {
+                    Label(String(localized: "action.share"), systemImage: "square.and.arrow.up")
+                }
+            }
+            .font(.caption.weight(.semibold))
+            .buttonStyle(.bordered)
         }
-        .padding()
+        .padding(AppTheme.Spacing.large)
         .frame(maxWidth: .infinity)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: AppTheme.CornerRadius.large))
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: AppTheme.CornerRadius.large))
+        .overlay {
+            RoundedRectangle(cornerRadius: AppTheme.CornerRadius.large)
+                .stroke(AppTheme.Brand.electricBlue.opacity(0.24), lineWidth: 1)
+        }
         .transition(.scale(scale: 0.9).combined(with: .opacity))
+        .sensoryFeedback(.success, trigger: copyFeedbackTrigger)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(title): \(value) \(unit)")
         .accessibilityHint(formula)

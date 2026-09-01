@@ -2,6 +2,8 @@ import SwiftUI
 import StoreKit
 
 struct PaywallView: View {
+    var contextCategory: CalculationCategory? = nil
+
     @Environment(SubscriptionManager.self) private var subscriptionManager
     @Environment(\.dismiss) private var dismiss
     @State private var selectedProduct: Product?
@@ -69,7 +71,7 @@ struct PaywallView: View {
             HStack(spacing: AppTheme.Spacing.regular) {
                 ZStack {
                     RoundedRectangle(cornerRadius: AppTheme.CornerRadius.large)
-                        .fill(.accent.gradient)
+                        .fill(AppTheme.Brand.amber.gradient)
                     Image(systemName: "bolt.fill")
                         .font(.title2.weight(.bold))
                         .foregroundStyle(.white)
@@ -79,25 +81,27 @@ struct PaywallView: View {
                 VStack(alignment: .leading, spacing: AppTheme.Spacing.small) {
                     Text(String(localized: "paywall.badge"))
                         .font(.caption.weight(.bold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Brand.amber)
                         .textCase(.uppercase)
 
                     Text("ElecCalc PRO")
                         .font(.title3.bold())
+                        .foregroundStyle(.white)
                 }
 
                 Spacer()
             }
 
             VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
-                Text(String(localized: "paywall.title"))
+                    Text(paywallTitle)
                     .font(.largeTitle.bold())
+                    .foregroundStyle(.white)
                     .lineLimit(3)
                     .minimumScaleFactor(0.82)
 
                 Text(String(localized: "paywall.subtitle"))
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Brand.coolText)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -110,7 +114,7 @@ struct PaywallView: View {
         .padding(20)
         .background(
             LinearGradient(
-                colors: [Color.accentColor.opacity(0.16), Color.orange.opacity(0.10)],
+                colors: [AppTheme.Brand.ink, AppTheme.Brand.panel],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             ),
@@ -118,22 +122,32 @@ struct PaywallView: View {
         )
     }
 
+    private var paywallTitle: String {
+        guard let contextCategory else {
+            return String(localized: "paywall.title")
+        }
+        return String(
+            format: String(localized: "paywall.contextTitle %@"),
+            contextCategory.title
+        )
+    }
+
     private func metricPill(_ systemImage: String, _ text: String) -> some View {
         VStack(spacing: AppTheme.Spacing.small) {
             Image(systemName: systemImage)
                 .font(.headline)
-                .foregroundStyle(.accent)
+                .foregroundStyle(AppTheme.Brand.amber)
 
             Text(text)
                 .font(.caption2.weight(.semibold))
-                .foregroundStyle(.primary)
+                .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
                 .minimumScaleFactor(0.75)
         }
         .frame(maxWidth: .infinity, minHeight: 70)
         .padding(.horizontal, AppTheme.Spacing.small)
-        .background(.background.opacity(0.72), in: RoundedRectangle(cornerRadius: AppTheme.CornerRadius.medium))
+        .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: AppTheme.CornerRadius.medium))
     }
 
     // MARK: - Features
@@ -144,10 +158,10 @@ struct PaywallView: View {
                 .font(.headline)
 
             VStack(spacing: AppTheme.Spacing.regular) {
-                featureRow("ruler.fill", String(localized: "paywall.feature1"), color: .green)
-                featureRow("bolt.horizontal.circle.fill", String(localized: "paywall.feature2"), color: .orange)
-                featureRow("shield.checkered", String(localized: "paywall.feature3"), color: .blue)
-                featureRow("tray.full.fill", String(localized: "paywall.feature4"), color: .purple)
+                featureRow("ruler.fill", String(localized: "paywall.feature1"), color: AppTheme.Brand.electricBlue)
+                featureRow("bolt.horizontal.circle.fill", String(localized: "paywall.feature2"), color: AppTheme.Brand.amber)
+                featureRow("shield.checkered", String(localized: "paywall.feature3"), color: .green)
+                featureRow("tray.full.fill", String(localized: "paywall.feature4"), color: .indigo)
             }
         }
         .padding(20)
@@ -229,7 +243,7 @@ struct PaywallView: View {
                                 .foregroundStyle(.white)
                                 .padding(.horizontal, AppTheme.Spacing.medium)
                                 .padding(.vertical, AppTheme.Spacing.small)
-                                .background(.green.gradient, in: Capsule())
+                                .background(AppTheme.Brand.amber.gradient, in: Capsule())
                         }
                     }
 
@@ -256,7 +270,7 @@ struct PaywallView: View {
                             Int64(savingsPercent)
                         ))
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(.green)
+                        .foregroundStyle(AppTheme.Brand.amber)
                     }
                 }
 
@@ -267,12 +281,12 @@ struct PaywallView: View {
             .frame(maxWidth: .infinity, minHeight: 92)
             .padding(16)
             .background(
-                isSelected ? Color.accentColor.opacity(0.12) : Color(.secondarySystemGroupedBackground),
+                isSelected ? AppTheme.Brand.electricBlue.opacity(0.10) : Color(.secondarySystemGroupedBackground),
                 in: RoundedRectangle(cornerRadius: AppTheme.CornerRadius.medium)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: AppTheme.CornerRadius.medium)
-                    .stroke(isSelected ? Color.accentColor : Color(.separator).opacity(0.35), lineWidth: isSelected ? 2 : 1)
+                    .stroke(isSelected ? AppTheme.Brand.electricBlue : Color(.separator).opacity(0.35), lineWidth: isSelected ? 2 : 1)
             )
         }
         .buttonStyle(.plain)
@@ -308,10 +322,10 @@ struct PaywallView: View {
             }
             .frame(maxWidth: .infinity)
             .padding()
-            .background(.accent.gradient)
+            .background(AppTheme.Brand.electricBlue.gradient)
             .foregroundStyle(.white)
             .clipShape(RoundedRectangle(cornerRadius: AppTheme.CornerRadius.medium))
-            .shadow(color: Color.accentColor.opacity(0.26), radius: 14, y: 8)
+            .shadow(color: AppTheme.Brand.electricBlue.opacity(0.24), radius: 14, y: 8)
         }
         .disabled(subscriptionManager.products.isEmpty || isPurchasing)
         .opacity(subscriptionManager.products.isEmpty ? 0.6 : 1.0)

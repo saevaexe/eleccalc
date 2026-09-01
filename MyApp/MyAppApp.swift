@@ -68,8 +68,11 @@ struct MyAppApp: App {
 private enum ScreenshotScene: String {
     case home
     case cableSection
+    case voltageDrop
     case transformer
+    case breakerSelection
     case history
+    case settings
     case paywall
 
     static var current: ScreenshotScene? {
@@ -97,10 +100,16 @@ private struct ScreenshotRootView: View {
                 ContentView(pendingCategory: $pendingCategory)
             case .cableSection:
                 ContentView(pendingCategory: $pendingCategory, initialPath: [.cableSection])
+            case .voltageDrop:
+                ContentView(pendingCategory: $pendingCategory, initialPath: [.voltageDrop])
             case .transformer:
                 ContentView(pendingCategory: $pendingCategory, initialPath: [.transformer])
+            case .breakerSelection:
+                ContentView(pendingCategory: $pendingCategory, initialPath: [.breakerSelection])
             case .history:
                 ContentView(pendingCategory: $pendingCategory, initialTab: 1)
+            case .settings:
+                ContentView(pendingCategory: $pendingCategory, initialTab: 2)
             case .paywall:
                 ScreenshotPaywallView()
             }
@@ -112,7 +121,7 @@ private struct ScreenshotRootView: View {
 
     private func seedModelContext() {
         try? modelContext.delete(model: CalculationRecord.self)
-        guard scene == .history else { return }
+        guard scene == .history || scene == .home else { return }
 
         let rows: [(CalculationCategory, String, String)] = [
             (.cableSection, "I=125A, L=42m, Cu", "35 mm²"),
@@ -142,11 +151,8 @@ private struct ScreenshotPaywallView: View {
                 VStack(spacing: 20) {
                     headerSection
                     featuresSection
-                    planSection
+                    proValueSection
                     purchaseButton
-                    restoreButton
-                    legalLinks
-                    subscriptionDisclosure
                 }
                 .padding()
                 .frame(maxWidth: 600)
@@ -161,7 +167,7 @@ private struct ScreenshotPaywallView: View {
             HStack(spacing: AppTheme.Spacing.regular) {
                 ZStack {
                     RoundedRectangle(cornerRadius: AppTheme.CornerRadius.large)
-                        .fill(.accent.gradient)
+                        .fill(AppTheme.Brand.amber.gradient)
                     Image(systemName: "bolt.fill")
                         .font(.title2.weight(.bold))
                         .foregroundStyle(.white)
@@ -171,10 +177,11 @@ private struct ScreenshotPaywallView: View {
                 VStack(alignment: .leading, spacing: AppTheme.Spacing.small) {
                     Text(String(localized: "paywall.badge"))
                         .font(.caption.weight(.bold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(AppTheme.Brand.amber)
                         .textCase(.uppercase)
                     Text("ElecCalc PRO")
                         .font(.title3.bold())
+                        .foregroundStyle(.white)
                 }
 
                 Spacer()
@@ -182,18 +189,19 @@ private struct ScreenshotPaywallView: View {
 
             Text(String(localized: "paywall.title"))
                 .font(.largeTitle.bold())
+                .foregroundStyle(.white)
                 .lineLimit(3)
                 .minimumScaleFactor(0.82)
 
             Text(String(localized: "paywall.subtitle"))
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Brand.coolText)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(20)
         .background(
             LinearGradient(
-                colors: [Color.accentColor.opacity(0.16), Color.orange.opacity(0.10)],
+                colors: [AppTheme.Brand.ink, AppTheme.Brand.panel],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             ),
@@ -207,10 +215,10 @@ private struct ScreenshotPaywallView: View {
                 .font(.headline)
 
             VStack(spacing: AppTheme.Spacing.regular) {
-                featureRow("ruler.fill", String(localized: "paywall.feature1"), color: .green)
-                featureRow("bolt.horizontal.circle.fill", String(localized: "paywall.feature2"), color: .orange)
-                featureRow("shield.checkered", String(localized: "paywall.feature3"), color: .blue)
-                featureRow("tray.full.fill", String(localized: "paywall.feature4"), color: .purple)
+                featureRow("ruler.fill", String(localized: "paywall.feature1"), color: AppTheme.Brand.electricBlue)
+                featureRow("bolt.horizontal.circle.fill", String(localized: "paywall.feature2"), color: AppTheme.Brand.amber)
+                featureRow("shield.checkered", String(localized: "paywall.feature3"), color: .green)
+                featureRow("tray.full.fill", String(localized: "paywall.feature4"), color: .indigo)
             }
         }
         .padding(20)
@@ -233,124 +241,46 @@ private struct ScreenshotPaywallView: View {
         }
     }
 
-    private var planSection: some View {
-        VStack(spacing: AppTheme.Spacing.regular) {
-            planCard(
-                title: String(localized: "paywall.yearly"),
-                subtitle: String(localized: "paywall.plan.yearlySubtitle"),
-                price: "$29.99",
-                period: String(localized: "paywall.perYear"),
-                isSelected: true,
-                badge: String(localized: "paywall.bestValue")
-            )
-            planCard(
-                title: String(localized: "paywall.monthly"),
-                subtitle: String(localized: "paywall.plan.monthlySubtitle"),
-                price: "$4.99",
-                period: String(localized: "paywall.perMonth"),
-                isSelected: false,
-                badge: nil
-            )
-        }
-    }
-
-    private func planCard(
-        title: String,
-        subtitle: String,
-        price: String,
-        period: String,
-        isSelected: Bool,
-        badge: String?
-    ) -> some View {
+    private var proValueSection: some View {
         HStack(spacing: AppTheme.Spacing.regular) {
+            Image(systemName: "checkmark.seal.fill")
+                .font(.title2)
+                .foregroundStyle(AppTheme.Brand.electricBlue)
+
             VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
-                HStack(spacing: AppTheme.Spacing.medium) {
-                    Text(title)
-                        .font(.headline)
-                    if let badge {
-                        Text(badge)
-                            .font(.caption2.weight(.bold))
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, AppTheme.Spacing.medium)
-                            .padding(.vertical, AppTheme.Spacing.small)
-                            .background(.green.gradient, in: Capsule())
-                    }
-                }
-                Text(subtitle)
+                Text(String(localized: "paywall.bestValue"))
+                    .font(.headline)
+                Text(String(localized: "paywall.subtitle"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.leading)
             }
 
-            Spacer(minLength: AppTheme.Spacing.regular)
-
-            VStack(alignment: .trailing, spacing: AppTheme.Spacing.small) {
-                Text(price)
-                    .font(.title3.bold())
-                    .monospacedDigit()
-                Text(period)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-            }
-
-            Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                .font(.title3)
-                .foregroundStyle(isSelected ? Color.accentColor : .secondary.opacity(0.45))
+            Spacer(minLength: 0)
         }
-        .frame(maxWidth: .infinity, minHeight: 92)
+        .frame(maxWidth: .infinity, minHeight: 86)
         .padding(16)
         .background(
-            isSelected ? Color.accentColor.opacity(0.12) : Color(.secondarySystemGroupedBackground),
+            AppTheme.Brand.electricBlue.opacity(0.10),
             in: RoundedRectangle(cornerRadius: AppTheme.CornerRadius.medium)
         )
         .overlay(
             RoundedRectangle(cornerRadius: AppTheme.CornerRadius.medium)
-                .stroke(isSelected ? Color.accentColor : Color(.separator).opacity(0.35), lineWidth: isSelected ? 2 : 1)
+                .stroke(AppTheme.Brand.electricBlue, lineWidth: 2)
         )
     }
 
     private var purchaseButton: some View {
-        VStack(spacing: AppTheme.Spacing.small) {
-            Text(String(localized: "paywall.startTrial"))
-                .font(.headline)
-            Text(String(format: String(localized: "paywall.trialAfterIntro.yearly %@"), "$29.99"))
-                .font(.caption)
-                .foregroundStyle(.white.opacity(0.92))
-                .multilineTextAlignment(.center)
-        }
+        Text(String(localized: "paywall.subscribe"))
+            .font(.headline)
         .frame(maxWidth: .infinity)
         .padding()
-        .background(.accent.gradient)
+        .background(AppTheme.Brand.electricBlue.gradient)
         .foregroundStyle(.white)
         .clipShape(RoundedRectangle(cornerRadius: AppTheme.CornerRadius.medium))
-        .shadow(color: Color.accentColor.opacity(0.26), radius: 14, y: 8)
+        .shadow(color: AppTheme.Brand.electricBlue.opacity(0.24), radius: 14, y: 8)
     }
 
-    private var restoreButton: some View {
-        Text(String(localized: "paywall.restore"))
-            .font(.footnote)
-            .foregroundStyle(.accent)
-    }
-
-    private var legalLinks: some View {
-        HStack(spacing: AppTheme.Spacing.large) {
-            Text(String(localized: "paywall.termsOfUse"))
-            Text("·").foregroundStyle(.secondary)
-            Text(String(localized: "paywall.privacyPolicy"))
-        }
-        .font(.caption)
-        .foregroundStyle(.secondary)
-        .padding(.bottom, AppTheme.Spacing.regular)
-    }
-
-    private var subscriptionDisclosure: some View {
-        Text(String(localized: "paywall.disclosure"))
-            .font(.caption2)
-            .foregroundStyle(.secondary.opacity(0.75))
-            .multilineTextAlignment(.center)
-            .lineSpacing(1)
-            .padding(.horizontal)
-    }
 }
 #endif
 

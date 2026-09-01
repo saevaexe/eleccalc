@@ -14,6 +14,19 @@ final class VoltageDropViewModel {
     var voltageDropPercent: Double?
     var hasCalculated: Bool = false
 
+    init() {
+#if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("voltageDrop") {
+            currentText = "80"
+            lengthText = "65"
+            crossSectionText = "35"
+            voltageText = "400"
+            phaseConfig = .threePhase
+            calculate()
+        }
+#endif
+    }
+
     var canCalculate: Bool {
         parseDouble(currentText) != nil &&
         parseDouble(lengthText) != nil &&

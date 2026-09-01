@@ -7,7 +7,9 @@ struct ContentView: View {
     @Environment(SubscriptionManager.self) private var subscriptionManager
     @State private var selectedTab = 0
     @State private var path: [CalculationCategory] = []
+    @State private var historyPath: [CalculationCategory] = []
     @State private var showPaywall = false
+    @State private var paywallCategory: CalculationCategory?
 
     init(
         pendingCategory: Binding<CalculationCategory?>,
@@ -34,8 +36,13 @@ struct ContentView: View {
             }
             .tag(0)
 
-            NavigationStack {
-                HistoryListView()
+            NavigationStack(path: $historyPath) {
+                HistoryListView { category in
+                    openFromHistory(category)
+                }
+                .navigationDestination(for: CalculationCategory.self) { category in
+                    destinationView(for: category)
+                }
             }
             .tabItem {
                 Label(String(localized: "tab.history"), systemImage: "clock.arrow.circlepath")
@@ -61,16 +68,26 @@ struct ContentView: View {
             open(category)
         }
         .fullScreenCover(isPresented: $showPaywall) {
-            PaywallView()
+            PaywallView(contextCategory: paywallCategory)
         }
     }
 
     private func open(_ category: CalculationCategory) {
         selectedTab = 0
         if category.isPremium && !subscriptionManager.hasFullAccess {
+            paywallCategory = category
             showPaywall = true
         } else {
             path = [category]
+        }
+    }
+
+    private func openFromHistory(_ category: CalculationCategory) {
+        if category.isPremium && !subscriptionManager.hasFullAccess {
+            paywallCategory = category
+            showPaywall = true
+        } else {
+            historyPath.append(category)
         }
     }
 

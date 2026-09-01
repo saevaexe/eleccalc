@@ -30,7 +30,8 @@ struct CompensationView: View {
 
                 CalculateButton(
                     title: String(localized: "action.calculate"),
-                    isEnabled: viewModel.canCalculate
+                    isEnabled: viewModel.canCalculate,
+                    didSucceed: { viewModel.requiredKVAR != nil }
                 ) {
                     withAnimation(.spring(response: 0.5, dampingFraction: 0.8)) {
                         viewModel.calculate()

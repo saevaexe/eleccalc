@@ -9,36 +9,49 @@ struct CategoryCardView: View {
     @State private var isAppearing = false
 
     var body: some View {
-        VStack(spacing: AppTheme.Spacing.regular) {
+        HStack(spacing: AppTheme.Spacing.regular) {
             Image(systemName: category.iconName)
-                .font(.system(size: 32))
+                .font(.system(size: 17, weight: .bold))
                 .foregroundStyle(category.color)
-            Text(category.title)
-                .font(.headline)
-                .multilineTextAlignment(.center)
-            Text(category.subtitle)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .lineLimit(2)
-        }
-        .frame(maxWidth: .infinity, minHeight: 140)
-        .padding()
-        .background(
-            category.color.opacity(colorScheme == .dark ? 0.15 : 0.1),
-            in: RoundedRectangle(cornerRadius: AppTheme.CornerRadius.large)
-        )
-        .overlay(alignment: .topTrailing) {
+                .frame(width: 38, height: 38)
+                .background(category.color.opacity(colorScheme == .dark ? 0.20 : 0.12), in: RoundedRectangle(cornerRadius: AppTheme.CornerRadius.small))
+
+            VStack(alignment: .leading, spacing: AppTheme.Spacing.small) {
+                Text(category.title)
+                    .font(.subheadline.weight(.heavy))
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.78)
+
+                Text(category.subtitle)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.72)
+            }
+
+            Spacer(minLength: AppTheme.Spacing.medium)
+
             if showProBadge {
                 ProBadgeView()
-                    .padding(8)
+            } else {
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.heavy))
+                    .foregroundStyle(.tertiary)
             }
         }
-        .opacity(showProBadge ? 0.75 : 1.0)
-        .scaleEffect(isAppearing ? 1.0 : 0.92)
+        .frame(minHeight: 66)
+        .padding(.horizontal, AppTheme.Spacing.regular)
+        .padding(.vertical, AppTheme.Spacing.medium)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: AppTheme.CornerRadius.medium))
+        .overlay {
+            RoundedRectangle(cornerRadius: AppTheme.CornerRadius.medium)
+                .stroke(Color(.separator).opacity(0.28), lineWidth: 1)
+        }
+        .scaleEffect(isAppearing ? 1.0 : 0.96)
         .opacity(isAppearing ? 1.0 : 0)
         .onAppear {
-            withAnimation(.spring(response: 0.4, dampingFraction: 0.75).delay(animationDelay)) {
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.82).delay(animationDelay)) {
                 isAppearing = true
             }
         }

@@ -14,6 +14,19 @@ final class CableSectionViewModel {
     var recommendedSection: Double?
     var hasCalculated: Bool = false
 
+    init() {
+#if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("cableSection") {
+            currentText = "125"
+            lengthText = "42"
+            voltageText = "400"
+            maxDropPercentText = "3"
+            phaseConfig = .threePhase
+            calculate()
+        }
+#endif
+    }
+
     var canCalculate: Bool {
         guard let i = parseDouble(currentText), i > 0,
               let l = parseDouble(lengthText), l > 0,

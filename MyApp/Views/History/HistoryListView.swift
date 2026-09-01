@@ -2,6 +2,8 @@ import SwiftUI
 import SwiftData
 
 struct HistoryListView: View {
+    var onOpenCategory: (CalculationCategory) -> Void = { _ in }
+
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \CalculationRecord.timestamp, order: .reverse) private var records: [CalculationRecord]
     @State private var viewModel = HistoryViewModel()
@@ -16,14 +18,15 @@ struct HistoryListView: View {
                     description: Text(String(localized: "history.emptyDescription"))
                 )
             } else {
-                VStack(spacing: 0) {
+                VStack(spacing: AppTheme.Spacing.regular) {
                     Picker(String(localized: "history.filter"), selection: $viewModel.filter) {
                         ForEach(HistoryFilter.allCases, id: \.self) { filter in
                             Text(filter.title).tag(filter)
                         }
                     }
                     .pickerStyle(.segmented)
-                    .padding()
+                    .padding(.horizontal, AppTheme.Spacing.large)
+                    .padding(.top, AppTheme.Spacing.large)
 
                     let filtered = viewModel.filteredRecords(records)
                     if filtered.isEmpty {
@@ -35,9 +38,14 @@ struct HistoryListView: View {
                     } else {
                         List {
                             ForEach(filtered, id: \.persistentModelID) { record in
-                                HistoryRowView(record: record) {
-                                    viewModel.toggleFavorite(record)
-                                }
+                                HistoryRowView(
+                                    record: record,
+                                    onToggleFavorite: { viewModel.toggleFavorite(record) },
+                                    onOpen: {
+                                        guard let category = record.calculationCategory else { return }
+                                        onOpenCategory(category)
+                                    }
+                                )
                             }
                             .onDelete { indexSet in
                                 let filteredList = filtered
@@ -45,11 +53,17 @@ struct HistoryListView: View {
                                     viewModel.deleteRecord(filteredList[index], modelContext: modelContext)
                                 }
                             }
+                            .listRowSeparator(.hidden)
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
                         }
+                        .listStyle(.plain)
+                        .scrollContentBackground(.hidden)
                     }
                 }
             }
         }
+        .background(Color(.systemGroupedBackground))
         .navigationTitle(String(localized: "tab.history"))
         .toolbar {
             if !records.isEmpty {

@@ -63,14 +63,14 @@ _Not: başlık/altbaşlıkta geçen kelimeler tekrarlanmadı; literal çeviri de
 ## What's New / Release Notes
 | Locale | Value |
 |---|---|
-| en-US | Improved onboarding, clearer calculation assumptions, updated IEC-based tables, and paywall refinements. |
-| tr | Onboarding iyileştirildi, hesaplama varsayımları netleştirildi, IEC tabanlı tablolar ve paywall düzenlendi. |
-| de-DE | Verbessertes Onboarding, klarere Berechnungsannahmen, aktualisierte IEC-Tabellen und optimierte Paywall. |
-| es-ES | Onboarding mejorado, supuestos de cálculo más claros, tablas IEC actualizadas y ajustes del paywall. |
-| fr-FR | Onboarding amélioré, hypothèses de calcul plus claires, tableaux IEC mis à jour et ajustements du paywall. |
-| it | Onboarding migliorato, ipotesi di calcolo più chiare, tabelle IEC aggiornate e ottimizzazioni del paywall. |
-| ja | オンボーディング、計算前提の表示、IECベースの表、ペイウォールまわりを改善しました。 |
-| pt-BR | Onboarding melhorado, premissas de cálculo mais claras, tabelas IEC atualizadas e ajustes no paywall. |
+| en-US | Redesigned home and calculation flows, refreshed onboarding, and modernized History, Pro, and Settings screens. This update also improves stability and readability throughout the app. |
+| tr | Ana ekran ve hesaplama akışları yenilendi; onboarding, Geçmiş, Pro ve Ayarlar ekranları modernleştirildi. Uygulama genelinde kararlılık ve okunabilirlik iyileştirildi. |
+| de-DE | Neu gestaltete Startseite und Berechnungsabläufe, überarbeitetes Onboarding sowie modernisierte Verlaufs-, Pro- und Einstellungsansichten. Zusätzlich wurden Stabilität und Lesbarkeit verbessert. |
+| es-ES | Rediseñamos la pantalla de inicio y los flujos de cálculo, renovamos el onboarding y modernizamos Historial, Pro y Ajustes. También mejoramos la estabilidad y la legibilidad. |
+| fr-FR | Nouvel accueil et parcours de calcul repensés, onboarding actualisé, et écrans Historique, Pro et Réglages modernisés. Cette version améliore aussi la stabilité et la lisibilité. |
+| it | Home e flussi di calcolo ridisegnati, onboarding rinnovato e schermate Cronologia, Pro e Impostazioni modernizzate. Migliorate anche stabilità e leggibilità. |
+| ja | ホーム画面と計算フローを刷新し、オンボーディング、履歴、Pro、設定画面をより見やすく改善しました。アプリ全体の安定性と読みやすさも向上しています。 |
+| pt-BR | Redesenhamos a tela inicial e os fluxos de cálculo, renovamos o onboarding e modernizamos Histórico, Pro e Ajustes. Também melhoramos a estabilidade e a legibilidade. |
 
 ## Description (4000 max)
 Full localized descriptions live one-file-per-locale in the fastlane tree — **not duplicated here** to avoid drift:
