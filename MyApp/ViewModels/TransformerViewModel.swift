@@ -70,7 +70,7 @@ final class TransformerViewModel {
             category: .transformer,
             title: String(localized: "category.transformer"),
             inputSummary: "S = \(transformerPowerText) kVA, P = \(loadPowerText) kW",
-            resultSummary: String(localized: "result.loadingRate") + " = \(rate.formatted2)%"
+            resultSummary: String(localized: "result.loadingRate") + " = \(rate.formattedPercent())"
         )
         modelContext.insert(record)
     }

@@ -28,6 +28,14 @@ final class VoltageDropEngineTests: XCTestCase {
         XCTAssertEqual(VoltageDropEngine.voltageDropPercent(voltageDrop: 6.9, systemVoltage: 230.0), 3.0, accuracy: 1e-6)
     }
 
+    func testPercentFormattingRespectsLocalePlacement() {
+        let value = 1.351
+
+        XCTAssertEqual(value.formattedPercent(locale: Locale(identifier: "tr_TR")), "%1,351")
+        XCTAssertEqual(value.formattedPercent(locale: Locale(identifier: "de_DE")), "1,351 %")
+        XCTAssertEqual(value.formattedPercent(locale: Locale(identifier: "en_US")), "1.351%")
+    }
+
     func testMaxLength() {
         // L_max = (ΔV_max × S) / (k × ρ × I) = (6.9 × 6) / (2 × 0.0210 × 20) = 49.2857 m
         let result = VoltageDropEngine.maxLength(

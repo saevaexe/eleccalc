@@ -57,7 +57,7 @@ final class VoltageDropViewModel {
             category: .voltageDrop,
             title: String(localized: "category.voltageDrop"),
             inputSummary: "I=\(currentText)A, L=\(lengthText)m, S=\(crossSectionText)mm²",
-            resultSummary: "ΔV = \(drop.formatted2) V (%\(percent.formatted2))"
+            resultSummary: "ΔV = \(drop.formatted2) V (\(percent.formattedPercent()))"
         )
         modelContext.insert(record)
     }

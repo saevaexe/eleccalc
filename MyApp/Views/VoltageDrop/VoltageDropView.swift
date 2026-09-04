@@ -52,7 +52,7 @@ struct VoltageDropView: View {
                             Text(String(localized: "result.dropPercent"))
                                 .font(.headline)
                             Spacer()
-                            Text("\(percent.formatted2) %")
+                            Text(percent.formattedPercent())
                                 .font(.title2.bold())
                                 .foregroundStyle(percent > 5 ? .red : percent > 3 ? .orange : .green)
                         }

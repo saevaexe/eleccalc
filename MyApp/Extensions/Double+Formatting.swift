@@ -19,4 +19,14 @@ extension Double {
         }
         return formatted2
     }
+
+    /// Formats a value expressed in percentage points using the active locale.
+    /// For example, `1.351` becomes `%1,351` in Turkish and `1,351 %` in German.
+    func formattedPercent(locale: Locale = .current) -> String {
+        (self / 100).formatted(
+            .percent
+                .locale(locale)
+                .precision(.fractionLength(0...4))
+        )
+    }
 }

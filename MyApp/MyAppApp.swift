@@ -125,8 +125,8 @@ private struct ScreenshotRootView: View {
 
         let rows: [(CalculationCategory, String, String)] = [
             (.cableSection, "I=125A, L=42m, Cu", "35 mm²"),
-            (.transformer, "S=630 kVA, P=420 kW", "\(String(localized: "result.loadingRate")) = 78.43%"),
-            (.voltageDrop, "I=80A, L=65m", "2.37%"),
+            (.transformer, "S=630 kVA, P=420 kW", "\(String(localized: "result.loadingRate")) = \(78.43.formattedPercent())"),
+            (.voltageDrop, "I=80A, L=65m", 2.37.formattedPercent()),
         ]
 
         for (index, row) in rows.enumerated() {
