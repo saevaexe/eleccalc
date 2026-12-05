@@ -136,6 +136,25 @@ struct CableAmpacityEngine {
         12: 0.45, 14: 0.43, 16: 0.41, 18: 0.39, 20: 0.38
     ]
 
+    // IEC 60364-5-52, Table B.52.19 A: multicore cables in touching single-way ducts.
+    private static let touchingBuriedDuctFactors: [Double] = [
+        1.00, 0.85, 0.75, 0.70, 0.65, 0.60, 0.57, 0.54, 0.52, 0.49,
+        0.47, 0.45, 0.44, 0.42, 0.41, 0.39, 0.38, 0.37, 0.35, 0.34
+    ]
+
+    static let sizingTemperatureRange = 10...60
+    static let sizingCircuitRange = 1...20
+
+    static func sizingGroupingFactor(circuitCount: Int, method: InstallMethod) -> Double? {
+        guard sizingCircuitRange.contains(circuitCount) else { return nil }
+        if method == .underground {
+            return touchingBuriedDuctFactors[circuitCount - 1]
+        }
+        // Table B.52.17, row 1. Use the next tabulated count for intermediate groups.
+        let tabulatedCount = [1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 16, 20].first { $0 >= circuitCount }
+        return tabulatedCount.flatMap { groupFactors[$0] }
+    }
+
     // MARK: - Hesaplama fonksiyonları
 
     static func baseAmpacity(crossSection: Double, material: ConductorMaterial, insulation: InsulationType, method: InstallMethod) -> Double? {

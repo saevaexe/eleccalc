@@ -57,7 +57,6 @@ final class UnitConverterViewModel {
     }
 
     private func parseDouble(_ text: String) -> Double? {
-        let cleaned = text.replacingOccurrences(of: ",", with: ".")
-        return Double(cleaned)
+        Double(localizedInput: text)
     }
 }

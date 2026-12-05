@@ -34,3 +34,106 @@ final class CableSectionEngineTests: XCTestCase {
         XCTAssertNil(CableSectionEngine.recommendedSection(minimumSection: 301.0))
     }
 }
+
+final class CableSizingTests: XCTestCase {
+
+    private func size(
+        _ current: Double, length: Double, voltage: Double = 400, drop: Double = 3,
+        phase: PhaseConfiguration = .threePhase, material: ConductorMaterial = .copper,
+        insulation: InsulationType = .xlpe, method: InstallMethod = .air,
+        temp: Int = 30, circuits: Int = 1
+    ) -> CableSizingResult? {
+        CableSectionEngine.size(
+            current: current, length: length, voltage: voltage, maxDropPercent: drop,
+            material: material, phaseConfig: phase, insulation: insulation, method: method,
+            ambientTemp: temp, circuitCount: circuits
+        )
+    }
+
+    func testShortHighCurrentRunIsGovernedByAmpacity() {
+        // 100 A, 5 m: gerilim düşümü 1,5 mm² yeter, ama Cu XLPE havada 16 mm² = 100 A gerekir
+        let r = size(100, length: 5)
+        XCTAssertEqual(r?.parallelCount, 1)
+        XCTAssertEqual(r?.section, 16)
+        XCTAssertEqual(r?.governedBy, .ampacity)
+        XCTAssertEqual(r?.correctedAmpacity ?? 0, 100, accuracy: 1e-9)
+    }
+
+    func testLongLowCurrentRunIsGovernedByVoltageDrop() {
+        // 16 A, 1 faz 230 V, 60 m, %3: asgari 0,0210·60·16·2 / 6,9 ≈ 5,84 → 6 mm² (taşıma 2,5 mm² yeterdi)
+        let r = size(16, length: 60, voltage: 230, phase: .singlePhase)
+        XCTAssertEqual(r?.section, 6)
+        XCTAssertEqual(r?.governedBy, .voltageDrop)
+        XCTAssertLessThanOrEqual(r?.voltageDropPercent ?? 100, 3)
+    }
+
+    func testGroupingWithOtherCircuits() {
+        // 3 devre → kG 0,70; 100 A için taban ≥ 142,9 A → 35 mm² (158 A)
+        let r = size(100, length: 5, circuits: 3)
+        XCTAssertEqual(r?.section, 35)
+        XCTAssertEqual(r?.groupFactor ?? 0, 0.70, accuracy: 1e-9)
+    }
+
+    func testCustomerCase2MVAAt400V() {
+        // 2 MVA, 400 V → 2886,75 A; 30 m, %2, Cu XLPE havada.
+        // Paralel kablolar birbirini gruplar: n = 12 → kG 0,45 → Iz = 538 · 0,45 = 242,1 A ≥ 240,6 A
+        let current = 2_000_000 / (sqrt(3.0) * 400)
+        let r = size(current, length: 30, drop: 2)
+        XCTAssertEqual(r?.parallelCount, 12)
+        XCTAssertEqual(r?.section, 240)
+        XCTAssertEqual(r?.governedBy, .ampacity)
+        XCTAssertGreaterThanOrEqual(r?.correctedAmpacity ?? 0, r?.currentPerConductor ?? .infinity)
+    }
+
+    func testUndergroundReferenceTemperature() {
+        // Toprakta referans 20 °C → kT = 1; Cu XLPE D1 50 mm² = 135 A
+        let r = size(130, length: 10, method: .underground, temp: 20)
+        XCTAssertEqual(r?.tempFactor ?? 0, 1.0, accuracy: 1e-9)
+        XCTAssertEqual(r?.section, 50)
+    }
+
+    func testHotAmbientIncreasesSection() {
+        // 45 °C XLPE havada kT 0,87: 100 A → taban ≥ 114,9 A → 25 mm² (127 A)
+        XCTAssertEqual(size(100, length: 5, temp: 45)?.section, 25)
+    }
+
+    func testBuriedDuctGroupingDiffersFromAirBunching() {
+        let r = size(110, length: 5, method: .underground, temp: 20, circuits: 2)
+        XCTAssertEqual(r?.groupFactor, 0.85)
+        XCTAssertEqual(r?.section, 50)
+        XCTAssertEqual(CableAmpacityEngine.sizingGroupingFactor(circuitCount: 18, method: .underground), 0.37)
+        XCTAssertEqual(CableAmpacityEngine.sizingGroupingFactor(circuitCount: 10, method: .air), 0.45)
+    }
+
+    func testSizingStaysWithinTabulatedLimits() {
+        XCTAssertNil(size(100, length: 5, temp: 61))
+        XCTAssertNil(size(100, length: 5, circuits: 21))
+        XCTAssertNil(size(250, length: 5, circuits: 20))
+    }
+
+    func testOutOfRangeReturnsNil() {
+        XCTAssertNil(size(8000, length: 30))
+        XCTAssertNil(size(0, length: 30))
+    }
+}
+
+final class CableSectionInputTests: XCTestCase {
+    func testFrenchCurrentPasteAndResultInvalidation() {
+        let model = CableSectionViewModel()
+        model.currentText = "2\u{202F}886,75"
+        model.lengthText = "30"
+        model.voltageText = "400"
+        model.maxDropPercentText = "2"
+        model.phaseConfig = .threePhase
+        XCTAssertTrue(model.canCalculate)
+        model.calculate()
+        XCTAssertEqual(model.sectionDisplay, "12 × 240")
+
+        model.maxDropPercentText = "1"
+        XCTAssertFalse(model.hasCalculated)
+        XCTAssertNil(model.sizing)
+
+        model.circuitCountText = "2,5"
+        XCTAssertFalse(model.canCalculate)
+    }
+}

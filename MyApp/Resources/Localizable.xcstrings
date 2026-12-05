@@ -1289,50 +1289,50 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nur ohmscher Spannungsfall; spezifischer Leiterwiderstand bei 70 °C Betriebstemperatur (Cu 0,0210, Al 0,0336 Ω·mm²/m). Strombelastbarkeit separat prüfen. Ergebnisse ersetzen keine ingenieurtechnische Prüfung."
+            "state" : "translated",
+            "value" : "Berechnet Spannungsfall und Strombelastbarkeit mit den IEC-Tabellen für drei belastete Leiter. Angenommen werden gleichmäßig belastete Kabel im Bündel (Luft E oder Rohr B1) oder mehradrige Kabel in sich berührenden Erdrohren (D1, Erdreich 2,5 K·m/W). Das Modell berücksichtigt bis zu 20 Stromkreise einschließlich paralleler Kabel und 240 mm² je Kabel. Der Spannungsfall berücksichtigt nur den Widerstand bei 70 °C. Kurzschluss und Schutzkoordination erfordern eine gesonderte Prüfung."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resistive voltage drop only; conductor resistivity at 70 °C operating temperature (Cu 0.0210, Al 0.0336 Ω·mm²/m). Verify ampacity separately. Results do not replace engineering review."
+            "value" : "Estimates voltage drop and ampacity using the IEC tables for three loaded conductors. Assumes equally loaded cables bunched in air (E) or in conduit (B1), or multicore cables in touching buried ducts (D1, soil 2.5 K·m/W). The model covers up to 20 circuits including parallel runs and 240 mm² per cable. Voltage drop uses resistance at 70 °C only. Verify short-circuit performance and protection coordination separately."
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Solo caída de tensión resistiva; resistividad del conductor a 70 °C de temperatura de funcionamiento (Cu 0,0210, Al 0,0336 Ω·mm²/m). Verifique la capacidad de corriente por separado. Los resultados no sustituyen la revisión de ingeniería."
+            "state" : "translated",
+            "value" : "Estima la caída de tensión y la capacidad de corriente con las tablas IEC para tres conductores cargados. Supone cables con igual carga agrupados al aire (E) o en tubo (B1), o cables multiconductores en conductos enterrados en contacto (D1, suelo de 2,5 K·m/W). Admite hasta 20 circuitos contando los ramales en paralelo y 240 mm² por cable. La caída de tensión solo usa la resistencia a 70 °C. Verifica por separado el cortocircuito y la coordinación de protecciones."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Chute de tension résistive uniquement ; résistivité du conducteur à 70 °C de température de fonctionnement (Cu 0,0210, Al 0,0336 Ω·mm²/m). Vérifiez le courant admissible séparément. Les résultats ne remplacent pas une étude d’ingénierie."
+            "state" : "translated",
+            "value" : "Estime la chute de tension et le courant admissible selon les tableaux CEI pour trois conducteurs chargés. Hypothèses de pose : câbles également chargés en faisceau à l’air (E) ou sous conduit (B1), ou câbles multiconducteurs en conduits enterrés jointifs (D1, sol de 2,5 K·m/W). Le modèle couvre jusqu’à 20 circuits, liaisons parallèles comprises, et 240 mm² par câble. La chute de tension tient compte de la résistance à 70 °C uniquement. Vérifiez séparément les courts-circuits et la coordination des protections."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Solo caduta di tensione resistiva; resistività del conduttore a 70 °C di temperatura di esercizio (Cu 0,0210, Al 0,0336 Ω·mm²/m). Verificare separatamente la portata. I risultati non sostituiscono la verifica ingegneristica."
+            "state" : "translated",
+            "value" : "Stima caduta di tensione e portata con le tabelle IEC per tre conduttori caricati. Si assumono cavi con uguale carico raggruppati in aria (E) o in tubo (B1), oppure cavi multipolari in tubi interrati a contatto (D1, terreno da 2,5 K·m/W). Il modello copre fino a 20 circuiti compresi i collegamenti in parallelo e 240 mm² per cavo. La caduta di tensione considera solo la resistenza a 70 °C. Verifica separatamente il cortocircuito e il coordinamento delle protezioni."
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "抵抗性電圧降下のみ。導体抵抗率は動作温度70 °C時(Cu 0.0210、Al 0.0336 Ω·mm²/m)。許容電流は別途確認してください。計算結果は技術者による検証に代わるものではありません。"
+            "state" : "translated",
+            "value" : "IECの負荷導体3本の表を使い、電圧降下と許容電流を算出します。等負荷のケーブルを空中（E）または管内（B1）で束ねるか、多心ケーブルを互いに接する地中管路（D1、土壌熱抵抗率2.5 K·m/W）に敷設する想定です。並列配線を含む最大20回路、ケーブル1本あたり最大240 mm²に対応します。電圧降下には70 °Cでの抵抗のみを使用します。短絡と保護協調は別途確認してください。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Apenas queda de tensão resistiva; resistividade do condutor a 70 °C de temperatura de operação (Cu 0,0210, Al 0,0336 Ω·mm²/m). Verifique a capacidade de condução separadamente. Os resultados não substituem a análise de engenharia."
+            "state" : "translated",
+            "value" : "Estima a queda de tensão e a capacidade de corrente com as tabelas IEC para três condutores carregados. Considera cabos igualmente carregados agrupados ao ar (E) ou em eletroduto (B1), ou cabos multipolares em dutos enterrados em contato (D1, solo de 2,5 K·m/W). O modelo cobre até 20 circuitos, incluindo os ramais em paralelo, e 240 mm² por cabo. A queda de tensão usa apenas a resistência a 70 °C. Verifique separadamente o curto-circuito e a coordenação das proteções."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yalnızca omik gerilim düşümü; iletken özdirenci 70 °C işletme sıcaklığında (Cu 0.0210, Al 0.0336 Ω·mm²/m). Taşıma kapasitesi ayrıca doğrulanmalıdır. Sonuçlar mühendislik kontrolünün yerine geçmez."
+            "value" : "Gerilim düşümü ve akım taşıma kapasitesi, üç yüklü iletkene ait IEC tablolarıyla tahmin edilir. Eşit yüklenen kabloların havada (E) veya kanal içinde (B1) demetlendiği ya da çok damarlı kabloların toprakta birbirine temas eden borulara döşendiği (D1, toprak ısıl özdirenci 2,5 K·m/W) varsayılır. Hesap, paralel kollar dahil 20 devreye ve kablo başına 240 mm²’ye kadar geçerlidir. Gerilim düşümünde yalnız 70 °C’deki direnç kullanılır. Kısa devre ve koruma koordinasyonunu ayrıca doğrulayın."
           }
         }
       }
@@ -18909,6 +18909,589 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Değer"
+          }
+        }
+      }
+    },
+    "field.invalidNumber" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gültige Zahl eingeben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a valid number"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce un número válido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez un nombre valide"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci un numero valido"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有効な数値を入力してください"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digite um número válido"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geçerli bir sayı girin"
+          }
+        }
+      }
+    },
+    "power.currentFromPower" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strom aus Leistung (I)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current from power (I)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corriente desde la potencia (I)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intensité depuis la puissance (I)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrente dalla potenza (I)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "電力から電流 (I)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrente a partir da potência (I)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güçten akım (I)"
+          }
+        }
+      }
+    },
+    "power.inputUnit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leistungseinheit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Power unit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unidad de potencia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unité de puissance"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unità di potenza"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "電力の単位"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unidade de potência"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güç birimi"
+          }
+        }
+      }
+    },
+    "cable.inputMode" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingabe"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Input"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisie"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingresso"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入力"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrada"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giriş"
+          }
+        }
+      }
+    },
+    "cable.input.power" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leistung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Power"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potencia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puissance"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potenza"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "電力"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potência"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Güç"
+          }
+        }
+      }
+    },
+    "cable.parallelNote" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%ld parallele Kabel je Phase"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%ld parallel cables per phase"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%ld cables en paralelo por fase"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%ld câbles en parallèle par phase"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%ld cavi in parallelo per fase"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1相あたり並列ケーブル %ld 本"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%ld cabos em paralelo por fase"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faz başına %ld paralel kablo"
+          }
+        }
+      }
+    },
+    "cable.warning.outOfRange" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für diese Eingaben erfüllt keine der berücksichtigten Kabelkombinationen beide Grenzwerte."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For these inputs, none of the cable combinations covered by the model satisfy both limits."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con estos datos, ninguna de las combinaciones de cables del modelo cumple los dos límites."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec ces valeurs, aucune des combinaisons de câbles couvertes par le modèle ne respecte les deux limites."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con questi dati, nessuna delle combinazioni di cavi del modello rispetta entrambi i limiti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この入力条件では、モデル内のどのケーブルの組み合わせも両方の上限を満たしません。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com esses dados, nenhuma das combinações de cabos do modelo atende aos dois limites."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu girdilerle hesap kapsamındaki kablo kombinasyonlarının hiçbiri iki sınırı da karşılamıyor."
+          }
+        }
+      }
+    },
+    "cable.result.ampacity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je Leiter Ib = %@ A ≤ Iz = %@ A"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per conductor Ib = %@ A ≤ Iz = %@ A"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por conductor Ib = %@ A ≤ Iz = %@ A"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Par conducteur Ib = %@ A ≤ Iz = %@ A"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per conduttore Ib = %@ A ≤ Iz = %@ A"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "導体1本あたり Ib = %@ A ≤ Iz = %@ A"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por condutor Ib = %@ A ≤ Iz = %@ A"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İletken başına Ib = %@ A ≤ Iz = %@ A"
+          }
+        }
+      }
+    },
+    "cable.result.voltageDrop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spannungsfall: %@ (Grenze %@)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voltage drop: %@ (limit %@)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caída de tensión: %@ (límite %@)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chute de tension : %@ (limite %@)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caduta di tensione: %@ (limite %@)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "電圧降下：%@（上限 %@）"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Queda de tensão: %@ (limite %@)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerilim düşümü: %@ (sınır %@)"
+          }
+        }
+      }
+    },
+    "cable.result.governedByAmpacity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maßgebend: Strombelastbarkeit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Governing criterion: ampacity"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criterio determinante: capacidad de corriente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Critère déterminant : courant admissible"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criterio determinante: portata"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "決定要因：許容電流"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Critério determinante: capacidade de corrente"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belirleyici: taşıma kapasitesi"
+          }
+        }
+      }
+    },
+    "cable.result.governedByVoltageDrop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maßgebend: Spannungsfall"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Governing criterion: voltage drop"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criterio determinante: caída de tensión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Critère déterminant : chute de tension"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criterio determinante: caduta di tensione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "決定要因：電圧降下"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Critério determinante: queda de tensão"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belirleyici: gerilim düşümü"
           }
         }
       }

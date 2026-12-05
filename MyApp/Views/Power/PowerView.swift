@@ -25,7 +25,14 @@ struct PowerView: View {
                     .padding(.horizontal)
 
                 VStack(spacing: AppTheme.Spacing.large) {
-                    if viewModel.solveFor == .fromKVA {
+                    if viewModel.solveFor == .current {
+                        PowerInputFields(
+                            powerText: $viewModel.powerText,
+                            powerUnit: $viewModel.powerUnit,
+                            powerFactorText: $viewModel.powerFactorText
+                        )
+                        InputFieldView(label: String(localized: "field.voltage"), text: $viewModel.voltageText, unit: "V", placeholder: "400")
+                    } else if viewModel.solveFor == .fromKVA {
                         InputFieldView(label: String(localized: "power.apparent"), text: $viewModel.apparentPowerText, unit: "kVA")
                         InputFieldView(label: String(localized: "field.voltage"), text: $viewModel.voltageText, unit: "V", placeholder: "400")
                         InputFieldView(label: "cosφ", text: $viewModel.powerFactorText, unit: "", placeholder: "0,85")

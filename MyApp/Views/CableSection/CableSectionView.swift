@@ -20,11 +20,51 @@ struct CableSectionView: View {
                     labelProvider: { $0.title }
                 )
 
+                UnitPickerView(
+                    title: String(localized: "cable.inputMode"),
+                    selection: $viewModel.inputMode,
+                    labelProvider: { $0.title }
+                )
+
                 VStack(spacing: AppTheme.Spacing.large) {
-                    InputFieldView(label: String(localized: "field.current"), text: $viewModel.currentText, unit: "A")
+                    if viewModel.inputMode == .current {
+                        InputFieldView(label: String(localized: "field.current"), text: $viewModel.currentText, unit: "A")
+                    } else {
+                        PowerInputFields(
+                            powerText: $viewModel.powerText,
+                            powerUnit: $viewModel.powerUnit,
+                            powerFactorText: $viewModel.powerFactorText
+                        )
+                    }
                     InputFieldView(label: String(localized: "field.length"), text: $viewModel.lengthText, unit: "m")
                     InputFieldView(label: String(localized: "field.voltage"), text: $viewModel.voltageText, unit: "V")
                     InputFieldView(label: String(localized: "field.maxDrop"), text: $viewModel.maxDropPercentText, unit: "%")
+                }
+
+                // Taşıma kapasitesi koşulları (IEC 60364-5-52)
+                VStack(spacing: AppTheme.Spacing.large) {
+                    UnitPickerView(
+                        title: String(localized: "field.insulation"),
+                        selection: $viewModel.insulation,
+                        labelProvider: { $0.title }
+                    )
+                    UnitPickerView(
+                        title: String(localized: "field.installMethod"),
+                        selection: $viewModel.installMethod,
+                        labelProvider: { $0.title }
+                    )
+                    HStack(alignment: .top, spacing: AppTheme.Spacing.regular) {
+                        InputFieldView(
+                            label: String(localized: "field.ambientTemp") + " (10–60 °C)",
+                            text: $viewModel.ambientTempText, unit: "°C",
+                            isValueAllowed: viewModel.ambientTemp != nil
+                        )
+                        InputFieldView(
+                            label: String(localized: "field.circuitCount") + " (1–20)",
+                            text: $viewModel.circuitCountText, unit: "",
+                            isValueAllowed: viewModel.circuitCount != nil
+                        )
+                    }
                 }
 
                 CalculateButton(
@@ -40,14 +80,16 @@ struct CableSectionView: View {
                     }
                 }
 
-                if let minimum = viewModel.minimumSection, let recommended = viewModel.recommendedSection {
-                    VStack(spacing: AppTheme.Spacing.regular) {
+                if viewModel.hasCalculated {
+                    if let display = viewModel.sectionDisplay, let sizing = viewModel.sizing {
                         ResultCardView(
                             title: String(localized: "result.recommendedSection"),
-                            value: recommended.formatted2,
+                            value: display,
                             unit: "mm²",
-                            formula: String(localized: "result.minimumSection") + ": \(minimum.formatted2) mm²"
+                            formula: resultFormula(sizing)
                         )
+                    } else {
+                        WarningNoteView(text: String(localized: "cable.warning.outOfRange"))
                     }
                 }
 
@@ -64,5 +106,48 @@ struct CableSectionView: View {
                 Button(String(localized: "action.clear"), action: viewModel.clear)
             }
         }
+    }
+
+    private func resultFormula(_ sizing: CableSizingResult) -> String {
+        var lines: [String] = []
+        if viewModel.inputMode == .power, let current = viewModel.designCurrent {
+            let formula = PowerEngine.currentFormula(unit: viewModel.powerUnit, isThreePhase: viewModel.phaseConfig == .threePhase)
+            lines.append("\(formula) = \(current.formatted2) A")
+        }
+        if sizing.parallelCount > 1 {
+            lines.append(String(format: String(localized: "cable.parallelNote"), sizing.parallelCount))
+        }
+        lines.append(String(
+            format: String(localized: "cable.result.ampacity"),
+            sizing.currentPerConductor.formatted2, sizing.correctedAmpacity.formatted2
+        ) + "  (kT \(sizing.tempFactor.formatted2) · kG \(sizing.groupFactor.formatted2))")
+        lines.append(String(
+            format: String(localized: "cable.result.voltageDrop"),
+            sizing.voltageDropPercent.formattedPercent(),
+            (Double(localizedInput: viewModel.maxDropPercentText) ?? 0).formattedPercent()
+        ))
+        lines.append(String(localized: sizing.governedBy == .ampacity
+            ? "cable.result.governedByAmpacity"
+            : "cable.result.governedByVoltageDrop"))
+        return lines.joined(separator: "\n")
+    }
+}
+
+/// Sonucun yanında gösterilen sarı uyarı — sessizce boş sonuç yerine
+struct WarningNoteView: View {
+    let text: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: AppTheme.Spacing.medium) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .foregroundStyle(AppTheme.Brand.amber)
+            Text(text)
+                .font(.footnote.weight(.semibold))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(AppTheme.Spacing.regular)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(AppTheme.Brand.amber.opacity(0.12), in: RoundedRectangle(cornerRadius: AppTheme.CornerRadius.medium))
+        .accessibilityElement(children: .combine)
     }
 }

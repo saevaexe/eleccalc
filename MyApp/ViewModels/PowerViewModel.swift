@@ -2,6 +2,7 @@ import Foundation
 import SwiftData
 
 enum PowerSolveFor: String, CaseIterable, Hashable {
+    case current
     case apparentPower
     case activePower
     case reactivePower
@@ -10,6 +11,7 @@ enum PowerSolveFor: String, CaseIterable, Hashable {
 
     var title: String {
         switch self {
+        case .current:        return String(localized: "power.currentFromPower")
         case .apparentPower:  return String(localized: "power.apparent")
         case .activePower:    return String(localized: "power.active")
         case .reactivePower:  return String(localized: "power.reactive")
@@ -20,6 +22,7 @@ enum PowerSolveFor: String, CaseIterable, Hashable {
 
     var unit: String {
         switch self {
+        case .current:        return "A"
         case .apparentPower:  return "VA"
         case .activePower:    return "W"
         case .reactivePower:  return "VAR"
@@ -42,12 +45,14 @@ final class PowerViewModel {
             }
         }
     }
-    var voltageText: String = ""
+    var voltageText: String = "" { didSet { invalidateCurrentResult() } }
     var currentText: String = ""
-    var powerFactorText: String = "0,85"
+    var powerFactorText: String = "0,85" { didSet { invalidateCurrentResult() } }
     var activePowerText: String = ""
     var apparentPowerText: String = ""
-    var isThreePhase: Bool = false
+    var powerText: String = "" { didSet { invalidateCurrentResult() } }
+    var powerUnit: PowerInputUnit = .kW { didSet { invalidateCurrentResult() } }
+    var isThreePhase: Bool = false { didSet { invalidateCurrentResult() } }
 
     var result: Double?
     var formulaUsed: String = ""
@@ -58,8 +63,26 @@ final class PowerViewModel {
     var kvaReactivePower: Double?
     var kvaCurrent: Double?
 
+    private var currentFromPower: Double? {
+        guard let power = parseDouble(powerText), power > 0,
+              let voltage = parseDouble(voltageText), voltage > 0 else { return nil }
+        let powerFactor = powerUnit.isActivePower ? parseDouble(powerFactorText) : 1
+        guard let powerFactor, powerFactor > 0, powerFactor <= 1 else { return nil }
+        let current = PowerEngine.current(
+            power: power, unit: powerUnit, voltage: voltage, powerFactor: powerFactor, isThreePhase: isThreePhase
+        )
+        return current.isFinite && current > 0 ? current : nil
+    }
+
+    private func invalidateCurrentResult() {
+        guard solveFor == .current else { return }
+        result = nil
+        hasCalculated = false
+    }
+
     var canCalculate: Bool {
         switch solveFor {
+        case .current:        return currentFromPower != nil
         case .apparentPower:  return parseDouble(voltageText) != nil && parseDouble(currentText) != nil
         case .activePower:    return parseDouble(voltageText) != nil && parseDouble(currentText) != nil && parseDouble(powerFactorText) != nil
         case .reactivePower:  return parseDouble(voltageText) != nil && parseDouble(currentText) != nil && parseDouble(powerFactorText) != nil
@@ -77,6 +100,10 @@ final class PowerViewModel {
 
     func calculate() {
         switch solveFor {
+        case .current:
+            guard let current = currentFromPower else { return }
+            result = current
+            formulaUsed = PowerEngine.currentFormula(unit: powerUnit, isThreePhase: isThreePhase)
         case .apparentPower:
             guard let v = parseDouble(voltageText), let i = parseDouble(currentText) else { return }
             if isThreePhase {
@@ -139,10 +166,13 @@ final class PowerViewModel {
             )
         } else {
             guard let result else { return }
+            let inputSummary = solveFor == .current
+                ? "\(powerText) \(powerUnit.title), V=\(voltageText)V" + (powerUnit.isActivePower ? ", cosφ=\(powerFactorText)" : "")
+                : "V=\(voltageText), I=\(currentText)"
             record = CalculationRecord(
                 category: .power,
                 title: "\(solveFor.title)",
-                inputSummary: "V=\(voltageText), I=\(currentText)",
+                inputSummary: inputSummary,
                 resultSummary: "\(solveFor.title) = \(result.formatted2) \(solveFor.unit)"
             )
         }
@@ -155,6 +185,7 @@ final class PowerViewModel {
         powerFactorText = "0,85"
         activePowerText = ""
         apparentPowerText = ""
+        powerText = ""
         result = nil
         kvaActivePower = nil
         kvaReactivePower = nil
@@ -163,7 +194,7 @@ final class PowerViewModel {
     }
 
     private func parseDouble(_ text: String) -> Double? {
-        Double(text.replacingOccurrences(of: ",", with: "."))
+        Double(localizedInput: text)
     }
 
     private func formatForInput(_ value: Double) -> String {

@@ -101,8 +101,7 @@ final class OhmLawViewModel {
     }
 
     private func parseDouble(_ text: String) -> Double? {
-        let cleaned = text.replacingOccurrences(of: ",", with: ".")
-        return Double(cleaned)
+        Double(localizedInput: text)
     }
 
     private func formatForInput(_ value: Double) -> String {

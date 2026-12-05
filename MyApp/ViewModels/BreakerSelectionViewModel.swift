@@ -121,6 +121,6 @@ final class BreakerSelectionViewModel {
     }
 
     private func parseDouble(_ text: String) -> Double? {
-        Double(text.replacingOccurrences(of: ",", with: "."))
+        Double(localizedInput: text)
     }
 }
