@@ -1,6 +1,839 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "sc.loadLoss" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Load losses Pk"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yük kayıpları Pk"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurzschlussverluste Pk"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pertes en charge Pk"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pérdidas en carga Pk"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perdite a carico Pk"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perdas em carga Pk"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "負荷損 Pk"
+          }
+        }
+      }
+    },
+    "sc.networkMax" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Network Sk\" max"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şebeke Sk\" maks"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netz Sk\" max"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réseau Sk\" max"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red Sk\" máx"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rete Sk\" max"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rede Sk\" máx"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系統 Sk\" 最大"
+          }
+        }
+      }
+    },
+    "sc.networkMin" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Network Sk\" min"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şebeke Sk\" min"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netz Sk\" min"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réseau Sk\" min"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red Sk\" mín"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rete Sk\" min"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rede Sk\" mín"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系統 Sk\" 最小"
+          }
+        }
+      }
+    },
+    "sc.peSection" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PE conductor"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PE iletkeni"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schutzleiter (PE)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conducteur PE"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conductor PE"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conduttore PE"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condutor PE"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保護導体 (PE)"
+          }
+        }
+      }
+    },
+    "sc.peSection.placeholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "= phase"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "= faz"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "= Außenleiter"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "= phase"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "= fase"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "= fase"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "= fase"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "= 相導体"
+          }
+        }
+      }
+    },
+    "sc.phaseSection" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phase conductor"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faz iletkeni"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Außenleiter"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conducteur de phase"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conductor de fase"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conduttore di fase"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condutor de fase"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相導体"
+          }
+        }
+      }
+    },
+    "sc.result.hotConductor" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conductors at end-of-fault temperature %lld °C"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İletkenler kısa devre sonu sıcaklığında: %lld °C"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leiter bei Kurzschluss-Endtemperatur %lld °C"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conducteurs à la température de fin de court-circuit %lld °C"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conductores a la temperatura final de cortocircuito %lld °C"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conduttori alla temperatura finale di cortocircuito %lld °C"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condutores na temperatura final de curto-circuito %lld °C"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "導体は短絡終了時温度 %lld °C"
+          }
+        }
+      }
+    },
+    "sc.result.ik1max" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max. phase-to-earth fault current Ik1 max"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maks. faz-toprak arıza akımı Ik1 maks"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max. einpoliger Fehlerstrom Ik1 max"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Courant de défaut phase-terre max. Ik1 max"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corriente de falta fase-tierra máx. Ik1 máx"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrente di guasto fase-terra max Ik1 max"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrente de falta fase-terra máx. Ik1 máx"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大地絡電流 Ik1 max"
+          }
+        }
+      }
+    },
+    "sc.result.ik1min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Min. phase-to-earth fault current Ik1 min"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Min. faz-toprak arıza akımı Ik1 min"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Min. einpoliger Fehlerstrom Ik1 min"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Courant de défaut phase-terre min. Ik1 min"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corriente de falta fase-tierra mín. Ik1 mín"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrente di guasto fase-terra min Ik1 min"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrente de falta fase-terra mín. Ik1 mín"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最小地絡電流 Ik1 min"
+          }
+        }
+      }
+    },
+    "sc.result.ik3max" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max. three-phase fault current Ik3 max"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maks. üç fazlı kısa devre akımı Ik3 maks"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max. dreipoliger Kurzschlussstrom Ik3 max"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Courant de court-circuit triphasé max. Ik3 max"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corriente de cortocircuito trifásica máx. Ik3 máx"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrente di cortocircuito trifase max Ik3 max"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrente de curto-circuito trifásica máx. Ik3 máx"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大三相短絡電流 Ik3 max"
+          }
+        }
+      }
+    },
+    "sc.result.loopImpedance" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fault loop impedance Zs = %@ mΩ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arıza çevrim empedansı Zs = %@ mΩ"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehlerschleifenimpedanz Zs = %@ mΩ"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impédance de boucle de défaut Zs = %@ mΩ"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impedancia del bucle de falta Zs = %@ mΩ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impedenza dell'anello di guasto Zs = %@ mΩ"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impedância do laço de falta Zs = %@ mΩ"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "故障ループインピーダンス Zs = %@ mΩ"
+          }
+        }
+      }
+    },
+    "sc.result.peak3" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peak current ip (three-phase fault)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darbe akımı ip (üç fazlı arıza)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoßkurzschlussstrom ip (dreipolig)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Courant de crête ip (défaut triphasé)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corriente de cresta ip (falta trifásica)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrente di picco ip (guasto trifase)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrente de crista ip (falta trifásica)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ピーク電流 ip（三相短絡）"
+          }
+        }
+      }
+    },
+    "sc.tolerance" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supply voltage tolerance"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şebeke gerilim toleransı"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spannungstoleranz des Netzes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tolérance de tension du réseau"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tolerancia de tensión de la red"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tolleranza di tensione della rete"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tolerância de tensão da rede"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "系統電圧の許容差"
+          }
+        }
+      }
+    },
+    "sc.warning.cableIncomplete" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cable data is incomplete: enter a standard phase cross-section and the length, or clear all cable fields."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kablo bilgisi eksik: standart bir faz kesiti ve uzunluk girin ya da kablo alanlarının hepsini boşaltın."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kabeldaten unvollständig: Normquerschnitt des Außenleiters und Länge eingeben oder alle Kabelfelder leeren."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données de câble incomplètes : saisissez une section de phase normalisée et la longueur, ou videz tous les champs du câble."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos de cable incompletos: introduzca una sección de fase normalizada y la longitud, o vacíe todos los campos del cable."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dati del cavo incompleti: inserisci una sezione di fase normalizzata e la lunghezza, oppure svuota tutti i campi del cavo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dados do cabo incompletos: informe uma seção de fase padronizada e o comprimento, ou limpe todos os campos do cabo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ケーブル情報が不完全です。標準の相導体断面積と長さを入力するか、ケーブル欄をすべて空にしてください。"
+          }
+        }
+      }
+    },
+    "sc.warning.maxEstimate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik3 max and ip are model estimates based on nominal conductor resistance (ρ20/S) and the entered data, not a verified upper bound. Do not select a breaking capacity (Icu/Icn) from them alone; confirm the prospective fault current with the network operator or a manufacturer selection study."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik3 maks ve ip, nominal iletken direnci (ρ20/S) ve girilen verilerle hesaplanan model tahminleridir; doğrulanmış bir üst sınır değildir. Kesme kapasitesini (Icu/Icn) yalnız bunlara göre seçmeyin; beklenen arıza akımını dağıtım şirketi veya üretici seçim çalışmasıyla doğrulayın."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik3 max und ip sind Modellschätzungen mit nominalem Leiterwiderstand (ρ20/S) und den eingegebenen Daten, keine gesicherte Obergrenze. Das Schaltvermögen (Icu/Icn) nicht allein danach wählen; den unbeeinflussten Kurzschlussstrom beim Netzbetreiber oder per Herstellerauswahl bestätigen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik3 max et ip sont des estimations de modèle fondées sur la résistance nominale des conducteurs (ρ20/S) et les données saisies, et non une borne supérieure vérifiée. Ne choisissez pas le pouvoir de coupure (Icu/Icn) sur cette seule base ; confirmez le courant de court-circuit présumé auprès du gestionnaire de réseau ou par une étude de sélection du fabricant."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik3 máx e ip son estimaciones del modelo basadas en la resistencia nominal del conductor (ρ20/S) y los datos introducidos, no un límite superior verificado. No elija el poder de corte (Icu/Icn) solo con ellos; confirme la corriente de cortocircuito prevista con la distribuidora o un estudio de selección del fabricante."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik3 max e ip sono stime del modello basate sulla resistenza nominale del conduttore (ρ20/S) e sui dati inseriti, non un limite superiore verificato. Non scegliere il potere di interruzione (Icu/Icn) solo in base a questi; conferma la corrente di cortocircuito presunta con il distributore o con uno studio di selezione del costruttore."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik3 máx e ip são estimativas do modelo baseadas na resistência nominal do condutor (ρ20/S) e nos dados informados, não um limite superior verificado. Não escolha a capacidade de interrupção (Icu/Icn) apenas com eles; confirme a corrente de curto-circuito presumida com a distribuidora ou um estudo de seleção do fabricante."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik3 max と ip は、公称導体抵抗（ρ20/S）と入力データによるモデル推定値であり、検証済みの上限値ではありません。遮断容量（Icu/Icn）をこれだけで選定せず、推定短絡電流を電力会社またはメーカーの選定検討で確認してください。"
+          }
+        }
+      }
+    },
+    "sc.warning.minEstimated" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 min is an estimate: without the minimum network fault level Sk\" min it is not a safe lower bound. Do not use it alone to confirm automatic disconnection; obtain Sk\" min from the network operator or measure the loop impedance."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 min bir tahmindir: şebekenin minimum kısa devre gücü Sk\" min girilmeden güvenli bir alt sınır değildir. Otomatik kesmeyi doğrulamak için tek başına kullanmayın; Sk\" min değerini dağıtım şirketinden alın veya çevrim empedansını ölçün."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 min ist ein Schätzwert: ohne minimale Netzkurzschlussleistung Sk\" min ist er keine sichere Untergrenze. Nicht allein zum Nachweis der automatischen Abschaltung verwenden; Sk\" min beim Netzbetreiber erfragen oder die Schleifenimpedanz messen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 min est une estimation : sans la puissance de court-circuit minimale du réseau Sk\" min, ce n'est pas une borne inférieure sûre. Ne l'utilisez pas seul pour valider la coupure automatique ; demandez Sk\" min au gestionnaire de réseau ou mesurez l'impédance de boucle."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 mín es una estimación: sin la potencia de cortocircuito mínima de la red Sk\" mín no es un límite inferior seguro. No la use sola para confirmar la desconexión automática; solicite Sk\" mín a la distribuidora o mida la impedancia del bucle."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 min è una stima: senza la potenza di cortocircuito minima della rete Sk\" min non è un limite inferiore sicuro. Non usarla da sola per verificare l'interruzione automatica; richiedi Sk\" min al distributore o misura l'impedenza dell'anello."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 mín é uma estimativa: sem a potência de curto-circuito mínima da rede Sk\" mín não é um limite inferior seguro. Não a use sozinha para confirmar o seccionamento automático; obtenha Sk\" mín da distribuidora ou meça a impedância do laço."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 min は推定値です。系統の最小短絡容量 Sk\" min がない場合、安全な下限値ではありません。自動遮断の確認に単独で使用せず、Sk\" min を電力会社に確認するか、ループインピーダンスを測定してください。"
+          }
+        }
+      }
+    },
     "-" : {
       "comment" : "A placeholder text for an unselected option in a segmented control.",
       "isCommentAutoGenerated" : true,
@@ -1446,52 +2279,52 @@
     "assumption.shortCircuit" : {
       "extractionState" : "manual",
       "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Transformatorimpedanz angenommen ≈ reine Reaktanz (Zt ≈ Xt); Stoßfaktor κ = 1,8. Vorgelagertes Netz als unendlich starr angenommen. Ergebnisse ersetzen keine ingenieurtechnische Prüfung."
-          }
-        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Transformer impedance assumed ≈ pure reactance (Zt ≈ Xt); peak factor κ = 1.8. Infinite source assumed upstream. Results do not replace engineering review."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Impedancia del transformador supuesta ≈ reactancia pura (Zt ≈ Xt); factor de cresta κ = 1,8. Se asume fuente aguas arriba de potencia infinita. Los resultados no sustituyen la revisión de ingeniería."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Impédance du transformateur supposée ≈ réactance pure (Zt ≈ Xt) ; facteur de crête κ = 1,8. Source amont supposée de puissance infinie. Les résultats ne remplacent pas une étude d’ingénierie."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Impedenza del trasformatore assunta ≈ reattanza pura (Zt ≈ Xt); fattore di cresta κ = 1,8. Rete a monte assunta di potenza infinita. I risultati non sostituiscono la verifica ingegneristica."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "変圧器インピーダンスは純リアクタンスと仮定(Zt ≈ Xt)、波高率 κ = 1.8。上位系統は無限大母線と仮定。計算結果は技術者による検証に代わるものではありません。"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Impedância do transformador assumida ≈ reatância pura (Zt ≈ Xt); fator de pico κ = 1,8. Fonte a montante assumida como infinita. Os resultados não substituem a análise de engenharia."
+            "value" : "IEC 60909 method for low-voltage systems (100–1000 V). Maximum currents: c max, Sk\" max (c_Q 1.10; infinite network if empty), transformer correction factor K_T and nominal conductor resistance at 20 °C (ρ20/S: Cu 0.017241, Al 0.028264 Ω·mm²/m; an estimate, not a verified lower bound). Minimum currents: c min, Sk\" min (c_Q 1.00), IEC 60228 class 2 maximum resistance and, as a conservative scenario, the end-of-fault temperature of each conductor (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, XLPE 250 °C; IEC 60364-4-43). Enter Sk\" values as defined by the network operator for these c_Q factors. c values: ±6 % 1.05/0.95, ±10 % 1.10/0.90. Phase-to-earth currents are a model estimate: Dyn transformer with Z0T = Z1T, PE in the same cable, neutral-earth impedance ignored. Without Pk the transformer is taken as purely reactive; motor contribution is ignored. Check breaking capacities with manufacturer data. Results do not replace loop impedance measurement or engineering review."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trafo empedansı ≈ saf reaktans kabul edilir (Zt ≈ Xt); darbe katsayısı κ = 1.8. Üst şebeke sonsuz güçlü varsayılır. Sonuçlar mühendislik kontrolünün yerine geçmez."
+            "value" : "AG sistemleri (100–1000 V) için IEC 60909 yöntemi. Maksimum akımlar: c maks, Sk\" maks (c_Q 1,10; boşsa sonsuz şebeke), trafo düzeltme katsayısı K_T ve 20 °C'de nominal iletken direnci (ρ20/S: Cu 0,017241, Al 0,028264 Ω·mm²/m; doğrulanmış alt sınır değil, tahmin). Minimum akımlar: c min, Sk\" min (c_Q 1,00), IEC 60228 sınıf 2 maksimum direnç ve ihtiyatlı senaryo olarak her iletkenin kısa devre sonu sıcaklığı (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, XLPE 250 °C; IEC 60364-4-43). Sk\" değerlerini dağıtım şirketinin bu c_Q katsayılarıyla verdiği şekilde girin. c değerleri: ±%6 1,05/0,95, ±%10 1,10/0,90. Faz-toprak akımları bir model tahminidir: Z0T = Z1T kabul edilen Dyn trafo, PE aynı kabloda, nötr-toprak empedansı ihmal. Pk girilmezse trafo saf reaktif kabul edilir; motor katkısı ihmal edilir. Kesme kapasitelerini üretici verisiyle doğrulayın. Sonuçlar çevrim empedansı ölçümünün ve mühendislik kontrolünün yerini tutmaz."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verfahren nach IEC 60909 für Niederspannungsnetze (100–1000 V). Maximale Ströme: c max, Sk\" max (c_Q 1,10; leer = unendliches Netz), Korrekturfaktor K_T und nominaler Leiterwiderstand bei 20 °C (ρ20/S: Cu 0,017241, Al 0,028264 Ω·mm²/m; Schätzwert, keine gesicherte Untergrenze). Minimale Ströme: c min, Sk\" min (c_Q 1,00), Höchstwiderstand nach IEC 60228 Klasse 2 und – als konservatives Szenario – Kurzschluss-Endtemperatur jedes Leiters (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, VPE 250 °C; IEC 60364-4-43). Sk\"-Werte so eingeben, wie der Netzbetreiber sie für diese c_Q-Faktoren angibt. c-Werte: ±6 % 1,05/0,95, ±10 % 1,10/0,90. Einpolige Ströme sind eine Modellschätzung: Dyn-Transformator mit Z0T = Z1T, PE im selben Kabel, Impedanz Neutralleiter–Erde vernachlässigt. Ohne Pk gilt der Transformator als rein induktiv; Motorbeiträge werden vernachlässigt. Schaltvermögen mit Herstellerdaten prüfen. Die Ergebnisse ersetzen keine Schleifenimpedanzmessung oder Fachplanung."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Méthode CEI 60909 pour les réseaux BT (100–1000 V). Courants maximaux : c max, Sk\" max (c_Q 1,10 ; réseau infini si vide), facteur de correction K_T et résistance nominale des conducteurs à 20 °C (ρ20/S : Cu 0,017241, Al 0,028264 Ω·mm²/m ; estimation, pas une borne inférieure vérifiée). Courants minimaux : c min, Sk\" min (c_Q 1,00), résistance maximale CEI 60228 classe 2 et, par prudence, température de fin de court-circuit de chaque conducteur (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, PR 250 °C ; CEI 60364-4-43). Saisissez les valeurs Sk\" telles que le gestionnaire de réseau les donne pour ces facteurs c_Q. Valeurs de c : ±6 % 1,05/0,95, ±10 % 1,10/0,90. Les courants phase-terre sont une estimation de modèle : transformateur Dyn avec Z0T = Z1T, PE dans le même câble, impédance neutre-terre négligée. Sans Pk, le transformateur est considéré purement inductif ; la contribution des moteurs est négligée. Vérifiez les pouvoirs de coupure avec les données du fabricant. Les résultats ne remplacent ni la mesure de l'impédance de boucle ni une étude d'ingénierie."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Método IEC 60909 para redes de BT (100–1000 V). Corrientes máximas: c máx, Sk\" máx (c_Q 1,10; red infinita si está vacío), factor de corrección K_T y resistencia nominal del conductor a 20 °C (ρ20/S: Cu 0,017241, Al 0,028264 Ω·mm²/m; una estimación, no un límite inferior verificado). Corrientes mínimas: c mín, Sk\" mín (c_Q 1,00), resistencia máxima IEC 60228 clase 2 y, como escenario prudente, la temperatura final de cortocircuito de cada conductor (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, XLPE 250 °C; IEC 60364-4-43). Introduzca los valores Sk\" tal como los da la distribuidora para estos factores c_Q. Valores de c: ±6 % 1,05/0,95, ±10 % 1,10/0,90. Las corrientes fase-tierra son una estimación del modelo: transformador Dyn con Z0T = Z1T, PE en el mismo cable, impedancia neutro-tierra ignorada. Sin Pk el transformador se considera puramente reactivo; se ignora la aportación de motores. Compruebe los poderes de corte con los datos del fabricante. Los resultados no sustituyen la medición de la impedancia del bucle ni una revisión de ingeniería."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metodo IEC 60909 per sistemi BT (100–1000 V). Correnti massime: c max, Sk\" max (c_Q 1,10; rete infinita se vuoto), fattore di correzione K_T e resistenza nominale del conduttore a 20 °C (ρ20/S: Cu 0,017241, Al 0,028264 Ω·mm²/m; una stima, non un limite inferiore verificato). Correnti minime: c min, Sk\" min (c_Q 1,00), resistenza massima IEC 60228 classe 2 e, come scenario prudente, la temperatura finale di cortocircuito di ciascun conduttore (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, XLPE 250 °C; IEC 60364-4-43). Inserisci i valori Sk\" come forniti dal distributore per questi fattori c_Q. Valori di c: ±6 % 1,05/0,95, ±10 % 1,10/0,90. Le correnti fase-terra sono una stima del modello: trasformatore Dyn con Z0T = Z1T, PE nello stesso cavo, impedenza neutro-terra trascurata. Senza Pk il trasformatore è considerato puramente reattivo; il contributo dei motori è trascurato. Verifica i poteri di interruzione con i dati del costruttore. I risultati non sostituiscono la misura dell'impedenza dell'anello o una verifica progettuale."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Método IEC 60909 para sistemas de BT (100–1000 V). Correntes máximas: c máx, Sk\" máx (c_Q 1,10; rede infinita se vazio), fator de correção K_T e resistência nominal do condutor a 20 °C (ρ20/S: Cu 0,017241, Al 0,028264 Ω·mm²/m; uma estimativa, não um limite inferior verificado). Correntes mínimas: c mín, Sk\" mín (c_Q 1,00), resistência máxima IEC 60228 classe 2 e, como cenário conservador, a temperatura final de curto-circuito de cada condutor (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, XLPE 250 °C; IEC 60364-4-43). Informe os valores Sk\" conforme a distribuidora os fornece para esses fatores c_Q. Valores de c: ±6 % 1,05/0,95, ±10 % 1,10/0,90. As correntes fase-terra são uma estimativa do modelo: transformador Dyn com Z0T = Z1T, PE no mesmo cabo, impedância neutro-terra ignorada. Sem Pk o transformador é considerado puramente reativo; a contribuição de motores é ignorada. Verifique as capacidades de interrupção com dados do fabricante. Os resultados não substituem a medição da impedância do laço nem revisão de engenharia."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "低圧系統（100–1000 V）向けの IEC 60909 に基づく計算。最大電流：c max、Sk\" max（c_Q 1.10、未入力時は無限大系統）、変圧器補正係数 K_T、20 °C での公称導体抵抗（ρ20/S：Cu 0.017241、Al 0.028264 Ω·mm²/m。検証済みの下限ではなく推定値）。最小電流：c min、Sk\" min（c_Q 1.00）、IEC 60228 クラス2 の最大抵抗、および安全側の想定として各導体の短絡終了時温度（PVC ≤ 300 mm² 160 °C、> 300 mm² 140 °C、XLPE 250 °C、IEC 60364-4-43）。Sk\" は電力会社がこれらの c_Q で示す値を入力してください。c の値：±6 % で 1.05/0.95、±10 % で 1.10/0.90。地絡電流はモデルによる推定値です（Z0T = Z1T の Dyn 変圧器、PE は同一ケーブル内、中性点–大地インピーダンスは無視）。Pk 未入力時は変圧器を純リアクタンスとみなし、電動機の寄与は無視します。遮断容量はメーカーデータで確認してください。結果はループインピーダンス測定や技術者による確認に代わるものではありません。"
           }
         }
       }

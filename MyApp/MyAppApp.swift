@@ -71,6 +71,7 @@ private enum ScreenshotScene: String {
     case voltageDrop
     case transformer
     case breakerSelection
+    case shortCircuit
     case history
     case settings
     case paywall
@@ -106,6 +107,8 @@ private struct ScreenshotRootView: View {
                 ContentView(pendingCategory: $pendingCategory, initialPath: [.transformer])
             case .breakerSelection:
                 ContentView(pendingCategory: $pendingCategory, initialPath: [.breakerSelection])
+            case .shortCircuit:
+                ContentView(pendingCategory: $pendingCategory, initialPath: [.shortCircuit])
             case .history:
                 ContentView(pendingCategory: $pendingCategory, initialTab: 1)
             case .settings:
