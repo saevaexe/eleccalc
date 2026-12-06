@@ -42,16 +42,24 @@ enum PhaseConfiguration: String, CaseIterable, Hashable {
 struct CableSectionEngine {
     static let standardSections: [Double] = AppConstants.StandardCableSections.iec
 
+    /// Gerilim düşümü için asgari kesit (IEC 60364-5-52 Ek G):
+    /// ΔU = k·I·L·(ρ·cosφ/S + x·sinφ) ≤ ΔUmaks → S ≥ ρ·cosφ / (ΔUmaks/(k·I·L) − x·sinφ).
+    /// Reaktans tek başına sınırı aşıyorsa hiçbir kesit yetmez → .infinity. cosφ = 1, x = 0: omik formül.
     static func minimumCrossSection(
         current: Double,
         length: Double,
         material: ConductorMaterial,
         voltage: Double,
         maxDropPercent: Double,
-        phaseConfig: PhaseConfiguration
+        phaseConfig: PhaseConfiguration,
+        powerFactor: Double = 1,
+        reactancePerKm: Double = 0
     ) -> Double {
         let maxDrop = voltage * (maxDropPercent / 100.0)
-        return (material.resistivity * length * current * phaseConfig.factor) / maxDrop
+        let sinPhi = sqrt(max(0, 1 - powerFactor * powerFactor))
+        let available = maxDrop / (phaseConfig.factor * current * length) - reactancePerKm / 1000 * sinPhi
+        guard available > 0 else { return .infinity }
+        return material.resistivity * powerFactor / available
     }
 
     static func recommendedSection(minimumSection: Double) -> Double? {
@@ -72,16 +80,25 @@ struct CableSectionEngine {
         method: InstallMethod,
         ambientTemp: Int,
         circuitCount: Int,
-        maxParallel: Int = 12
+        maxParallel: Int = 12,
+        powerFactor: Double = 1,
+        reactancePerKm: Double = 0
     ) -> CableSizingResult? {
         guard [current, length, voltage, maxDropPercent].allSatisfy({ $0.isFinite && $0 > 0 }),
+              powerFactor.isFinite, powerFactor > 0, powerFactor <= 1,
+              reactancePerKm.isFinite, reactancePerKm >= 0,
               CableAmpacityEngine.sizingTemperatureRange.contains(ambientTemp),
               CableAmpacityEngine.sizingCircuitRange.contains(circuitCount),
               maxParallel > 0 else { return nil }
-        let minimumForDrop = minimumCrossSection(
-            current: current, length: length, material: material,
-            voltage: voltage, maxDropPercent: maxDropPercent, phaseConfig: phaseConfig
-        )
+        // n paralel kabloda her kol I/n taşır; R ve X birlikte n'e bölünür → kol başına asgari kesit
+        func minimumPerCable(_ count: Int) -> Double {
+            minimumCrossSection(
+                current: current / Double(count), length: length, material: material,
+                voltage: voltage, maxDropPercent: maxDropPercent, phaseConfig: phaseConfig,
+                powerFactor: powerFactor, reactancePerKm: reactancePerKm
+            )
+        }
+        let minimumForDrop = minimumPerCable(1)
         let tempFactor = CableAmpacityEngine.temperatureFactor(insulation: insulation, ambientTemp: ambientTemp, method: method)
 
         let availableParallel = CableAmpacityEngine.sizingCircuitRange.upperBound - circuitCount + 1
@@ -91,7 +108,9 @@ struct CableSectionEngine {
             ) else { break }
             let perConductor = current / Double(count)
             var smallestSectionForDrop: Double?
-            for section in CableAmpacityEngine.standardSections where section >= minimumForDrop / Double(count) {
+            let minimumForCount = minimumPerCable(count)
+            guard minimumForCount.isFinite else { continue }
+            for section in CableAmpacityEngine.standardSections where section >= minimumForCount {
                 guard let base = CableAmpacityEngine.baseAmpacity(
                     crossSection: section, material: material, insulation: insulation, method: method
                 ) else { continue }
@@ -100,8 +119,9 @@ struct CableSectionEngine {
                 guard corrected >= perConductor else { continue }
 
                 let drop = voltageDropPercent(
-                    current: current, length: length, section: section * Double(count),
-                    material: material, voltage: voltage, phaseConfig: phaseConfig
+                    current: current / Double(count), length: length, section: section,
+                    material: material, voltage: voltage, phaseConfig: phaseConfig,
+                    powerFactor: powerFactor, reactancePerKm: reactancePerKm
                 )
                 return CableSizingResult(
                     parallelCount: count,
@@ -119,12 +139,16 @@ struct CableSectionEngine {
         return nil
     }
 
-    /// Seçilen toplam kesitte (n × S) gerçekleşen omik gerilim düşümü, %
+    /// Gerçekleşen gerilim düşümü, % (IEC 60364-5-52 Ek G): k·I·L·(ρ·cosφ/S + x·sinφ) / U.
+    /// Paralel kablolarda kol akımı (I/n) ve kol kesiti (S) verilir.
     static func voltageDropPercent(
         current: Double, length: Double, section: Double,
-        material: ConductorMaterial, voltage: Double, phaseConfig: PhaseConfiguration
+        material: ConductorMaterial, voltage: Double, phaseConfig: PhaseConfiguration,
+        powerFactor: Double = 1, reactancePerKm: Double = 0
     ) -> Double {
-        (material.resistivity * length * current * phaseConfig.factor / section) / voltage * 100
+        let sinPhi = sqrt(max(0, 1 - powerFactor * powerFactor))
+        let perMetre = material.resistivity * powerFactor / section + reactancePerKm / 1000 * sinPhi
+        return phaseConfig.factor * current * length * perMetre / voltage * 100
     }
 }
 

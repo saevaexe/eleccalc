@@ -52,6 +52,8 @@ struct PowerInputFields: View {
     @Binding var powerText: String
     @Binding var powerUnit: PowerInputUnit
     @Binding var powerFactorText: String
+    /// Ekran cosφ'yi ayrıca gösteriyorsa (ör. kablo kesitinde gerilim düşümü için) false
+    var showsPowerFactor: Bool = true
 
     var body: some View {
         VStack(spacing: AppTheme.Spacing.large) {
@@ -65,7 +67,7 @@ struct PowerInputFields: View {
                 text: $powerText,
                 unit: powerUnit.title
             )
-            if powerUnit.isActivePower {
+            if showsPowerFactor && powerUnit.isActivePower {
                 InputFieldView(label: "cosφ", text: $powerFactorText, unit: "", placeholder: "0,85")
             }
         }

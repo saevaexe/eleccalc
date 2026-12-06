@@ -25,6 +25,20 @@ struct VoltageDropView: View {
                     InputFieldView(label: String(localized: "field.length"), text: $viewModel.lengthText, unit: "m")
                     InputFieldView(label: String(localized: "field.crossSection"), text: $viewModel.crossSectionText, unit: "mm²")
                     InputFieldView(label: String(localized: "field.voltage"), text: $viewModel.voltageText, unit: "V")
+                    HStack(alignment: .top, spacing: AppTheme.Spacing.regular) {
+                        InputFieldView(
+                            label: "cosφ",
+                            text: $viewModel.powerFactorText,
+                            unit: "",
+                            isValueAllowed: viewModel.isPowerFactorValid
+                        )
+                        InputFieldView(
+                            label: String(localized: "field.cableReactance"),
+                            text: $viewModel.reactancePerKmText,
+                            unit: "Ω/km",
+                            isValueAllowed: viewModel.isReactanceValid
+                        )
+                    }
                 }
 
                 CalculateButton(
@@ -46,7 +60,7 @@ struct VoltageDropView: View {
                             title: String(localized: "result.voltageDrop"),
                             value: drop.formatted2,
                             unit: "V",
-                            formula: "ΔV = (k × ρ × L × I) / A"
+                            formula: "ΔV = k × I × L × (ρ × cosφ / A + x × sinφ / 1000)"
                         )
                         HStack {
                             Text(String(localized: "result.dropPercent"))

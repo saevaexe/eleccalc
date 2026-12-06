@@ -20,6 +20,7 @@ final class CableSectionViewModel {
     var powerText: String = "" { didSet { invalidateResult() } }
     var powerUnit: PowerInputUnit = .kW { didSet { invalidateResult() } }
     var powerFactorText: String = "0,85" { didSet { invalidateResult() } }
+    var reactancePerKmText: String = "0,08" { didSet { invalidateResult() } }
     var lengthText: String = "" { didSet { invalidateResult() } }
     var voltageText: String = "230" { didSet { invalidateResult() } }
     var maxDropPercentText: String = "3" { didSet { invalidateResult() } }
@@ -80,7 +81,7 @@ final class CableSectionViewModel {
                   let v = parseDouble(voltageText), v > 0 else { return nil }
             var pf = 1.0
             if powerUnit.isActivePower {
-                guard let value = parseDouble(powerFactorText), value > 0, value <= 1 else { return nil }
+                guard let value = powerFactor else { return nil }
                 pf = value
             }
             let current = PowerEngine.current(
@@ -90,6 +91,19 @@ final class CableSectionViewModel {
             return current.isFinite && current > 0 ? current : nil
         }
     }
+
+    /// cosφ (0 < cosφ ≤ 1): kW/MW → akım ve gerilim düşümü (IEC 60364-5-52 Ek G)
+    var powerFactor: Double? {
+        guard let value = parseDouble(powerFactorText), value > 0, value <= 1 else { return nil }
+        return value
+    }
+    /// Kablo reaktansı x (Ω/km), Ek G varsayılanı 0,08
+    var reactancePerKm: Double? {
+        guard let value = parseDouble(reactancePerKmText), value.isFinite, value >= 0 else { return nil }
+        return value
+    }
+    var isPowerFactorValid: Bool { powerFactor != nil }
+    var isReactanceValid: Bool { reactancePerKm != nil }
 
     var ambientTemp: Int? {
         let range = CableAmpacityEngine.sizingTemperatureRange
@@ -110,7 +124,8 @@ final class CableSectionViewModel {
               let l = parseDouble(lengthText), l > 0,
               let v = parseDouble(voltageText), v > 0,
               let d = parseDouble(maxDropPercentText), d > 0,
-              ambientTemp != nil, circuitCount != nil else { return false }
+              ambientTemp != nil, circuitCount != nil,
+              powerFactor != nil, reactancePerKm != nil else { return false }
         return true
     }
 
@@ -119,14 +134,16 @@ final class CableSectionViewModel {
               let length = parseDouble(lengthText), length > 0,
               let voltage = parseDouble(voltageText), voltage > 0,
               let maxDrop = parseDouble(maxDropPercentText), maxDrop > 0,
-              let temp = ambientTemp, let circuits = circuitCount else { return }
+              let temp = ambientTemp, let circuits = circuitCount,
+              let powerFactor, let reactancePerKm else { return }
 
         designCurrent = current
         sizing = CableSectionEngine.size(
             current: current, length: length, voltage: voltage, maxDropPercent: maxDrop,
             material: material, phaseConfig: phaseConfig,
             insulation: insulation, method: installMethod,
-            ambientTemp: temp, circuitCount: circuits
+            ambientTemp: temp, circuitCount: circuits,
+            powerFactor: powerFactor, reactancePerKm: reactancePerKm
         )
         hasCalculated = true
     }
@@ -155,6 +172,7 @@ final class CableSectionViewModel {
         currentText = ""
         powerText = ""
         powerFactorText = "0,85"
+        reactancePerKmText = "0,08"
         lengthText = ""
         voltageText = "230"
         maxDropPercentText = "3"

@@ -57,4 +57,52 @@ final class VoltageDropEngineTests: XCTestCase {
         )
         XCTAssertEqual(drop, 400 * 0.05, accuracy: 1e-9)
     }
+
+    // MARK: Reaktans (IEC 60364-5-52 Ek G)
+
+    func testReactiveDrop_threePhase() {
+        // ΔU = √3 · 80 · 65 · (0,021·0,85/35 + 0,00008·0,5268) = 4,972963 V
+        let drop = VoltageDropEngine.voltageDrop(
+            current: 80, length: 65, crossSection: 35, material: .copper, phaseConfig: .threePhase,
+            powerFactor: 0.85, reactancePerKm: 0.08
+        )
+        XCTAssertEqual(drop, 4.972963, accuracy: 1e-6)
+    }
+
+    func testUnityPowerFactorIgnoresReactance() {
+        // cosφ = 1 → sinφ = 0: eski omik formül (√3·ρ·L·I/S = 5,403999 V)
+        let drop = VoltageDropEngine.voltageDrop(
+            current: 80, length: 65, crossSection: 35, material: .copper, phaseConfig: .threePhase,
+            powerFactor: 1, reactancePerKm: 0.08
+        )
+        XCTAssertEqual(drop, sqrt(3.0) * 0.021 * 65 * 80 / 35, accuracy: 1e-9)
+    }
+
+    func testMaxLengthWithReactanceRoundTrips() {
+        let length = VoltageDropEngine.maxLength(
+            current: 120, crossSection: 50, material: .aluminum, systemVoltage: 400, maxDropPercent: 3,
+            phaseConfig: .threePhase, powerFactor: 0.8, reactancePerKm: 0.08
+        )
+        let drop = VoltageDropEngine.voltageDrop(
+            current: 120, length: length, crossSection: 50, material: .aluminum, phaseConfig: .threePhase,
+            powerFactor: 0.8, reactancePerKm: 0.08
+        )
+        XCTAssertEqual(drop, 12, accuracy: 1e-9)
+    }
+
+    // ELC-035: cosφ ya da x değişince eski sonuç (ve kopyalama/paylaşma kartı) ekranda kalmamalı
+    func testViewModelClearsResultWhenInputChanges() {
+        let vm = VoltageDropViewModel()
+        vm.currentText = "80"; vm.lengthText = "65"; vm.crossSectionText = "35"
+        vm.voltageText = "400"; vm.phaseConfig = .threePhase
+        vm.calculate()
+        XCTAssertEqual(vm.voltageDrop!, 4.972963, accuracy: 1e-6)
+        vm.powerFactorText = "1"
+        XCTAssertNil(vm.voltageDrop)
+        XCTAssertFalse(vm.hasCalculated)
+        vm.calculate()
+        XCTAssertEqual(vm.voltageDrop!, 5.404, accuracy: 1e-3)   // √3·80·65·0,021/35
+        vm.reactancePerKmText = "0,1"
+        XCTAssertNil(vm.voltageDropPercent)
+    }
 }

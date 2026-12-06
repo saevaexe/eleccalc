@@ -136,4 +136,59 @@ final class CableSectionInputTests: XCTestCase {
         model.circuitCountText = "2,5"
         XCTAssertFalse(model.canCalculate)
     }
+
+    // MARK: Reaktans (IEC 60364-5-52 Ek G)
+
+    func testMinimumSectionWithReactance() {
+        // 1 faz 16 A, 60 m, 230 V, %3, cosφ 0,85, x 0,08 → S ≥ 5,025893 mm² (omik: 5,84)
+        let s = CableSectionEngine.minimumCrossSection(
+            current: 16, length: 60, material: .copper, voltage: 230, maxDropPercent: 3,
+            phaseConfig: .singlePhase, powerFactor: 0.85, reactancePerKm: 0.08
+        )
+        XCTAssertEqual(s, 5.025893, accuracy: 1e-5)
+    }
+
+    func testReactanceAloneExceedsLimit() {
+        // 400 A, 300 m, %1: x·sinφ tek başına sınırı aşar → hiçbir tek kesit yetmez
+        let s = CableSectionEngine.minimumCrossSection(
+            current: 400, length: 300, material: .copper, voltage: 400, maxDropPercent: 1,
+            phaseConfig: .threePhase, powerFactor: 0.85, reactancePerKm: 0.08
+        )
+        XCTAssertEqual(s, .infinity)
+    }
+
+    func testReactanceForcesMoreParallelCables() throws {
+        // Omik model 5 × 240 mm² ile yetinirdi (toplam ≥ 1091 mm²); reaktansla kol başına
+        // S ≥ ρ·cosφ / (ΔU/(√3·I/n·L) − x·sinφ) → n ≤ 6'da > 240 mm² → en az 7 kol
+        let r = try XCTUnwrap(CableSectionEngine.size(
+            current: 400, length: 300, voltage: 400, maxDropPercent: 1, material: .copper,
+            phaseConfig: .threePhase, insulation: .xlpe, method: .air, ambientTemp: 30, circuitCount: 1,
+            powerFactor: 0.85, reactancePerKm: 0.08
+        ))
+        XCTAssertGreaterThanOrEqual(r.parallelCount, 7)
+        XCTAssertLessThanOrEqual(r.voltageDropPercent, 1 + 1e-9)
+    }
+
+    func testCustomerCaseWithReactanceKeepsSelection() throws {
+        // 2 MVA vakası cosφ 0,85, x 0,08: seçim aynı (12 × 240, taşıma belirler), düşüm %0,364118
+        let current = 2_000_000 / (sqrt(3.0) * 400)
+        let r = try XCTUnwrap(CableSectionEngine.size(
+            current: current, length: 30, voltage: 400, maxDropPercent: 2, material: .copper,
+            phaseConfig: .threePhase, insulation: .xlpe, method: .air, ambientTemp: 30, circuitCount: 1,
+            powerFactor: 0.85, reactancePerKm: 0.08
+        ))
+        XCTAssertEqual(r.parallelCount, 12)
+        XCTAssertEqual(r.section, 240)
+        XCTAssertEqual(r.voltageDropPercent, 0.364118, accuracy: 1e-6)
+    }
+
+    func testInvalidPowerFactorRejected() {
+        for pf in [0.0, -0.5, 1.2, .nan] {
+            XCTAssertNil(CableSectionEngine.size(
+                current: 50, length: 30, voltage: 400, maxDropPercent: 3, material: .copper,
+                phaseConfig: .threePhase, insulation: .xlpe, method: .air, ambientTemp: 30, circuitCount: 1,
+                powerFactor: pf, reactancePerKm: 0.08
+            ))
+        }
+    }
 }

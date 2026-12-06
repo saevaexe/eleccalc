@@ -3607,49 +3607,49 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Berechnet Spannungsfall und Strombelastbarkeit mit den IEC-Tabellen für drei belastete Leiter. Angenommen werden gleichmäßig belastete Kabel im Bündel (Luft E oder Rohr B1) oder mehradrige Kabel in sich berührenden Erdrohren (D1, Erdreich 2,5 K·m/W). Das Modell berücksichtigt bis zu 20 Stromkreise einschließlich paralleler Kabel und 240 mm² je Kabel. Der Spannungsfall berücksichtigt nur den Widerstand bei 70 °C. Kurzschluss und Schutzkoordination erfordern eine gesonderte Prüfung."
+            "value" : "Berechnet Spannungsfall und Strombelastbarkeit mit den IEC-Tabellen für drei belastete Leiter. Angenommen werden gleichmäßig belastete Kabel im Bündel (Luft E oder Rohr B1) oder mehradrige Kabel in sich berührenden Erdrohren (D1, Erdreich 2,5 K·m/W). Das Modell berücksichtigt bis zu 20 Stromkreise einschließlich paralleler Kabel und 240 mm² je Kabel. Der Spannungsfall folgt IEC 60364-5-52 Anhang G: Widerstand bei 70 °C × cosφ plus Kabelreaktanz (Standard 0,08 Ω/km) × sinφ; bei Parallelkabeln führt jedes Kabel I/n. Kurzschluss und Schutzkoordination erfordern eine gesonderte Prüfung."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estimates voltage drop and ampacity using the IEC tables for three loaded conductors. Assumes equally loaded cables bunched in air (E) or in conduit (B1), or multicore cables in touching buried ducts (D1, soil 2.5 K·m/W). The model covers up to 20 circuits including parallel runs and 240 mm² per cable. Voltage drop uses resistance at 70 °C only. Verify short-circuit performance and protection coordination separately."
+            "value" : "Estimates voltage drop and ampacity using the IEC tables for three loaded conductors. Assumes equally loaded cables bunched in air (E) or in conduit (B1), or multicore cables in touching buried ducts (D1, soil 2.5 K·m/W). The model covers up to 20 circuits including parallel runs and 240 mm² per cable. Voltage drop follows IEC 60364-5-52 Annex G: resistance at 70 °C × cosφ plus cable reactance (default 0.08 Ω/km) × sinφ; with parallel cables each run carries I/n. Verify short-circuit performance and protection coordination separately."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estima la caída de tensión y la capacidad de corriente con las tablas IEC para tres conductores cargados. Supone cables con igual carga agrupados al aire (E) o en tubo (B1), o cables multiconductores en conductos enterrados en contacto (D1, suelo de 2,5 K·m/W). Admite hasta 20 circuitos contando los ramales en paralelo y 240 mm² por cable. La caída de tensión solo usa la resistencia a 70 °C. Verifica por separado el cortocircuito y la coordinación de protecciones."
+            "value" : "Estima la caída de tensión y la capacidad de corriente con las tablas IEC para tres conductores cargados. Supone cables con igual carga agrupados al aire (E) o en tubo (B1), o cables multiconductores en conductos enterrados en contacto (D1, suelo de 2,5 K·m/W). Admite hasta 20 circuitos contando los ramales en paralelo y 240 mm² por cable. La caída de tensión sigue la IEC 60364-5-52 anexo G: resistencia a 70 °C × cosφ más reactancia del cable (0,08 Ω/km por defecto) × sinφ; en paralelo, cada cable lleva I/n. Verifica por separado el cortocircuito y la coordinación de protecciones."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estime la chute de tension et le courant admissible selon les tableaux CEI pour trois conducteurs chargés. Hypothèses de pose : câbles également chargés en faisceau à l’air (E) ou sous conduit (B1), ou câbles multiconducteurs en conduits enterrés jointifs (D1, sol de 2,5 K·m/W). Le modèle couvre jusqu’à 20 circuits, liaisons parallèles comprises, et 240 mm² par câble. La chute de tension tient compte de la résistance à 70 °C uniquement. Vérifiez séparément les courts-circuits et la coordination des protections."
+            "value" : "Estime la chute de tension et le courant admissible selon les tableaux CEI pour trois conducteurs chargés. Hypothèses de pose : câbles également chargés en faisceau à l’air (E) ou sous conduit (B1), ou câbles multiconducteurs en conduits enterrés jointifs (D1, sol de 2,5 K·m/W). Le modèle couvre jusqu’à 20 circuits, liaisons parallèles comprises, et 240 mm² par câble. La chute de tension suit la CEI 60364-5-52 annexe G : résistance à 70 °C × cosφ plus réactance du câble (0,08 Ω/km par défaut) × sinφ ; en parallèle, chaque câble porte I/n. Vérifiez séparément les courts-circuits et la coordination des protections."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stima caduta di tensione e portata con le tabelle IEC per tre conduttori caricati. Si assumono cavi con uguale carico raggruppati in aria (E) o in tubo (B1), oppure cavi multipolari in tubi interrati a contatto (D1, terreno da 2,5 K·m/W). Il modello copre fino a 20 circuiti compresi i collegamenti in parallelo e 240 mm² per cavo. La caduta di tensione considera solo la resistenza a 70 °C. Verifica separatamente il cortocircuito e il coordinamento delle protezioni."
+            "value" : "Stima caduta di tensione e portata con le tabelle IEC per tre conduttori caricati. Si assumono cavi con uguale carico raggruppati in aria (E) o in tubo (B1), oppure cavi multipolari in tubi interrati a contatto (D1, terreno da 2,5 K·m/W). Il modello copre fino a 20 circuiti compresi i collegamenti in parallelo e 240 mm² per cavo. La caduta di tensione segue la IEC 60364-5-52 allegato G: resistenza a 70 °C × cosφ più reattanza del cavo (predefinita 0,08 Ω/km) × sinφ; in parallelo ogni cavo porta I/n. Verifica separatamente il cortocircuito e il coordinamento delle protezioni."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "IECの負荷導体3本の表を使い、電圧降下と許容電流を算出します。等負荷のケーブルを空中（E）または管内（B1）で束ねるか、多心ケーブルを互いに接する地中管路（D1、土壌熱抵抗率2.5 K·m/W）に敷設する想定です。並列配線を含む最大20回路、ケーブル1本あたり最大240 mm²に対応します。電圧降下には70 °Cでの抵抗のみを使用します。短絡と保護協調は別途確認してください。"
+            "value" : "IECの負荷導体3本の表を使い、電圧降下と許容電流を算出します。等負荷のケーブルを空中（E）または管内（B1）で束ねるか、多心ケーブルを互いに接する地中管路（D1、土壌熱抵抗率2.5 K·m/W）に敷設する想定です。並列配線を含む最大20回路、ケーブル1本あたり最大240 mm²に対応します。電圧降下は IEC 60364-5-52 附属書 G に従い、70 °C での抵抗 × cosφ にケーブルのリアクタンス（既定 0.08 Ω/km）× sinφ を加えます。並列ケーブルでは各ケーブルが I/n を流します。短絡と保護協調は別途確認してください。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estima a queda de tensão e a capacidade de corrente com as tabelas IEC para três condutores carregados. Considera cabos igualmente carregados agrupados ao ar (E) ou em eletroduto (B1), ou cabos multipolares em dutos enterrados em contato (D1, solo de 2,5 K·m/W). O modelo cobre até 20 circuitos, incluindo os ramais em paralelo, e 240 mm² por cabo. A queda de tensão usa apenas a resistência a 70 °C. Verifique separadamente o curto-circuito e a coordenação das proteções."
+            "value" : "Estima a queda de tensão e a capacidade de corrente com as tabelas IEC para três condutores carregados. Considera cabos igualmente carregados agrupados ao ar (E) ou em eletroduto (B1), ou cabos multipolares em dutos enterrados em contato (D1, solo de 2,5 K·m/W). O modelo cobre até 20 circuitos, incluindo os ramais em paralelo, e 240 mm² por cabo. A queda de tensão segue a IEC 60364-5-52 anexo G: resistência a 70 °C × cosφ mais reatância do cabo (padrão de 0,08 Ω/km) × sinφ; em paralelo, cada cabo conduz I/n. Verifique separadamente o curto-circuito e a coordenação das proteções."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gerilim düşümü ve akım taşıma kapasitesi, üç yüklü iletkene ait IEC tablolarıyla tahmin edilir. Eşit yüklenen kabloların havada (E) veya kanal içinde (B1) demetlendiği ya da çok damarlı kabloların toprakta birbirine temas eden borulara döşendiği (D1, toprak ısıl özdirenci 2,5 K·m/W) varsayılır. Hesap, paralel kollar dahil 20 devreye ve kablo başına 240 mm²’ye kadar geçerlidir. Gerilim düşümünde yalnız 70 °C’deki direnç kullanılır. Kısa devre ve koruma koordinasyonunu ayrıca doğrulayın."
+            "value" : "Gerilim düşümü ve akım taşıma kapasitesi, üç yüklü iletkene ait IEC tablolarıyla tahmin edilir. Eşit yüklenen kabloların havada (E) veya kanal içinde (B1) demetlendiği ya da çok damarlı kabloların toprakta birbirine temas eden borulara döşendiği (D1, toprak ısıl özdirenci 2,5 K·m/W) varsayılır. Hesap, paralel kollar dahil 20 devreye ve kablo başına 240 mm²’ye kadar geçerlidir. Gerilim düşümü IEC 60364-5-52 Ek G'ye göre: 70 °C direnç × cosφ + kablo reaktansı (varsayılan 0,08 Ω/km) × sinφ; paralel kablolarda her kol I/n taşır. Kısa devre ve koruma koordinasyonunu ayrıca doğrulayın."
           }
         }
       }
@@ -3872,49 +3872,49 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nur ohmscher Spannungsfall (cosφ = 1); spezifischer Leiterwiderstand bei 70 °C Betriebstemperatur. Ergebnisse ersetzen keine ingenieurtechnische Prüfung."
+            "value" : "IEC 60364-5-52 Anhang G: ΔU = k × I × L × (ρ × cosφ / S + x × sinφ / 1000), k = 2 einphasig, √3 dreiphasig. Spezifischer Leiterwiderstand bei 70 °C Betriebstemperatur; Kabelreaktanz x standardmäßig 0,08 Ω/km (Herstellerwert eingeben, falls bekannt). Bei cosφ = 1 bleibt nur der ohmsche Anteil. Ergebnisse ersetzen keine ingenieurtechnische Prüfung."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resistive drop only (cosφ = 1); conductor resistivity at 70 °C operating temperature. Results do not replace engineering review."
+            "value" : "IEC 60364-5-52 Annex G: ΔU = k × I × L × (ρ × cosφ / S + x × sinφ / 1000), k = 2 single-phase, √3 three-phase. Conductor resistivity at 70 °C operating temperature; cable reactance x defaults to 0.08 Ω/km (enter the manufacturer value if known). With cosφ = 1 only the resistive drop remains. Results do not replace engineering review."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo caída resistiva (cosφ = 1); resistividad del conductor a 70 °C de temperatura de funcionamiento. Los resultados no sustituyen la revisión de ingeniería."
+            "value" : "IEC 60364-5-52 anexo G: ΔU = k × I × L × (ρ × cosφ / S + x × sinφ / 1000), k = 2 monofásico, √3 trifásico. Resistividad del conductor a 70 °C de temperatura de funcionamiento; reactancia del cable x por defecto 0,08 Ω/km (introduzca el valor del fabricante si lo conoce). Con cosφ = 1 solo queda la caída resistiva. Los resultados no sustituyen la revisión de ingeniería."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chute résistive uniquement (cosφ = 1) ; résistivité du conducteur à 70 °C de température de fonctionnement. Les résultats ne remplacent pas une étude d’ingénierie."
+            "value" : "CEI 60364-5-52 annexe G : ΔU = k × I × L × (ρ × cosφ / S + x × sinφ / 1000), k = 2 en monophasé, √3 en triphasé. Résistivité du conducteur à 70 °C de température de fonctionnement ; réactance du câble x par défaut 0,08 Ω/km (saisissez la valeur du fabricant si elle est connue). Avec cosφ = 1, seule la chute résistive subsiste. Les résultats ne remplacent pas une étude d’ingénierie."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo caduta resistiva (cosφ = 1); resistività del conduttore a 70 °C di temperatura di esercizio. I risultati non sostituiscono la verifica ingegneristica."
+            "value" : "IEC 60364-5-52 allegato G: ΔU = k × I × L × (ρ × cosφ / S + x × sinφ / 1000), k = 2 monofase, √3 trifase. Resistività del conduttore a 70 °C di temperatura di esercizio; reattanza del cavo x predefinita 0,08 Ω/km (inserisci il valore del costruttore se noto). Con cosφ = 1 resta solo la caduta resistiva. I risultati non sostituiscono la verifica ingegneristica."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "抵抗性降下のみ(cosφ = 1)。導体抵抗率は動作温度70 °C時。計算結果は技術者による検証に代わるものではありません。"
+            "value" : "IEC 60364-5-52 附属書 G：ΔU = k × I × L × (ρ × cosφ / S + x × sinφ / 1000)、k は単相 2、三相 √3。導体抵抗率は動作温度 70 °C 時、ケーブルのリアクタンス x は既定 0.08 Ω/km（分かればメーカー値を入力）。cosφ = 1 では抵抗分のみとなります。計算結果は技術者による検証に代わるものではありません。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apenas queda resistiva (cosφ = 1); resistividade do condutor a 70 °C de temperatura de operação. Os resultados não substituem a análise de engenharia."
+            "value" : "IEC 60364-5-52 anexo G: ΔU = k × I × L × (ρ × cosφ / S + x × sinφ / 1000), k = 2 monofásico, √3 trifásico. Resistividade do condutor a 70 °C de temperatura de operação; reatância do cabo x padrão de 0,08 Ω/km (informe o valor do fabricante, se conhecido). Com cosφ = 1 resta apenas a queda resistiva. Os resultados não substituem a análise de engenharia."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yalnızca omik düşüm (cosφ = 1); iletken özdirenci 70 °C işletme sıcaklığında. Sonuçlar mühendislik kontrolünün yerine geçmez."
+            "value" : "IEC 60364-5-52 Ek G: ΔU = k × I × L × (ρ × cosφ / S + x × sinφ / 1000), k = 2 tek faz, √3 üç faz. İletken özdirenci 70 °C işletme sıcaklığında; kablo reaktansı x varsayılan 0,08 Ω/km (biliniyorsa üretici değerini girin). cosφ = 1 girilirse yalnız omik düşüm kalır. Sonuçlar mühendislik kontrolünün yerine geçmez."
           }
         }
       }

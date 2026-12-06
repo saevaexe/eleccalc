@@ -33,12 +33,28 @@ struct CableSectionView: View {
                         PowerInputFields(
                             powerText: $viewModel.powerText,
                             powerUnit: $viewModel.powerUnit,
-                            powerFactorText: $viewModel.powerFactorText
+                            powerFactorText: $viewModel.powerFactorText,
+                            showsPowerFactor: false
                         )
                     }
                     InputFieldView(label: String(localized: "field.length"), text: $viewModel.lengthText, unit: "m")
                     InputFieldView(label: String(localized: "field.voltage"), text: $viewModel.voltageText, unit: "V")
                     InputFieldView(label: String(localized: "field.maxDrop"), text: $viewModel.maxDropPercentText, unit: "%")
+                    // cosφ: güç → akım dönüşümü (kW/MW) ve gerilim düşümünün reaktif bileşeni (IEC 60364-5-52 Ek G)
+                    HStack(alignment: .top, spacing: AppTheme.Spacing.regular) {
+                        InputFieldView(
+                            label: "cosφ",
+                            text: $viewModel.powerFactorText,
+                            unit: "",
+                            isValueAllowed: viewModel.isPowerFactorValid
+                        )
+                        InputFieldView(
+                            label: String(localized: "field.cableReactance"),
+                            text: $viewModel.reactancePerKmText,
+                            unit: "Ω/km",
+                            isValueAllowed: viewModel.isReactanceValid
+                        )
+                    }
                 }
 
                 // Taşıma kapasitesi koşulları (IEC 60364-5-52)
