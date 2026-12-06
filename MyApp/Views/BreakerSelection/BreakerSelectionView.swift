@@ -122,7 +122,7 @@ struct BreakerSelectionView: View {
                             title: String(localized: fuseOk ? "result.fuseProtectionOk" : "result.fuseProtectionFail"),
                             value: fuseOk ? "✓" : "✗",
                             unit: "",
-                            formula: "Ib ≤ In, 1.6×In ≤ 1.45×Iz"
+                            formula: "Ib ≤ In, I₂ ≤ \(1.45.formatted2) × Iz (I₂ = \(BreakerSelectionEngine.conventionalTrippingFactor(device: .fuseGG, rating: viewModel.recommendedFuse ?? 16).formatted2) × In)"
                         )
                     }
                 }

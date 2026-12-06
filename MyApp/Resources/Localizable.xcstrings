@@ -1,6 +1,1490 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "sc.breakingCapacity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breaking capacity Icu/Icn"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kesme kapasitesi Icu/Icn"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schaltvermögen Icu/Icn"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pouvoir de coupure Icu/Icn"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poder de corte Icu/Icn"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potere di interruzione Icu/Icn"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capacidade de interrupção Icu/Icn"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "遮断容量 Icu/Icn"
+          }
+        }
+      }
+    },
+    "sc.breakingCapacity.fuse" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rated breaking capacity"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anma kesme kapasitesi"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bemessungsausschaltvermögen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pouvoir de coupure assigné"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poder de corte asignado"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potere di interruzione nominale"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capacidade de interrupção nominal"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "定格遮断容量"
+          }
+        }
+      }
+    },
+    "sc.check.breaking" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breaking capacity"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kesme kapasitesi"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schaltvermögen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pouvoir de coupure"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poder de corte"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potere di interruzione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capacidade de interrupção"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "遮断容量"
+          }
+        }
+      }
+    },
+    "sc.check.breaking.detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capacity %@ kA ≥ Ik max at the device · estimate at cable origin %@ kA"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapasite %@ kA ≥ cihaz noktasında Ik maks · kablo başı tahmini %@ kA"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vermögen %@ kA ≥ Ik max am Einbauort · Schätzung am Kabelanfang %@ kA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pouvoir %@ kA ≥ Ik max au point d'installation · estimation en tête de câble %@ kA"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poder %@ kA ≥ Ik máx en el punto del dispositivo · estimación en origen del cable %@ kA"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potere %@ kA ≥ Ik max nel punto di installazione · stima all'origine del cavo %@ kA"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capacidade %@ kA ≥ Ik máx no ponto do dispositivo · estimativa na origem do cabo %@ kA"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "容量 %@ kA ≥ 設置点の Ik max · ケーブル始端の推定値 %@ kA"
+          }
+        }
+      }
+    },
+    "sc.check.breaking.detailVerified" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rule: capacity ≥ Ik max · capacity %1$@ kA · verified Ik max %2$@ kA (used for the verdict) · estimate at cable origin %3$@ kA"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kural: kapasite ≥ Ik maks · kapasite %1$@ kA · doğrulanmış Ik maks %2$@ kA (karar bu değerle) · kablo başı tahmini %3$@ kA"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regel: Vermögen ≥ Ik max · Vermögen %1$@ kA · bestätigter Ik max %2$@ kA (Grundlage der Bewertung) · Schätzung am Kabelanfang %3$@ kA"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Règle : pouvoir ≥ Ik max · pouvoir %1$@ kA · Ik max vérifié %2$@ kA (base du verdict) · estimation en tête de câble %3$@ kA"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regla: poder ≥ Ik máx · poder %1$@ kA · Ik máx verificada %2$@ kA (base del resultado) · estimación en origen del cable %3$@ kA"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regola: potere ≥ Ik max · potere %1$@ kA · Ik max verificata %2$@ kA (base della verifica) · stima all'origine del cavo %3$@ kA"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regra: capacidade ≥ Ik máx · capacidade %1$@ kA · Ik máx verificada %2$@ kA (base do resultado) · estimativa na origem do cabo %3$@ kA"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "条件：容量 ≥ Ik max · 容量 %1$@ kA · 確認済み Ik max %2$@ kA（判定の根拠）· ケーブル始端の推定値 %3$@ kA"
+          }
+        }
+      }
+    },
+    "sc.check.disconnection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instantaneous trip threshold (TN)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ani açma eşiği (TN)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unverzögerte Auslöseschwelle (TN)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuil de déclenchement instantané (TN)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umbral de disparo instantáneo (TN)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soglia di intervento istantaneo (TN)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limiar de disparo instantâneo (TN)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "瞬時引外ししきい値（TN）"
+          }
+        }
+      }
+    },
+    "sc.check.thermal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Short-circuit thermal withstand"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kısa devre termik dayanımı"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thermische Kurzschlussfestigkeit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tenue thermique en court-circuit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resistencia térmica al cortocircuito"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tenuta termica al cortocircuito"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suportabilidade térmica ao curto-circuito"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "短絡時の熱的耐量"
+          }
+        }
+      }
+    },
+    "sc.check.thermal.detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phase %@ A²s (k %@) · PE %@ A²s (k %@)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faz %@ A²s (k %@) · PE %@ A²s (k %@)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Außenleiter %@ A²s (k %@) · PE %@ A²s (k %@)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phase %@ A²s (k %@) · PE %@ A²s (k %@)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fase %@ A²s (k %@) · PE %@ A²s (k %@)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fase %@ A²s (k %@) · PE %@ A²s (k %@)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fase %@ A²s (k %@) · PE %@ A²s (k %@)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相 %@ A²s（k %@）· PE %@ A²s（k %@）"
+          }
+        }
+      }
+    },
+    "sc.device" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device / curve"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cihaz / eğri"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerät / Kennlinie"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appareil / courbe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivo / curva"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivo / curva"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivo / curva"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "装置 / 特性"
+          }
+        }
+      }
+    },
+    "sc.device.none" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yok"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguno"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuno"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "なし"
+          }
+        }
+      }
+    },
+    "sc.instantaneousSetting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instantaneous setting Ii"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ani açma ayarı Ii"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unverzögerte Einstellung Ii"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglage instantané Ii"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuste instantáneo Ii"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regolazione istantanea Ii"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuste instantâneo Ii"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "瞬時引外し設定 Ii"
+          }
+        }
+      }
+    },
+    "sc.letThrough" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let-through I²t (manufacturer)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geçirgen enerji I²t (üretici)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durchlassenergie I²t (Hersteller)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contrainte thermique I²t (fabricant)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energía específica I²t (fabricante)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energia specifica passante I²t (costruttore)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energia específica I²t (fabricante)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通過エネルギー I²t（メーカー）"
+          }
+        }
+      }
+    },
+    "sc.note.belowInstantaneous" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 min is below the guaranteed instantaneous trip current Ia: instantaneous tripping is not guaranteed (the device may still trip instantaneously within its tolerance band). Read the tripping time from the manufacturer's curve and compare it with the applicable TN time (IEC 60364-4-41 Table 41.1)."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 min, garanti edilen ani açma akımının (Ia) altında: ani açma garanti edilmez (cihaz tolerans bandı içinde yine ani açabilir). Açma süresini üretici eğrisinden okuyup geçerli TN süresiyle karşılaştırın (IEC 60364-4-41 Tablo 41.1)."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 min liegt unter dem garantierten unverzögerten Auslösestrom Ia: Unverzögerte Auslösung ist nicht garantiert (innerhalb des Toleranzbands kann das Gerät dennoch unverzögert auslösen). Auslösezeit aus der Herstellerkennlinie ablesen und mit der zulässigen TN-Abschaltzeit vergleichen (IEC 60364-4-41 Tabelle 41.1)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 min est inférieur au courant de déclenchement instantané garanti Ia : le déclenchement instantané n'est pas garanti (l'appareil peut tout de même déclencher instantanément dans sa bande de tolérance). Relevez le temps de coupure sur la courbe du fabricant et comparez-le au temps TN applicable (CEI 60364-4-41 tableau 41.1)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 mín está por debajo de la corriente de disparo instantáneo garantizada Ia: el disparo instantáneo no está garantizado (el dispositivo aún puede disparar de forma instantánea dentro de su banda de tolerancia). Lea el tiempo de disparo en la curva del fabricante y compárelo con el tiempo TN aplicable (IEC 60364-4-41 tabla 41.1)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 min è inferiore alla corrente di intervento istantaneo garantita Ia: l'intervento istantaneo non è garantito (il dispositivo può comunque intervenire istantaneamente nella sua banda di tolleranza). Leggi il tempo di intervento sulla curva del costruttore e confrontalo con il tempo TN applicabile (IEC 60364-4-41 tabella 41.1)."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 mín está abaixo da corrente de disparo instantâneo garantida Ia: o disparo instantâneo não é garantido (o dispositivo ainda pode disparar instantaneamente dentro da sua faixa de tolerância). Leia o tempo de disparo na curva do fabricante e compare com o tempo TN aplicável (IEC 60364-4-41 tabela 41.1)."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 min が保証される瞬時引外し電流 Ia を下回っています。瞬時引外しは保証されません（許容差の範囲内で瞬時に動作する場合もあります）。メーカーの特性から動作時間を読み取り、該当する TN 遮断時間（IEC 60364-4-41 表 41.1）と比較してください。"
+          }
+        }
+      }
+    },
+    "sc.note.mccbTime" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Threshold met. For MCCBs the tripping time is not fixed by the standard: take the total clearing time from the manufacturer and compare it with the applicable TN time (IEC 60364-4-41 Table 41.1)."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eşik sağlanıyor. MCCB'de açma süresi standartla sabit değildir: toplam kesme süresini üreticiden alıp geçerli TN süresiyle karşılaştırın (IEC 60364-4-41 Tablo 41.1)."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schwelle erfüllt. Bei Leistungsschaltern ist die Auslösezeit nicht genormt: Gesamtausschaltzeit beim Hersteller erfragen und mit der zulässigen TN-Abschaltzeit vergleichen (IEC 60364-4-41 Tabelle 41.1)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuil respecté. Pour un disjoncteur industriel, le temps de coupure n'est pas fixé par la norme : prenez le temps de coupure total du fabricant et comparez-le au temps TN applicable (CEI 60364-4-41 tableau 41.1)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umbral cumplido. En interruptores de caja moldeada el tiempo de disparo no lo fija la norma: tome el tiempo total de corte del fabricante y compárelo con el tiempo TN aplicable (IEC 60364-4-41 tabla 41.1)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soglia rispettata. Per gli MCCB il tempo di intervento non è fissato dalla norma: prendi il tempo totale di interruzione dal costruttore e confrontalo con il tempo TN applicabile (IEC 60364-4-41 tabella 41.1)."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limiar atendido. Em disjuntores em caixa moldada o tempo de disparo não é fixado pela norma: obtenha o tempo total de interrupção do fabricante e compare com o tempo TN aplicável (IEC 60364-4-41 tabela 41.1)."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "しきい値は満たしています。MCCB の動作時間は規格で固定されていないため、メーカーの全遮断時間を確認し、該当する TN 遮断時間（IEC 60364-4-41 表 41.1）と比較してください。"
+          }
+        }
+      }
+    },
+    "sc.protection.section" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protective device check"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koruma cihazı kontrolü"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfung der Schutzeinrichtung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérification du dispositif de protection"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificación del dispositivo de protección"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica del dispositivo di protezione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificação do dispositivo de proteção"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保護装置の確認"
+          }
+        }
+      }
+    },
+    "sc.rating" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rated current In / Ir"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anma akımı In / Ir"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bemessungsstrom In / Ir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Courant assigné In / Ir"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corriente asignada In / Ir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrente nominale In / Ir"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corrente nominal In / Ir"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "定格電流 In / Ir"
+          }
+        }
+      }
+    },
+    "sc.reason.estimateExceeds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warning: the estimated Ik3 max is higher than this breaking capacity. Confirm the prospective current before using this device."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uyarı: tahmini Ik3 maks bu kesme kapasitesinden büyük. Bu cihazı kullanmadan önce beklenen akımı doğrulayın."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achtung: Der geschätzte Ik3 max ist größer als dieses Schaltvermögen. Vor dem Einsatz den Kurzschlussstrom bestätigen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attention : l'Ik3 max estimé dépasse ce pouvoir de coupure. Confirmez le courant présumé avant d'utiliser cet appareil."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atención: la Ik3 máx estimada supera este poder de corte. Confirme la corriente prevista antes de usar este dispositivo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attenzione: l'Ik3 max stimata supera questo potere di interruzione. Conferma la corrente presunta prima di usare il dispositivo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atenção: a Ik3 máx estimada é maior que esta capacidade de interrupção. Confirme a corrente presumida antes de usar este dispositivo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "注意：推定 Ik3 max がこの遮断容量を上回っています。この装置を使用する前に推定電流を確認してください。"
+          }
+        }
+      }
+    },
+    "sc.reason.estimatedMinimum" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 min is only an estimate (no Sk\" min). The real minimum fault current may be lower; enter Sk\" min or measure the loop impedance."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 min yalnızca tahmin (Sk\" min yok). Gerçek en düşük arıza akımı daha küçük olabilir; Sk\" min girin veya çevrim empedansını ölçün."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 min ist nur ein Schätzwert (kein Sk\" min). Der tatsächliche minimale Fehlerstrom kann kleiner sein; Sk\" min eingeben oder die Schleifenimpedanz messen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 min n'est qu'une estimation (pas de Sk\" min). Le courant de défaut minimal réel peut être plus faible ; saisissez Sk\" min ou mesurez l'impédance de boucle."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 mín es solo una estimación (sin Sk\" mín). La corriente de defecto mínima real puede ser menor; introduzca Sk\" mín o mida la impedancia del bucle."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 min è solo una stima (manca Sk\" min). La corrente di guasto minima reale può essere inferiore; inserisci Sk\" min o misura l'impedenza dell'anello."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 mín é apenas uma estimativa (sem Sk\" mín). A corrente de falta mínima real pode ser menor; informe Sk\" mín ou meça a impedância do laço."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik1 min は推定値にすぎません（Sk\" min 未入力）。実際の最小故障電流はこれより小さい可能性があります。Sk\" min を入力するか、ループインピーダンスを測定してください。"
+          }
+        }
+      }
+    },
+    "sc.reason.fuseCurve" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gG fuses need the manufacturer's time-current curve: read the current for the applicable TN time (IEC 60364-4-41 Table 41.1) and compare it with Ik1 min."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gG sigortada üreticinin zaman-akım eğrisi gerekir: geçerli TN süresi (IEC 60364-4-41 Tablo 41.1) için akımı eğriden okuyup Ik1 min ile karşılaştırın."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für gG-Sicherungen ist die Zeit-Strom-Kennlinie des Herstellers nötig: Strom für die zulässige TN-Abschaltzeit (IEC 60364-4-41 Tabelle 41.1) ablesen und mit Ik1 min vergleichen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les fusibles gG nécessitent la courbe temps-courant du fabricant : relevez le courant pour le temps TN applicable (CEI 60364-4-41 tableau 41.1) et comparez-le à Ik1 min."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los fusibles gG requieren la curva tiempo-corriente del fabricante: lea la corriente para el tiempo TN aplicable (IEC 60364-4-41 tabla 41.1) y compárela con Ik1 mín."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I fusibili gG richiedono la curva tempo-corrente del costruttore: leggi la corrente per il tempo TN applicabile (IEC 60364-4-41 tabella 41.1) e confrontala con Ik1 min."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fusíveis gG exigem a curva tempo-corrente do fabricante: leia a corrente para o tempo TN aplicável (IEC 60364-4-41 tabela 41.1) e compare com Ik1 mín."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gG ヒューズにはメーカーの時間-電流特性が必要です。該当する TN 遮断時間（IEC 60364-4-41 表 41.1）に対応する電流を読み取り、Ik1 min と比較してください。"
+          }
+        }
+      }
+    },
+    "sc.reason.letThrough" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the manufacturer's worst-case let-through I²t for this device, setting and voltage over the whole fault current range; it is compared with the cable values above (k²S²)."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üreticinin bu cihaz, ayar ve gerilim için tüm arıza akımı aralığındaki en kötü geçirgen enerji I²t değerini girin; yukarıdaki kablo değerleriyle (k²S²) karşılaştırılır."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die ungünstigste Durchlassenergie I²t des Herstellers für dieses Gerät, diese Einstellung und Spannung über den gesamten Fehlerstrombereich eingeben; sie wird mit den Kabelwerten oben (k²S²) verglichen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez la contrainte I²t la plus défavorable donnée par le fabricant pour cet appareil, ce réglage et cette tension sur toute la plage de courants de défaut ; elle est comparée aux valeurs du câble ci-dessus (k²S²)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduzca la I²t más desfavorable del fabricante para este dispositivo, ajuste y tensión en todo el rango de corrientes de defecto; se compara con los valores del cable de arriba (k²S²)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci l'I²t più sfavorevole indicata dal costruttore per questo dispositivo, regolazione e tensione su tutto il campo delle correnti di guasto; viene confrontata con i valori del cavo sopra (k²S²)."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informe a I²t mais desfavorável do fabricante para este dispositivo, ajuste e tensão em toda a faixa de correntes de falta; ela é comparada com os valores do cabo acima (k²S²)."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この装置・設定・電圧について、故障電流範囲全体で最も厳しいメーカーの通過エネルギー I²t を入力してください。上記のケーブル値（k²S²）と比較します。"
+          }
+        }
+      }
+    },
+    "sc.reason.missingSetting" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the instantaneous setting Ii. The check uses 1.2 × Ii (±20 % tolerance, IEC 60947-2)."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ani açma ayarı Ii'yi girin. Kontrolde 1,2 × Ii kullanılır (±%20 tolerans, IEC 60947-2)."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unverzögerte Einstellung Ii eingeben. Geprüft wird mit 1,2 × Ii (±20 % Toleranz, IEC 60947-2)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisissez le réglage instantané Ii. La vérification utilise 1,2 × Ii (tolérance ±20 %, CEI 60947-2)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduzca el ajuste instantáneo Ii. Se comprueba con 1,2 × Ii (tolerancia ±20 %, IEC 60947-2)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci la regolazione istantanea Ii. La verifica usa 1,2 × Ii (tolleranza ±20 %, IEC 60947-2)."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informe o ajuste instantâneo Ii. A verificação usa 1,2 × Ii (tolerância de ±20 %, IEC 60947-2)."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "瞬時引外し設定 Ii を入力してください。確認には 1.2 × Ii を使用します（許容差 ±20 %、IEC 60947-2）。"
+          }
+        }
+      }
+    },
+    "sc.reason.outsideMcbScope" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IEC 60898-1 covers circuit-breakers up to 440 V (phase to phase) and 125 A. Outside this range its trip thresholds and times cannot be used; check the manufacturer's data (e.g. an IEC 60947-2 device)."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IEC 60898-1 en fazla 440 V (fazlar arası) ve 125 A'lik otomatik sigortaları kapsar. Bu aralığın dışında standardın açma eşikleri ve süreleri kullanılamaz; üretici verisine bakın (ör. IEC 60947-2 cihaz)."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IEC 60898-1 gilt für LS-Schalter bis 440 V (Außenleiter) und 125 A. Außerhalb dieses Bereichs dürfen ihre Auslöseschwellen und -zeiten nicht verwendet werden; Herstellerangaben prüfen (z. B. Gerät nach IEC 60947-2)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La CEI 60898-1 couvre les disjoncteurs jusqu'à 440 V (entre phases) et 125 A. Hors de ce domaine, ses seuils et temps de déclenchement ne s'appliquent pas ; consultez les données du fabricant (p. ex. appareil CEI 60947-2)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IEC 60898-1 cubre interruptores automáticos hasta 440 V (entre fases) y 125 A. Fuera de este rango no se pueden usar sus umbrales ni tiempos de disparo; consulte los datos del fabricante (p. ej., dispositivo IEC 60947-2)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La IEC 60898-1 copre gli interruttori fino a 440 V (tra le fasi) e 125 A. Fuori da questo campo le sue soglie e i tempi di intervento non si applicano; consulta i dati del costruttore (es. dispositivo IEC 60947-2)."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A IEC 60898-1 abrange disjuntores até 440 V (entre fases) e 125 A. Fora dessa faixa, seus limiares e tempos de disparo não se aplicam; consulte os dados do fabricante (ex.: dispositivo IEC 60947-2)."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IEC 60898-1 の対象は 440 V（線間）・125 A までの配線用遮断器です。この範囲外では規格の引外ししきい値と時間は使えません。メーカーデータ（例：IEC 60947-2 機器）を確認してください。"
+          }
+        }
+      }
+    },
+    "sc.reason.verifiedMaximum" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik3 max here is a model estimate, not a verified upper bound. Enter the verified prospective current at the point where the device is installed (network operator or study)."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buradaki Ik3 maks bir model tahminidir, doğrulanmış üst sınır değildir. Cihazın takıldığı noktadaki doğrulanmış beklenen akımı girin (dağıtım şirketi veya çalışma)."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik3 max ist hier eine Modellschätzung, keine gesicherte Obergrenze. Den gesicherten Kurzschlussstrom am Einbauort des Geräts eingeben (Netzbetreiber oder Berechnung)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ici, Ik3 max est une estimation de modèle et non une borne supérieure vérifiée. Saisissez le courant présumé vérifié au point d'installation de l'appareil (gestionnaire de réseau ou étude)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aquí Ik3 máx es una estimación del modelo, no un límite superior verificado. Introduzca la corriente prevista verificada en el punto donde se instala el dispositivo (distribuidora o estudio)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qui Ik3 max è una stima del modello, non un limite superiore verificato. Inserisci la corrente presunta verificata nel punto di installazione del dispositivo (distributore o studio)."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aqui Ik3 máx é uma estimativa do modelo, não um limite superior verificado. Informe a corrente presumida verificada no ponto de instalação do dispositivo (distribuidora ou estudo)."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ここでの Ik3 max はモデル推定値であり、検証済みの上限ではありません。装置の設置点における検証済み推定電流（電力会社または検討結果）を入力してください。"
+          }
+        }
+      }
+    },
+    "sc.verdict.notSatisfied" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not met"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağlanmıyor"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht erfüllt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non satisfait"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No cumple"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non soddisfatto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não atende"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不適合"
+          }
+        }
+      }
+    },
+    "sc.verdict.satisfiedData" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK (entered data)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygun (girilen veriyle)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erfüllt (eingegebene Daten)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conforme (données saisies)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cumple (datos introducidos)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conforme (dati inseriti)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atende (dados informados)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "適合（入力データ）"
+          }
+        }
+      }
+    },
+    "sc.verdict.satisfiedModel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK (model)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygun (model)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erfüllt (Modell)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conforme (modèle)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cumple (modelo)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conforme (modello)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atende (modelo)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "適合（モデル）"
+          }
+        }
+      }
+    },
+    "sc.verdict.unverifiable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cannot be verified"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doğrulanamadı"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht nachweisbar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non vérifiable"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No verificable"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non verificabile"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não verificável"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "確認できません"
+          }
+        }
+      }
+    },
+    "sc.verifiedMaximum" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verified Ik max at device"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cihaz noktasında doğrulanmış Ik maks"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesicherter Ik max am Einbauort"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik max vérifié au point d'installation"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik máx verificada en el dispositivo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik max verificata nel punto di installazione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ik máx verificada no dispositivo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設置点の検証済み Ik max"
+          }
+        }
+      }
+    },
     "sc.loadLoss" : {
       "localizations" : {
         "en" : {
@@ -2282,49 +3766,49 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "IEC 60909 method for low-voltage systems (100–1000 V). Maximum currents: c max, Sk\" max (c_Q 1.10; infinite network if empty), transformer correction factor K_T and nominal conductor resistance at 20 °C (ρ20/S: Cu 0.017241, Al 0.028264 Ω·mm²/m; an estimate, not a verified lower bound). Minimum currents: c min, Sk\" min (c_Q 1.00), IEC 60228 class 2 maximum resistance and, as a conservative scenario, the end-of-fault temperature of each conductor (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, XLPE 250 °C; IEC 60364-4-43). Enter Sk\" values as defined by the network operator for these c_Q factors. c values: ±6 % 1.05/0.95, ±10 % 1.10/0.90. Phase-to-earth currents are a model estimate: Dyn transformer with Z0T = Z1T, PE in the same cable, neutral-earth impedance ignored. Without Pk the transformer is taken as purely reactive; motor contribution is ignored. Check breaking capacities with manufacturer data. Results do not replace loop impedance measurement or engineering review."
+            "value" : "IEC 60909 method for low-voltage systems (100–1000 V). Maximum currents: c max, Sk\" max (c_Q 1.10; infinite network if empty), transformer correction factor K_T and nominal conductor resistance at 20 °C (ρ20/S: Cu 0.017241, Al 0.028264 Ω·mm²/m; an estimate, not a verified lower bound). Minimum currents: c min, Sk\" min (c_Q 1.00), IEC 60228 class 2 maximum resistance and, as a conservative scenario, the end-of-fault temperature of each conductor (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, XLPE 250 °C; IEC 60364-4-43). Enter Sk\" values as defined by the network operator for these c_Q factors. c values: ±6 % 1.05/0.95, ±10 % 1.10/0.90. Phase-to-earth currents are a model estimate: Dyn transformer with Z0T = Z1T, PE in the same cable, neutral-earth impedance ignored. Without Pk the transformer is taken as purely reactive; motor contribution is ignored. Check breaking capacities with manufacturer data. Results do not replace loop impedance measurement or engineering review. Protection check (threshold only): MCB B/C/D instantaneous limit 5/10/20 × In with t < 0.1 s (IEC 60898-1; special D up to 50 In: check the manufacturer); MCCB 1.2 × Ii (±20 %, IEC 60947-2), time from the manufacturer. \"OK (model)\" only with Sk\" min. Breaking capacity is compared with the current at the device location (cable origin), at the installation voltage. Cable k: Cu PVC 115/103, XLPE 143; Al PVC 76/68, XLPE 94 (IEC 60364-4-43)."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AG sistemleri (100–1000 V) için IEC 60909 yöntemi. Maksimum akımlar: c maks, Sk\" maks (c_Q 1,10; boşsa sonsuz şebeke), trafo düzeltme katsayısı K_T ve 20 °C'de nominal iletken direnci (ρ20/S: Cu 0,017241, Al 0,028264 Ω·mm²/m; doğrulanmış alt sınır değil, tahmin). Minimum akımlar: c min, Sk\" min (c_Q 1,00), IEC 60228 sınıf 2 maksimum direnç ve ihtiyatlı senaryo olarak her iletkenin kısa devre sonu sıcaklığı (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, XLPE 250 °C; IEC 60364-4-43). Sk\" değerlerini dağıtım şirketinin bu c_Q katsayılarıyla verdiği şekilde girin. c değerleri: ±%6 1,05/0,95, ±%10 1,10/0,90. Faz-toprak akımları bir model tahminidir: Z0T = Z1T kabul edilen Dyn trafo, PE aynı kabloda, nötr-toprak empedansı ihmal. Pk girilmezse trafo saf reaktif kabul edilir; motor katkısı ihmal edilir. Kesme kapasitelerini üretici verisiyle doğrulayın. Sonuçlar çevrim empedansı ölçümünün ve mühendislik kontrolünün yerini tutmaz."
+            "value" : "AG sistemleri (100–1000 V) için IEC 60909 yöntemi. Maksimum akımlar: c maks, Sk\" maks (c_Q 1,10; boşsa sonsuz şebeke), trafo düzeltme katsayısı K_T ve 20 °C'de nominal iletken direnci (ρ20/S: Cu 0,017241, Al 0,028264 Ω·mm²/m; doğrulanmış alt sınır değil, tahmin). Minimum akımlar: c min, Sk\" min (c_Q 1,00), IEC 60228 sınıf 2 maksimum direnç ve ihtiyatlı senaryo olarak her iletkenin kısa devre sonu sıcaklığı (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, XLPE 250 °C; IEC 60364-4-43). Sk\" değerlerini dağıtım şirketinin bu c_Q katsayılarıyla verdiği şekilde girin. c değerleri: ±%6 1,05/0,95, ±%10 1,10/0,90. Faz-toprak akımları bir model tahminidir: Z0T = Z1T kabul edilen Dyn trafo, PE aynı kabloda, nötr-toprak empedansı ihmal. Pk girilmezse trafo saf reaktif kabul edilir; motor katkısı ihmal edilir. Kesme kapasitelerini üretici verisiyle doğrulayın. Sonuçlar çevrim empedansı ölçümünün ve mühendislik kontrolünün yerini tutmaz. Koruma kontrolü (yalnız eşik): MCB B/C/D ani açma üst sınırı 5/10/20 × In, t < 0,1 s (IEC 60898-1; özel D tipi 50 In'e kadar çıkabilir, üreticiye bakın); MCCB 1,2 × Ii (±%20, IEC 60947-2), süre üreticiden. \"Uygun (model)\" yalnız Sk\" min ile. Kesme kapasitesi, kurulum gerilimindeki değeriyle cihazın takıldığı noktadaki (kablo başı) akımla karşılaştırılır. Kablo k: Cu PVC 115/103, XLPE 143; Al PVC 76/68, XLPE 94 (IEC 60364-4-43)."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verfahren nach IEC 60909 für Niederspannungsnetze (100–1000 V). Maximale Ströme: c max, Sk\" max (c_Q 1,10; leer = unendliches Netz), Korrekturfaktor K_T und nominaler Leiterwiderstand bei 20 °C (ρ20/S: Cu 0,017241, Al 0,028264 Ω·mm²/m; Schätzwert, keine gesicherte Untergrenze). Minimale Ströme: c min, Sk\" min (c_Q 1,00), Höchstwiderstand nach IEC 60228 Klasse 2 und – als konservatives Szenario – Kurzschluss-Endtemperatur jedes Leiters (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, VPE 250 °C; IEC 60364-4-43). Sk\"-Werte so eingeben, wie der Netzbetreiber sie für diese c_Q-Faktoren angibt. c-Werte: ±6 % 1,05/0,95, ±10 % 1,10/0,90. Einpolige Ströme sind eine Modellschätzung: Dyn-Transformator mit Z0T = Z1T, PE im selben Kabel, Impedanz Neutralleiter–Erde vernachlässigt. Ohne Pk gilt der Transformator als rein induktiv; Motorbeiträge werden vernachlässigt. Schaltvermögen mit Herstellerdaten prüfen. Die Ergebnisse ersetzen keine Schleifenimpedanzmessung oder Fachplanung."
+            "value" : "Verfahren nach IEC 60909 für Niederspannungsnetze (100–1000 V). Maximale Ströme: c max, Sk\" max (c_Q 1,10; leer = unendliches Netz), Korrekturfaktor K_T und nominaler Leiterwiderstand bei 20 °C (ρ20/S: Cu 0,017241, Al 0,028264 Ω·mm²/m; Schätzwert, keine gesicherte Untergrenze). Minimale Ströme: c min, Sk\" min (c_Q 1,00), Höchstwiderstand nach IEC 60228 Klasse 2 und – als konservatives Szenario – Kurzschluss-Endtemperatur jedes Leiters (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, VPE 250 °C; IEC 60364-4-43). Sk\"-Werte so eingeben, wie der Netzbetreiber sie für diese c_Q-Faktoren angibt. c-Werte: ±6 % 1,05/0,95, ±10 % 1,10/0,90. Einpolige Ströme sind eine Modellschätzung: Dyn-Transformator mit Z0T = Z1T, PE im selben Kabel, Impedanz Neutralleiter–Erde vernachlässigt. Ohne Pk gilt der Transformator als rein induktiv; Motorbeiträge werden vernachlässigt. Schaltvermögen mit Herstellerdaten prüfen. Die Ergebnisse ersetzen keine Schleifenimpedanzmessung oder Fachplanung. Schutzprüfung (nur Schwelle): unverzögerte Auslösegrenze LS B/C/D 5/10/20 × In mit t < 0,1 s (IEC 60898-1; Sonder-D bis 50 In: Herstellerangaben prüfen); Leistungsschalter 1,2 × Ii (±20 %, IEC 60947-2), Zeit laut Hersteller. \"Erfüllt (Modell)\" nur mit Sk\" min. Das Schaltvermögen bei Anlagenspannung wird mit dem Strom am Einbauort (Kabelanfang) verglichen. Kabel-k: Cu PVC 115/103, VPE 143; Al PVC 76/68, VPE 94 (IEC 60364-4-43)."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Méthode CEI 60909 pour les réseaux BT (100–1000 V). Courants maximaux : c max, Sk\" max (c_Q 1,10 ; réseau infini si vide), facteur de correction K_T et résistance nominale des conducteurs à 20 °C (ρ20/S : Cu 0,017241, Al 0,028264 Ω·mm²/m ; estimation, pas une borne inférieure vérifiée). Courants minimaux : c min, Sk\" min (c_Q 1,00), résistance maximale CEI 60228 classe 2 et, par prudence, température de fin de court-circuit de chaque conducteur (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, PR 250 °C ; CEI 60364-4-43). Saisissez les valeurs Sk\" telles que le gestionnaire de réseau les donne pour ces facteurs c_Q. Valeurs de c : ±6 % 1,05/0,95, ±10 % 1,10/0,90. Les courants phase-terre sont une estimation de modèle : transformateur Dyn avec Z0T = Z1T, PE dans le même câble, impédance neutre-terre négligée. Sans Pk, le transformateur est considéré purement inductif ; la contribution des moteurs est négligée. Vérifiez les pouvoirs de coupure avec les données du fabricant. Les résultats ne remplacent ni la mesure de l'impédance de boucle ni une étude d'ingénierie."
+            "value" : "Méthode CEI 60909 pour les réseaux BT (100–1000 V). Courants maximaux : c max, Sk\" max (c_Q 1,10 ; réseau infini si vide), facteur de correction K_T et résistance nominale des conducteurs à 20 °C (ρ20/S : Cu 0,017241, Al 0,028264 Ω·mm²/m ; estimation, pas une borne inférieure vérifiée). Courants minimaux : c min, Sk\" min (c_Q 1,00), résistance maximale CEI 60228 classe 2 et, par prudence, température de fin de court-circuit de chaque conducteur (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, PR 250 °C ; CEI 60364-4-43). Saisissez les valeurs Sk\" telles que le gestionnaire de réseau les donne pour ces facteurs c_Q. Valeurs de c : ±6 % 1,05/0,95, ±10 % 1,10/0,90. Les courants phase-terre sont une estimation de modèle : transformateur Dyn avec Z0T = Z1T, PE dans le même câble, impédance neutre-terre négligée. Sans Pk, le transformateur est considéré purement inductif ; la contribution des moteurs est négligée. Vérifiez les pouvoirs de coupure avec les données du fabricant. Les résultats ne remplacent ni la mesure de l'impédance de boucle ni une étude d'ingénierie. Vérification de la protection (seuil uniquement) : limite de déclenchement instantané des disjoncteurs modulaires B/C/D 5/10/20 × In avec t < 0,1 s (CEI 60898-1 ; D spécial jusqu'à 50 In : voir le fabricant) ; disjoncteur industriel 1,2 × Ii (±20 %, CEI 60947-2), temps selon le fabricant. « Conforme (modèle) » uniquement avec Sk\" min. Le pouvoir de coupure à la tension de l'installation est comparé au courant au point d'installation (tête de câble). k du câble : Cu PVC 115/103, PR 143 ; Al PVC 76/68, PR 94 (CEI 60364-4-43)."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Método IEC 60909 para redes de BT (100–1000 V). Corrientes máximas: c máx, Sk\" máx (c_Q 1,10; red infinita si está vacío), factor de corrección K_T y resistencia nominal del conductor a 20 °C (ρ20/S: Cu 0,017241, Al 0,028264 Ω·mm²/m; una estimación, no un límite inferior verificado). Corrientes mínimas: c mín, Sk\" mín (c_Q 1,00), resistencia máxima IEC 60228 clase 2 y, como escenario prudente, la temperatura final de cortocircuito de cada conductor (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, XLPE 250 °C; IEC 60364-4-43). Introduzca los valores Sk\" tal como los da la distribuidora para estos factores c_Q. Valores de c: ±6 % 1,05/0,95, ±10 % 1,10/0,90. Las corrientes fase-tierra son una estimación del modelo: transformador Dyn con Z0T = Z1T, PE en el mismo cable, impedancia neutro-tierra ignorada. Sin Pk el transformador se considera puramente reactivo; se ignora la aportación de motores. Compruebe los poderes de corte con los datos del fabricante. Los resultados no sustituyen la medición de la impedancia del bucle ni una revisión de ingeniería."
+            "value" : "Método IEC 60909 para redes de BT (100–1000 V). Corrientes máximas: c máx, Sk\" máx (c_Q 1,10; red infinita si está vacío), factor de corrección K_T y resistencia nominal del conductor a 20 °C (ρ20/S: Cu 0,017241, Al 0,028264 Ω·mm²/m; una estimación, no un límite inferior verificado). Corrientes mínimas: c mín, Sk\" mín (c_Q 1,00), resistencia máxima IEC 60228 clase 2 y, como escenario prudente, la temperatura final de cortocircuito de cada conductor (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, XLPE 250 °C; IEC 60364-4-43). Introduzca los valores Sk\" tal como los da la distribuidora para estos factores c_Q. Valores de c: ±6 % 1,05/0,95, ±10 % 1,10/0,90. Las corrientes fase-tierra son una estimación del modelo: transformador Dyn con Z0T = Z1T, PE en el mismo cable, impedancia neutro-tierra ignorada. Sin Pk el transformador se considera puramente reactivo; se ignora la aportación de motores. Compruebe los poderes de corte con los datos del fabricante. Los resultados no sustituyen la medición de la impedancia del bucle ni una revisión de ingeniería. Verificación de la protección (solo umbral): límite de disparo instantáneo de PIA B/C/D 5/10/20 × In con t < 0,1 s (IEC 60898-1; D especial hasta 50 In: consulte al fabricante); interruptor de caja moldeada 1,2 × Ii (±20 %, IEC 60947-2), tiempo según el fabricante. «Cumple (modelo)» solo con Sk\" mín. El poder de corte a la tensión de la instalación se compara con la corriente en el punto del dispositivo (origen del cable). k del cable: Cu PVC 115/103, XLPE 143; Al PVC 76/68, XLPE 94 (IEC 60364-4-43)."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Metodo IEC 60909 per sistemi BT (100–1000 V). Correnti massime: c max, Sk\" max (c_Q 1,10; rete infinita se vuoto), fattore di correzione K_T e resistenza nominale del conduttore a 20 °C (ρ20/S: Cu 0,017241, Al 0,028264 Ω·mm²/m; una stima, non un limite inferiore verificato). Correnti minime: c min, Sk\" min (c_Q 1,00), resistenza massima IEC 60228 classe 2 e, come scenario prudente, la temperatura finale di cortocircuito di ciascun conduttore (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, XLPE 250 °C; IEC 60364-4-43). Inserisci i valori Sk\" come forniti dal distributore per questi fattori c_Q. Valori di c: ±6 % 1,05/0,95, ±10 % 1,10/0,90. Le correnti fase-terra sono una stima del modello: trasformatore Dyn con Z0T = Z1T, PE nello stesso cavo, impedenza neutro-terra trascurata. Senza Pk il trasformatore è considerato puramente reattivo; il contributo dei motori è trascurato. Verifica i poteri di interruzione con i dati del costruttore. I risultati non sostituiscono la misura dell'impedenza dell'anello o una verifica progettuale."
+            "value" : "Metodo IEC 60909 per sistemi BT (100–1000 V). Correnti massime: c max, Sk\" max (c_Q 1,10; rete infinita se vuoto), fattore di correzione K_T e resistenza nominale del conduttore a 20 °C (ρ20/S: Cu 0,017241, Al 0,028264 Ω·mm²/m; una stima, non un limite inferiore verificato). Correnti minime: c min, Sk\" min (c_Q 1,00), resistenza massima IEC 60228 classe 2 e, come scenario prudente, la temperatura finale di cortocircuito di ciascun conduttore (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, XLPE 250 °C; IEC 60364-4-43). Inserisci i valori Sk\" come forniti dal distributore per questi fattori c_Q. Valori di c: ±6 % 1,05/0,95, ±10 % 1,10/0,90. Le correnti fase-terra sono una stima del modello: trasformatore Dyn con Z0T = Z1T, PE nello stesso cavo, impedenza neutro-terra trascurata. Senza Pk il trasformatore è considerato puramente reattivo; il contributo dei motori è trascurato. Verifica i poteri di interruzione con i dati del costruttore. I risultati non sostituiscono la misura dell'impedenza dell'anello o una verifica progettuale. Verifica della protezione (solo soglia): limite di intervento istantaneo degli MCB B/C/D 5/10/20 × In con t < 0,1 s (IEC 60898-1; D speciale fino a 50 In: verifica il costruttore); MCCB 1,2 × Ii (±20 %, IEC 60947-2), tempo dal costruttore. «Conforme (modello)» solo con Sk\" min. Il potere di interruzione alla tensione dell'impianto è confrontato con la corrente nel punto di installazione (origine del cavo). k del cavo: Cu PVC 115/103, XLPE 143; Al PVC 76/68, XLPE 94 (IEC 60364-4-43)."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Método IEC 60909 para sistemas de BT (100–1000 V). Correntes máximas: c máx, Sk\" máx (c_Q 1,10; rede infinita se vazio), fator de correção K_T e resistência nominal do condutor a 20 °C (ρ20/S: Cu 0,017241, Al 0,028264 Ω·mm²/m; uma estimativa, não um limite inferior verificado). Correntes mínimas: c mín, Sk\" mín (c_Q 1,00), resistência máxima IEC 60228 classe 2 e, como cenário conservador, a temperatura final de curto-circuito de cada condutor (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, XLPE 250 °C; IEC 60364-4-43). Informe os valores Sk\" conforme a distribuidora os fornece para esses fatores c_Q. Valores de c: ±6 % 1,05/0,95, ±10 % 1,10/0,90. As correntes fase-terra são uma estimativa do modelo: transformador Dyn com Z0T = Z1T, PE no mesmo cabo, impedância neutro-terra ignorada. Sem Pk o transformador é considerado puramente reativo; a contribuição de motores é ignorada. Verifique as capacidades de interrupção com dados do fabricante. Os resultados não substituem a medição da impedância do laço nem revisão de engenharia."
+            "value" : "Método IEC 60909 para sistemas de BT (100–1000 V). Correntes máximas: c máx, Sk\" máx (c_Q 1,10; rede infinita se vazio), fator de correção K_T e resistência nominal do condutor a 20 °C (ρ20/S: Cu 0,017241, Al 0,028264 Ω·mm²/m; uma estimativa, não um limite inferior verificado). Correntes mínimas: c mín, Sk\" mín (c_Q 1,00), resistência máxima IEC 60228 classe 2 e, como cenário conservador, a temperatura final de curto-circuito de cada condutor (PVC ≤ 300 mm² 160 °C, > 300 mm² 140 °C, XLPE 250 °C; IEC 60364-4-43). Informe os valores Sk\" conforme a distribuidora os fornece para esses fatores c_Q. Valores de c: ±6 % 1,05/0,95, ±10 % 1,10/0,90. As correntes fase-terra são uma estimativa do modelo: transformador Dyn com Z0T = Z1T, PE no mesmo cabo, impedância neutro-terra ignorada. Sem Pk o transformador é considerado puramente reativo; a contribuição de motores é ignorada. Verifique as capacidades de interrupção com dados do fabricante. Os resultados não substituem a medição da impedância do laço nem revisão de engenharia. Verificação da proteção (somente limiar): limite de disparo instantâneo de minidisjuntores B/C/D 5/10/20 × In com t < 0,1 s (IEC 60898-1; D especial até 50 In: consulte o fabricante); disjuntor em caixa moldada 1,2 × Ii (±20 %, IEC 60947-2), tempo do fabricante. «Atende (modelo)» somente com Sk\" mín. A capacidade de interrupção na tensão da instalação é comparada com a corrente no ponto do dispositivo (origem do cabo). k do cabo: Cu PVC 115/103, XLPE 143; Al PVC 76/68, XLPE 94 (IEC 60364-4-43)."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "低圧系統（100–1000 V）向けの IEC 60909 に基づく計算。最大電流：c max、Sk\" max（c_Q 1.10、未入力時は無限大系統）、変圧器補正係数 K_T、20 °C での公称導体抵抗（ρ20/S：Cu 0.017241、Al 0.028264 Ω·mm²/m。検証済みの下限ではなく推定値）。最小電流：c min、Sk\" min（c_Q 1.00）、IEC 60228 クラス2 の最大抵抗、および安全側の想定として各導体の短絡終了時温度（PVC ≤ 300 mm² 160 °C、> 300 mm² 140 °C、XLPE 250 °C、IEC 60364-4-43）。Sk\" は電力会社がこれらの c_Q で示す値を入力してください。c の値：±6 % で 1.05/0.95、±10 % で 1.10/0.90。地絡電流はモデルによる推定値です（Z0T = Z1T の Dyn 変圧器、PE は同一ケーブル内、中性点–大地インピーダンスは無視）。Pk 未入力時は変圧器を純リアクタンスとみなし、電動機の寄与は無視します。遮断容量はメーカーデータで確認してください。結果はループインピーダンス測定や技術者による確認に代わるものではありません。"
+            "value" : "低圧系統（100–1000 V）向けの IEC 60909 に基づく計算。最大電流：c max、Sk\" max（c_Q 1.10、未入力時は無限大系統）、変圧器補正係数 K_T、20 °C での公称導体抵抗（ρ20/S：Cu 0.017241、Al 0.028264 Ω·mm²/m。検証済みの下限ではなく推定値）。最小電流：c min、Sk\" min（c_Q 1.00）、IEC 60228 クラス2 の最大抵抗、および安全側の想定として各導体の短絡終了時温度（PVC ≤ 300 mm² 160 °C、> 300 mm² 140 °C、XLPE 250 °C、IEC 60364-4-43）。Sk\" は電力会社がこれらの c_Q で示す値を入力してください。c の値：±6 % で 1.05/0.95、±10 % で 1.10/0.90。地絡電流はモデルによる推定値です（Z0T = Z1T の Dyn 変圧器、PE は同一ケーブル内、中性点–大地インピーダンスは無視）。Pk 未入力時は変圧器を純リアクタンスとみなし、電動機の寄与は無視します。遮断容量はメーカーデータで確認してください。結果はループインピーダンス測定や技術者による確認に代わるものではありません。 保護確認（しきい値のみ）：MCB B/C/D の瞬時引外し上限 5/10/20 × In、t < 0.1 s（IEC 60898-1、特殊 D 形は最大 50 In のためメーカーを確認）。MCCB は 1.2 × Ii（±20 %、IEC 60947-2）、時間はメーカー値。「適合（モデル）」は Sk\" min がある場合のみ。遮断容量は設置電圧での値を、装置設置点（ケーブル始端）の電流と比較します。ケーブルの k：Cu PVC 115/103、XLPE 143、Al PVC 76/68、XLPE 94（IEC 60364-4-43）。"
           }
         }
       }

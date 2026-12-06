@@ -74,3 +74,179 @@ final class BreakerSelectionEngineTests: XCTestCase {
         XCTAssertFalse(BreakerSelectionEngine.checkFuseProtection(loadCurrent: 55, fuseRating: 50, cableAmpacity: 100))
     }
 }
+
+// MARK: - F2 koruma kontrolü
+
+final class ProtectionCheckTests: XCTestCase {
+    typealias E = BreakerSelectionEngine
+
+    func testConventionalTrippingFactors() {
+        // IEC 60898-1 Tablo 7, IEC 60947-2 Tablo 6, IEC 60269-1 gG
+        XCTAssertEqual(E.conventionalTrippingFactor(device: .mcbC, rating: 16), 1.45)
+        XCTAssertEqual(E.conventionalTrippingFactor(device: .mccb, rating: 250), 1.30)
+        XCTAssertEqual(E.conventionalTrippingFactor(device: .fuseGG, rating: 2), 2.1)
+        XCTAssertEqual(E.conventionalTrippingFactor(device: .fuseGG, rating: 4), 2.1)
+        XCTAssertEqual(E.conventionalTrippingFactor(device: .fuseGG, rating: 6), 1.9)
+        XCTAssertEqual(E.conventionalTrippingFactor(device: .fuseGG, rating: 10), 1.9)
+        XCTAssertEqual(E.conventionalTrippingFactor(device: .fuseGG, rating: 16), 1.6)
+        XCTAssertEqual(E.conventionalTrippingFactor(device: .fuseGG, rating: 630), 1.6)
+    }
+
+    func testSmallFuseUsesHigherFusingCurrent() {
+        // 10 A gG: I₂ = 1,9 × 10 = 19 A. Iz 12 A → 1,45 × 12 = 17,4 < 19 → sağlanmaz (eski 1,6 kuralı geçirirdi)
+        XCTAssertFalse(E.checkFuseProtection(loadCurrent: 8, fuseRating: 10, cableAmpacity: 12))
+        // Iz 13,2 A → 19,14 ≥ 19 → sağlanır
+        XCTAssertTrue(E.checkFuseProtection(loadCurrent: 8, fuseRating: 10, cableAmpacity: 13.2))
+    }
+
+    func testInstantaneousTripCurrent() {
+        // IEC 60898-1 Tablo 2/7: B 5·In, C 10·In, D 20·In; MCCB 1,2 × Ii
+        XCTAssertEqual(E.instantaneousTripCurrent(device: .mcbB, rating: 16, instantaneousSetting: nil), 80)
+        XCTAssertEqual(E.instantaneousTripCurrent(device: .mcbC, rating: 16, instantaneousSetting: nil), 160)
+        XCTAssertEqual(E.instantaneousTripCurrent(device: .mcbD, rating: 16, instantaneousSetting: nil), 320)
+        XCTAssertEqual(E.instantaneousTripCurrent(device: .mccb, rating: 250, instantaneousSetting: 2500)!, 3000, accuracy: 1e-9)
+        XCTAssertNil(E.instantaneousTripCurrent(device: .mccb, rating: 250, instantaneousSetting: nil))
+        XCTAssertNil(E.instantaneousTripCurrent(device: .fuseGG, rating: 63, instantaneousSetting: nil))
+    }
+
+    func testDisconnectionVerdictFollowsContract() {
+        // C63 → Ia = 630 A
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbC, systemVoltage: 400, rating: 63, instantaneousSetting: nil, ik1Min: 1000, basis: .calculated), .satisfied)
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbC, systemVoltage: 400, rating: 63, instantaneousSetting: nil, ik1Min: 630, basis: .calculated), .satisfied)
+        // Tahmin yeterli görünse de doğrulanamaz
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbC, systemVoltage: 400, rating: 63, instantaneousSetting: nil, ik1Min: 1000, basis: .estimated), .unverifiable(.estimatedMinimum))
+        // ELC-028: tahmin her iki yönde doğrulanamaz (sıcak R20 varsayımı Sk etkisini tersine çevirebilir)
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbC, systemVoltage: 400, rating: 63, instantaneousSetting: nil, ik1Min: 600, basis: .estimated), .unverifiable(.estimatedMinimum))
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbC, systemVoltage: 400, rating: 63, instantaneousSetting: nil, ik1Min: 629.9, basis: .calculated), .notSatisfied)
+        XCTAssertEqual(E.disconnectionVerdict(device: .fuseGG, systemVoltage: 400, rating: 63, instantaneousSetting: nil, ik1Min: 5000, basis: .calculated), .unverifiable(.needsFuseCurve))
+        XCTAssertEqual(E.disconnectionVerdict(device: .mccb, systemVoltage: 400, rating: 250, instantaneousSetting: nil, ik1Min: 5000, basis: .calculated), .unverifiable(.missingInstantaneousSetting))
+        // MCCB Ii 2500 → 3000 A
+        XCTAssertEqual(E.disconnectionVerdict(device: .mccb, systemVoltage: 400, rating: 250, instantaneousSetting: 2500, ik1Min: 2900, basis: .calculated), .notSatisfied)
+        XCTAssertEqual(E.disconnectionVerdict(device: .mccb, systemVoltage: 400, rating: 250, instantaneousSetting: 2500, ik1Min: 3100, basis: .calculated), .satisfied)
+    }
+
+    func testAdiabaticKMatchesIEC60949Formula() {
+        // k = K·√ln(1 + (θf − θi)/(β + θi)); Cu K 226 β 234,5; Al K 148 β 228
+        func k(_ K: Double, _ beta: Double, _ ti: Double, _ tf: Double) -> Double {
+            K * sqrt(log(1 + (tf - ti) / (beta + ti)))
+        }
+        let cases: [(ConductorMaterial, InsulationType, Double, Double)] = [
+            (.copper, .pvc, 95, k(226, 234.5, 70, 160)),
+            (.copper, .pvc, 400, k(226, 234.5, 70, 140)),
+            (.copper, .xlpe, 95, k(226, 234.5, 90, 250)),
+            (.aluminum, .pvc, 95, k(148, 228, 70, 160)),
+            (.aluminum, .pvc, 400, k(148, 228, 70, 140)),
+            (.aluminum, .xlpe, 95, k(148, 228, 90, 250)),
+        ]
+        for (m, i, s, expected) in cases {
+            XCTAssertEqual(E.adiabaticK(material: m, insulation: i, section: s), expected, accuracy: 0.7, "\(m) \(i) \(s)")
+        }
+        XCTAssertEqual(E.adiabaticK(material: .copper, insulation: .pvc, section: 300), 115)
+        XCTAssertEqual(E.adiabaticK(material: .aluminum, insulation: .pvc, section: 300), 76)
+    }
+
+    func testThermalCheckComparesBothConductors() {
+        // Cu XLPE 95/50: (143·95)² = 184 552 225 A²s, (143·50)² = 51 122 500 A²s
+        let ok = E.thermalCheck(material: .copper, insulation: .xlpe, phaseSection: 95, peSection: 50, letThroughI2t: 50_000_000)
+        XCTAssertEqual(ok.withstandPhase, 184_552_225, accuracy: 1e-3)
+        XCTAssertEqual(ok.withstandPE, 51_122_500, accuracy: 1e-3)
+        XCTAssertEqual(ok.verdict, .satisfied)
+        // PE sınırı aşılıyor (faz yetse de)
+        XCTAssertEqual(E.thermalCheck(material: .copper, insulation: .xlpe, phaseSection: 95, peSection: 50, letThroughI2t: 60_000_000).verdict, .notSatisfied)
+        XCTAssertEqual(E.thermalCheck(material: .copper, insulation: .xlpe, phaseSection: 95, peSection: 50, letThroughI2t: nil).verdict, .unverifiable(.needsLetThrough))
+        // PVC 400/240: faz k 103, PE k 115
+        let pvc = E.thermalCheck(material: .copper, insulation: .pvc, phaseSection: 400, peSection: 240, letThroughI2t: nil)
+        XCTAssertEqual(pvc.kPhase, 103)
+        XCTAssertEqual(pvc.kPE, 115)
+    }
+
+    func testBreakingCapacityNeverPassesOnEstimate() {
+        XCTAssertEqual(E.breakingCapacityVerdict(capacity: 10_000, verifiedMaximum: 9_000, estimatedMaximum: 20_000), .satisfied)
+        XCTAssertEqual(E.breakingCapacityVerdict(capacity: 10_000, verifiedMaximum: 10_000, estimatedMaximum: 20_000), .satisfied)
+        XCTAssertEqual(E.breakingCapacityVerdict(capacity: 10_000, verifiedMaximum: 12_000, estimatedMaximum: 5_000), .notSatisfied)
+        XCTAssertEqual(E.breakingCapacityVerdict(capacity: 10_000, verifiedMaximum: nil, estimatedMaximum: 8_000), .unverifiable(.needsVerifiedMaximum))
+        XCTAssertEqual(E.breakingCapacityVerdict(capacity: 10_000, verifiedMaximum: nil, estimatedMaximum: 10_963.5), .unverifiable(.estimateExceedsCapacity))
+    }
+
+    func testF1FullCaseWithC63() throws {
+        // F1 tam vaka: 630 kVA, uk %6, Pk 6,5 kW, Sk" 500/250 MVA, Cu XLPE 95/50, 50 m, ±%6 → Ik1 min 3489,4 A (calculated)
+        let r = try XCTUnwrap(ShortCircuitEngine.calculate(
+            voltage: 400, transformerKVA: 630, ukPercent: 6, loadLossKW: 6.5,
+            networkMVAMax: 500, networkMVAMin: 250, tolerance: .plus6,
+            cable: ShortCircuitCable(material: .copper, insulation: .xlpe, phaseSection: 95, peSection: 50, length: 50, reactancePerKm: 0.08)
+        ))
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbC, systemVoltage: 400, rating: 63, instantaneousSetting: nil, ik1Min: r.ik1Min, basis: r.minimumBasis), .satisfied)
+        // D125 → Ia 2500 A ≤ 3489 A; D200 IEC 60898-1 kapsamı dışı (In > 125 A) → doğrulanamadı (ELC-034)
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbD, systemVoltage: 400, rating: 125, instantaneousSetting: nil, ik1Min: r.ik1Min, basis: r.minimumBasis), .satisfied)
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbD, systemVoltage: 400, rating: 200, instantaneousSetting: nil, ik1Min: r.ik1Min, basis: r.minimumBasis), .unverifiable(.outsideMcbScope))
+        // Icu 10 kA < tahmini Ik3 maks 10,96 kA → doğrulanamadı + uyarı
+        XCTAssertEqual(E.breakingCapacityVerdict(capacity: 10_000, verifiedMaximum: nil, estimatedMaximum: r.ik3Max), .unverifiable(.estimateExceedsCapacity))
+    }
+
+    // MARK: ELC-034 regresyonları
+
+    func testMcbOutsideStandardScopeIsUnverifiable() {
+        // IEC 60898-1: ≤ 440 V fazlar arası, In ≤ 125 A. Sınırlar dahil, dışı doğrulanamadı (yeşil de kırmızı da değil)
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbC, systemVoltage: 440, rating: 125, instantaneousSetting: nil, ik1Min: 5000, basis: .calculated), .satisfied)
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbC, systemVoltage: 690, rating: 16, instantaneousSetting: nil, ik1Min: 5000, basis: .calculated), .unverifiable(.outsideMcbScope))
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbB, systemVoltage: 400, rating: 160, instantaneousSetting: nil, ik1Min: 5000, basis: .calculated), .unverifiable(.outsideMcbScope))
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbD, systemVoltage: 690, rating: 160, instantaneousSetting: nil, ik1Min: 100, basis: .calculated), .unverifiable(.outsideMcbScope))
+        // MCCB ve gG bu kapsamdan etkilenmez
+        XCTAssertEqual(E.disconnectionVerdict(device: .mccb, systemVoltage: 690, rating: 250, instantaneousSetting: 2500, ik1Min: 3100, basis: .calculated), .satisfied)
+        XCTAssertTrue(E.isWithinMcbScope(device: .fuseGG, systemVoltage: 690, rating: 400))
+    }
+
+    // MARK: ELC-028 regresyonları
+
+    func testEstimatedBelowThresholdIsUnverifiable() throws {
+        // Codex senaryosu: Sk" maks 500, min yok; C16; Cu XLPE 2,5/2,5 mm², 60 m → Ik1 min ≈ 128,29 A < Ia 160 A
+        // Sıcak R20 varsayımı nedeniyle tahmin gerçek minimumun alt sınırı değil → "sağlanmıyor" denemez
+        let r = try XCTUnwrap(ShortCircuitEngine.calculate(
+            voltage: 400, transformerKVA: 630, ukPercent: 6, loadLossKW: 6.5,
+            networkMVAMax: 500, networkMVAMin: nil, tolerance: .plus6,
+            cable: ShortCircuitCable(material: .copper, insulation: .xlpe, phaseSection: 2.5, peSection: 2.5, length: 60, reactancePerKm: 0.08)
+        ))
+        XCTAssertEqual(r.ik1Min, 128.29, accuracy: 0.01)
+        XCTAssertEqual(r.minimumBasis, .estimated)
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbC, systemVoltage: 400, rating: 16, instantaneousSetting: nil, ik1Min: r.ik1Min, basis: r.minimumBasis), .unverifiable(.estimatedMinimum))
+    }
+
+    private func demoViewModel() -> ShortCircuitViewModel {
+        let vm = ShortCircuitViewModel()
+        vm.transformerPowerText = "630"
+        vm.ukPercentText = "6"
+        vm.loadLossText = "6,5"
+        vm.networkMaxText = "500"
+        vm.networkMinText = "250"
+        vm.tolerance = .plus6
+        vm.phaseSectionText = "95"
+        vm.peSectionText = "50"
+        vm.cableLengthText = "50"
+        return vm
+    }
+
+    func testBreakingCapacityUsesCableOriginCurrent() throws {
+        // Kablo sonu Ik3 maks 10,96 kA; cihaz kablo başında: kablosuz Ik3 maks 16,13 kA
+        let vm = demoViewModel()
+        vm.deviceChoice = .mcbC
+        vm.ratingText = "63"
+        vm.breakingCapacityText = "12"
+        vm.calculate()
+        let p = try XCTUnwrap(vm.protection)
+        XCTAssertEqual(p.originIk3Max, 16133.025, accuracy: 1e-2)
+        XCTAssertEqual(p.breaking, .unverifiable(.estimateExceedsCapacity))
+        XCTAssertEqual(p.disconnection, .satisfied)
+    }
+
+    func testHiddenMCCBSettingDoesNotBlockOtherDevices() {
+        let vm = demoViewModel()
+        vm.deviceChoice = .mccb
+        vm.ratingText = "250"
+        vm.instantaneousSettingText = "abc"
+        XCTAssertFalse(vm.canCalculate)
+        vm.deviceChoice = .mcbC
+        XCTAssertTrue(vm.canCalculate)
+        vm.calculate()
+        XCTAssertNotNil(vm.protection)
+    }
+}

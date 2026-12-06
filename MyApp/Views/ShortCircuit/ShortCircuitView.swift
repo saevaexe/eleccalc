@@ -6,6 +6,7 @@ struct ShortCircuitView: View {
     @State private var viewModel = ShortCircuitViewModel()
 
     var body: some View {
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(spacing: AppTheme.Spacing.extraLarge) {
                 // Kaynak: şebeke + trafo
@@ -108,6 +109,62 @@ struct ShortCircuitView: View {
                     }
                 }
 
+                // Koruma kontrolü (isteğe bağlı, F2)
+                VStack(spacing: AppTheme.Spacing.large) {
+                    Text(String(localized: "sc.protection.section"))
+                        .font(.headline)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+
+                    UnitPickerView(
+                        title: String(localized: "sc.device"),
+                        selection: $viewModel.deviceChoice,
+                        labelProvider: { $0.title }
+                    )
+                    if viewModel.isProtectionActive {
+                        HStack(alignment: .top, spacing: AppTheme.Spacing.regular) {
+                            InputFieldView(
+                                label: String(localized: "sc.rating"),
+                                text: $viewModel.ratingText,
+                                unit: "A",
+                                isValueAllowed: viewModel.isRatingValid
+                            )
+                            if viewModel.deviceChoice == .mccb {
+                                InputFieldView(
+                                    label: String(localized: "sc.instantaneousSetting"),
+                                    text: $viewModel.instantaneousSettingText,
+                                    unit: "A",
+                                    placeholder: String(localized: "field.optional"),
+                                    isValueAllowed: viewModel.isInstantaneousSettingValid
+                                )
+                            }
+                        }
+                        HStack(alignment: .top, spacing: AppTheme.Spacing.regular) {
+                            InputFieldView(
+                                label: String(localized: viewModel.deviceChoice == .fuseGG
+                                              ? "sc.breakingCapacity.fuse" : "sc.breakingCapacity"),
+                                text: $viewModel.breakingCapacityText,
+                                unit: "kA",
+                                placeholder: String(localized: "field.optional"),
+                                isValueAllowed: viewModel.isBreakingCapacityValid
+                            )
+                            InputFieldView(
+                                label: String(localized: "sc.verifiedMaximum"),
+                                text: $viewModel.verifiedMaximumText,
+                                unit: "kA",
+                                placeholder: String(localized: "field.optional"),
+                                isValueAllowed: viewModel.isVerifiedMaximumValid
+                            )
+                        }
+                        InputFieldView(
+                            label: String(localized: "sc.letThrough"),
+                            text: $viewModel.letThroughText,
+                            unit: "A²s",
+                            placeholder: String(localized: "field.optional"),
+                            isValueAllowed: viewModel.isLetThroughValid
+                        )
+                    }
+                }
+
                 CalculateButton(
                     title: String(localized: "action.calculate"),
                     isEnabled: viewModel.canCalculate,
@@ -151,13 +208,54 @@ struct ShortCircuitView: View {
                     if result.minimumBasis == .estimated {
                         WarningNoteView(text: String(localized: "sc.warning.minEstimated"))
                     }
+
+                    if let protection = viewModel.protection {
+                        ProtectionVerdictCard(
+                            title: String(localized: "sc.check.disconnection"),
+                            verdict: protection.disconnection,
+                            satisfiedKey: "sc.verdict.satisfiedModel",
+                            detail: disconnectionDetail(protection, result: result),
+                            note: disconnectionNote(protection)
+                        )
+                        if let thermal = protection.thermal {
+                            ProtectionVerdictCard(
+                                title: String(localized: "sc.check.thermal"),
+                                verdict: thermal.verdict,
+                                satisfiedKey: "sc.verdict.satisfiedData",
+                                detail: "k²S² ≥ I²t\n" + String(
+                                    format: String(localized: "sc.check.thermal.detail"),
+                                    thermal.withstandPhase.rounded().formatted2, thermal.kPhase.formatted2,
+                                    thermal.withstandPE.rounded().formatted2, thermal.kPE.formatted2
+                                )
+                            )
+                        }
+                        if let breaking = protection.breaking, let capacity = protection.breakingCapacity {
+                            ProtectionVerdictCard(
+                                title: String(localized: "sc.check.breaking"),
+                                verdict: breaking,
+                                satisfiedKey: "sc.verdict.satisfiedData",
+                                detail: breakingDetail(protection, capacity: capacity)
+                            )
+                        }
+                    }
                 }
 
                 AssumptionNoteView(text: String(localized: "assumption.shortCircuit"))
+                    .id("assumption")
             }
             .padding()
             .frame(maxWidth: 600)
             .frame(maxWidth: .infinity)
+        }
+#if DEBUG
+        .task {
+            // Ekran görüntüsü: sonuç kartlarına kaydır
+            if ProcessInfo.processInfo.arguments.contains("scrollToResults") {
+                try? await Task.sleep(for: .seconds(1))
+                proxy.scrollTo("assumption", anchor: .bottom)
+            }
+        }
+#endif
         }
         .hideKeyboardOnTap()
         .navigationTitle(String(localized: "category.shortCircuit"))
@@ -165,6 +263,39 @@ struct ShortCircuitView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(String(localized: "action.clear"), action: viewModel.clear)
             }
+        }
+    }
+
+    private func disconnectionDetail(_ protection: ProtectionCheckResult, result: ShortCircuitResult) -> String {
+        let ik1 = "Ik1 min \((result.ik1Min / 1000).formatted2) kA"
+        guard let ia = protection.tripCurrent else { return ik1 }
+        // t < 0,1 s yalnız IEC 60898-1 MCB için (Tablo 7); MCCB'de süre üreticiden
+        let rule = protection.device == .mccb
+            ? "Ia = \(1.2.formatted2) × Ii ≤ Ik1 min"
+            : "Ia ≤ Ik1 min (t < \(0.1.formatted2) s)"
+        return "\(rule)\nIa \((ia / 1000).formatted2) kA · \(ik1)"
+    }
+
+    /// Kararın dayandığı akım kartta görünsün: doğrulanmış değer girildiyse o, yoksa yalnız tahmin (ELC-034)
+    private func breakingDetail(_ protection: ProtectionCheckResult, capacity: Double) -> String {
+        let estimate = (protection.originIk3Max / 1000).formatted2
+        guard let verified = protection.verifiedMaximum else {
+            return String(format: String(localized: "sc.check.breaking.detail"), (capacity / 1000).formatted2, estimate)
+        }
+        return String(
+            format: String(localized: "sc.check.breaking.detailVerified"),
+            (capacity / 1000).formatted2, (verified / 1000).formatted2, estimate
+        )
+    }
+
+    private func disconnectionNote(_ protection: ProtectionCheckResult) -> String? {
+        switch protection.disconnection {
+        case .notSatisfied:
+            return String(localized: "sc.note.belowInstantaneous")
+        case .satisfied where protection.device == .mccb:
+            return String(localized: "sc.note.mccbTime")
+        default:
+            return nil
         }
     }
 
@@ -182,5 +313,66 @@ struct ShortCircuitView: View {
             lines.append(line)
         }
         return lines.joined(separator: "\n")
+    }
+}
+
+/// F2 karar kartı: uygun / sağlanmıyor / doğrulanamadı (+ neden)
+private struct ProtectionVerdictCard: View {
+    let title: String
+    let verdict: ProtectionVerdict
+    let satisfiedKey: String.LocalizationValue
+    let detail: String
+    var note: String? = nil
+
+    private var style: (symbol: String, color: Color, label: String) {
+        switch verdict {
+        case .satisfied:
+            return ("checkmark.circle.fill", .green, String(localized: satisfiedKey))
+        case .notSatisfied:
+            return ("xmark.octagon.fill", .red, String(localized: "sc.verdict.notSatisfied"))
+        case .unverifiable:
+            return ("questionmark.circle.fill", AppTheme.Brand.amber, String(localized: "sc.verdict.unverifiable"))
+        }
+    }
+
+    private var reason: String? {
+        guard case .unverifiable(let reason) = verdict else { return nil }
+        switch reason {
+        case .estimatedMinimum:            return String(localized: "sc.reason.estimatedMinimum")
+        case .missingInstantaneousSetting: return String(localized: "sc.reason.missingSetting")
+        case .needsFuseCurve:              return String(localized: "sc.reason.fuseCurve")
+        case .needsLetThrough:             return String(localized: "sc.reason.letThrough")
+        case .needsVerifiedMaximum:        return String(localized: "sc.reason.verifiedMaximum")
+        case .estimateExceedsCapacity:     return String(localized: "sc.reason.estimateExceeds")
+        case .outsideMcbScope:             return String(localized: "sc.reason.outsideMcbScope")
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: AppTheme.Spacing.regular) {
+            Text(title)
+                .font(.subheadline.weight(.heavy))
+                .foregroundStyle(AppTheme.Brand.electricBlue)
+            Label(style.label, systemImage: style.symbol)
+                .font(.title3.weight(.heavy))
+                .foregroundStyle(style.color)
+            Divider()
+            Text(detail)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+            if let text = reason ?? note {
+                Text(text)
+                    .font(.footnote.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(AppTheme.Spacing.large)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: AppTheme.CornerRadius.large))
+        .overlay {
+            RoundedRectangle(cornerRadius: AppTheme.CornerRadius.large)
+                .stroke(style.color.opacity(0.4), lineWidth: 1)
+        }
+        .accessibilityElement(children: .combine)
     }
 }

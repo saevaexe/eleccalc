@@ -1,6 +1,45 @@
 import Foundation
 import SwiftData
 
+/// F2: kontrol edilecek koruma cihazı ("Yok" = kontrol yapılmaz)
+enum ProtectionDeviceChoice: String, CaseIterable, Hashable {
+    case none, mcbB, mcbC, mcbD, mccb, fuseGG
+
+    var device: ProtectiveDevice? {
+        switch self {
+        case .none:   return nil
+        case .mcbB:   return .mcbB
+        case .mcbC:   return .mcbC
+        case .mcbD:   return .mcbD
+        case .mccb:   return .mccb
+        case .fuseGG: return .fuseGG
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .none:   return String(localized: "sc.device.none")
+        case .mcbB:   return "B"
+        case .mcbC:   return "C"
+        case .mcbD:   return "D"
+        case .mccb:   return "MCCB"
+        case .fuseGG: return "gG"
+        }
+    }
+}
+
+struct ProtectionCheckResult {
+    let device: ProtectiveDevice
+    let rating: Double
+    let tripCurrent: Double?          // Ia (A)
+    let disconnection: ProtectionVerdict
+    let thermal: ThermalCheck?        // kablo girilmediyse nil
+    let breakingCapacity: Double?     // Icu/Icn ya da gG anma kesme kapasitesi (A)
+    let originIk3Max: Double          // cihazın takıldığı nokta (kablo başı) Ik3 maks tahmini
+    let verifiedMaximum: Double?      // kullanıcının girdiği doğrulanmış beklenen akım (A); kesme kararının dayanağı
+    let breaking: ProtectionVerdict?
+}
+
 @Observable
 final class ShortCircuitViewModel {
     var systemVoltageText: String = "400" { didSet { invalidateResult() } }
@@ -18,7 +57,16 @@ final class ShortCircuitViewModel {
     var cableReactancePerKmText: String = "0,08" { didSet { invalidateResult() } }
     var cableLengthText: String = "" { didSet { invalidateResult() } }
 
+    // F2 koruma kontrolü (isteğe bağlı)
+    var deviceChoice: ProtectionDeviceChoice = .none { didSet { invalidateResult() } }
+    var ratingText: String = "" { didSet { invalidateResult() } }
+    var instantaneousSettingText: String = "" { didSet { invalidateResult() } }
+    var breakingCapacityText: String = "" { didSet { invalidateResult() } }
+    var verifiedMaximumText: String = "" { didSet { invalidateResult() } }
+    var letThroughText: String = "" { didSet { invalidateResult() } }
+
     var result: ShortCircuitResult?
+    var protection: ProtectionCheckResult?
     var hasCalculated: Bool = false
 
     init() {
@@ -33,6 +81,9 @@ final class ShortCircuitViewModel {
             peSectionText = "50"
             cableLengthText = "50"
             tolerance = .plus6
+            deviceChoice = .mcbC
+            ratingText = "63"
+            breakingCapacityText = "10"
             calculate()
         }
 #endif
@@ -118,9 +169,29 @@ final class ShortCircuitViewModel {
     /// Kablo alanlarından biri dolu ama bölüm eksik/hatalı → kullanıcıya gösterilecek ipucu
     var isCableIncomplete: Bool { hasCableInput && cable == nil }
 
+    var isProtectionActive: Bool { deviceChoice != .none }
+    private var rating: Double? { positive(ratingText) }
+    var isRatingValid: Bool { isBlank(ratingText) || rating != nil }
+    private var instantaneousSetting: Double?? { optionalPositive(instantaneousSettingText) }
+    /// Ii yalnız MCCB seçiliyken doğrulanır (gizli alan hesabı engellemesin)
+    var isInstantaneousSettingValid: Bool { deviceChoice != .mccb || instantaneousSetting != nil }
+    private var breakingCapacity: Double?? { optionalPositive(breakingCapacityText) }
+    var isBreakingCapacityValid: Bool { breakingCapacity != nil }
+    private var verifiedMaximum: Double?? { optionalPositive(verifiedMaximumText) }
+    var isVerifiedMaximumValid: Bool { verifiedMaximum != nil }
+    private var letThrough: Double?? { optionalPositive(letThroughText) }
+    var isLetThroughValid: Bool { letThrough != nil }
+
+    private var isProtectionInputValid: Bool {
+        guard isProtectionActive else { return true }
+        return rating != nil && isInstantaneousSettingValid && isBreakingCapacityValid
+            && isVerifiedMaximumValid && isLetThroughValid
+    }
+
     var canCalculate: Bool {
         voltage != nil && transformerKVA != nil && ukPercent != nil
             && isLoadLossValid && isNetworkMaxValid && isNetworkMinValid && cable != nil
+            && isProtectionInputValid
     }
 
     func calculate() {
@@ -132,12 +203,60 @@ final class ShortCircuitViewModel {
             loadLossKW: loadLoss, networkMVAMax: networkMax, networkMVAMin: networkMin,
             tolerance: tolerance, cable: cable
         )
+        protection = result.flatMap { checkProtection($0, cable: cable) }
         hasCalculated = true
+    }
+
+    private func checkProtection(_ result: ShortCircuitResult, cable: ShortCircuitCable?) -> ProtectionCheckResult? {
+        guard let device = deviceChoice.device, let rating,
+              let capacityKA = breakingCapacity,
+              let verifiedKA = verifiedMaximum, let i2t = letThrough else { return nil }
+        var usedSetting: Double?
+        if device == .mccb {
+            guard let setting = instantaneousSetting else { return nil }
+            usedSetting = setting
+        }
+        // Kesme kapasitesi cihazın takıldığı noktadaki akımla karşılaştırılır: kablo başı = kablosuz hesap
+        guard let voltage, let transformerKVA, let ukPercent, let loadLoss, let networkMax, let networkMin,
+              let origin = cable == nil ? result : ShortCircuitEngine.calculate(
+                voltage: voltage, transformerKVA: transformerKVA, ukPercent: ukPercent,
+                loadLossKW: loadLoss, networkMVAMax: networkMax, networkMVAMin: networkMin,
+                tolerance: tolerance, cable: nil
+              ) else { return nil }
+        let thermal = cable.map {
+            BreakerSelectionEngine.thermalCheck(
+                material: $0.material, insulation: $0.insulation,
+                phaseSection: $0.phaseSection, peSection: $0.peSection, letThroughI2t: i2t
+            )
+        }
+        let capacity = capacityKA.map { $0 * 1000 }
+        return ProtectionCheckResult(
+            device: device,
+            rating: rating,
+            // Kapsam dışı MCB'de IEC 60898-1 eşiği gösterilmez (ELC-034)
+            tripCurrent: BreakerSelectionEngine.isWithinMcbScope(device: device, systemVoltage: voltage, rating: rating)
+                ? BreakerSelectionEngine.instantaneousTripCurrent(device: device, rating: rating, instantaneousSetting: usedSetting)
+                : nil,
+            disconnection: BreakerSelectionEngine.disconnectionVerdict(
+                device: device, systemVoltage: voltage, rating: rating, instantaneousSetting: usedSetting,
+                ik1Min: result.ik1Min, basis: result.minimumBasis
+            ),
+            thermal: thermal,
+            breakingCapacity: capacity,
+            originIk3Max: origin.ik3Max,
+            verifiedMaximum: verifiedKA.map { $0 * 1000 },
+            breaking: capacity.map {
+                BreakerSelectionEngine.breakingCapacityVerdict(
+                    capacity: $0, verifiedMaximum: verifiedKA.map { $0 * 1000 }, estimatedMaximum: origin.ik3Max
+                )
+            }
+        )
     }
 
     /// Girdi değişince eski sonuç ekranda kalmasın
     func invalidateResult() {
         result = nil
+        protection = nil
         hasCalculated = false
     }
 
@@ -153,9 +272,22 @@ final class ShortCircuitViewModel {
             category: .shortCircuit,
             title: String(localized: "category.shortCircuit"),
             inputSummary: input,
-            resultSummary: "Ik3max ≈ \((result.ik3Max / 1000).formatted2) kA, Ik1min \(minMark)= \((result.ik1Min / 1000).formatted2) kA"
+            resultSummary: "Ik3max ≈ \((result.ik3Max / 1000).formatted2) kA, Ik1min \(minMark)= \((result.ik1Min / 1000).formatted2) kA" + protectionSummary
         )
         modelContext.insert(record)
+    }
+
+    /// Geçmiş için kısa koruma özeti: ✓ uygun, ✗ sağlanmıyor, ? doğrulanamadı
+    private var protectionSummary: String {
+        guard let protection else { return "" }
+        func mark(_ v: ProtectionVerdict) -> String {
+            switch v {
+            case .satisfied: return "✓"
+            case .notSatisfied: return "✗"
+            case .unverifiable: return "?"
+            }
+        }
+        return ", \(deviceChoice.title) \(ratingText) A: Ia \(mark(protection.disconnection))"
     }
 
     func clear() {
@@ -172,6 +304,12 @@ final class ShortCircuitViewModel {
         peSectionText = ""
         cableReactancePerKmText = "0,08"
         cableLengthText = ""
+        deviceChoice = .none
+        ratingText = ""
+        instantaneousSettingText = ""
+        breakingCapacityText = ""
+        verifiedMaximumText = ""
+        letThroughText = ""
         invalidateResult()
     }
 
