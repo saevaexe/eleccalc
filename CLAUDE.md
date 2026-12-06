@@ -13,7 +13,7 @@ xcodebuild test -scheme MyApp -sdk iphonesimulator -destination 'platform=iOS Si
 - **Test** → One file per Engine. XCTAssertEqual with accuracy: 1e-9. Why: floating-point math needs explicit tolerance.
 
 ## Critical Patterns (break these = bugs)
-- Input parsing: `Double(text.replacingOccurrences(of: ",", with: "."))` — Turkish locale uses comma for decimals
+- Input parsing: `Double(localizedInput: text)` (Double+Formatting.swift) — virgül/nokta ondalık + boşluk/nokta/virgül binlik ayırıcı (fr "2 886,75", tr "2.886,75", en "2,886.75"); yapıştırılan değerler bu biçimde gelir
 - Spacing: `AppTheme.Spacing.*` only — hardcoded values cause inconsistency on iPad
 - Corners: `AppTheme.CornerRadius.*` only
 - Localization: `String(localized: "key.name")` — all user-facing strings, no hardcoded text
