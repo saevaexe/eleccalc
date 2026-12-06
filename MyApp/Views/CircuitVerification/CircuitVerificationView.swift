@@ -6,6 +6,7 @@ struct CircuitVerificationView: View {
     @State private var viewModel = CircuitVerificationViewModel()
     @State private var protectionExpanded = true
     @State private var sourceExpanded = true
+    @State private var showReport = false
     private let resultsID = "circuit-results"
     var showsSample = false
 
@@ -53,6 +54,11 @@ struct CircuitVerificationView: View {
 #endif
         }
         .navigationTitle(CalculationCategory.circuitVerification.title)
+        .sheet(isPresented: $showReport) {
+            if let result = viewModel.result {
+                CircuitReportSheet(form: viewModel.form, result: result)
+            }
+        }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(String(localized: "action.clear")) { viewModel.form = .init() }
@@ -136,6 +142,10 @@ struct CircuitVerificationView: View {
                     if model.form.device == .mccb {
                         optionalField("sc.instantaneousSetting", $model.form.instantaneousSetting, "A")
                     }
+                    if model.form.device == .mcbD {
+                        field("sc.dUpperMultiple", $model.form.dUpperMultiple, "× In",
+                              placeholder: String(localized: "field.optional"), valid: model.isDUpperMultipleValid)
+                    }
                 }
                 optionalField(model.form.device == .fuseGG ? "sc.breakingCapacity.fuse" : "sc.breakingCapacity",
                               $model.form.breakingCapacity, "kA")
@@ -189,99 +199,118 @@ struct CircuitVerificationView: View {
     }
 
     private func resultCards(_ result: CircuitVerificationResult) -> some View {
-        let cards = checks(result)
-        let ordered = cards.filter { $0.verdict == .notSatisfied } + cards.filter { $0.verdict != .notSatisfied }
-        return VStack(alignment: .leading, spacing: AppTheme.Spacing.large) {
-            summary(result.status)
-            ForEach(ordered, id: \.title) { card in
+        VStack(alignment: .leading, spacing: AppTheme.Spacing.large) {
+            summary(result)
+            ForEach(CircuitVerificationReport.makeConditions(form: viewModel.form, result: result), id: \.title) { card in
                 ProtectionVerdictCard(title: card.title, verdict: card.verdict, satisfiedKey: card.satisfiedKey,
                                       detail: card.detail, note: card.note)
             }
+            Button(String(localized: "report.button"), systemImage: "doc.richtext") {
+                showReport = true
+            }
+            .buttonStyle(.borderedProminent)
+            .frame(maxWidth: .infinity)
         }
     }
 
-    private func summary(_ status: CircuitVerificationResult.Status) -> some View {
+    private func summary(_ result: CircuitVerificationResult) -> some View {
         let icon: String
         let color: Color
+        let status = result.status
         switch status {
         case .satisfied: icon = "checkmark.circle.fill"; color = .green
         case .notSatisfied: icon = "xmark.octagon.fill"; color = .red
         case .partiallyVerified: icon = "questionmark.circle.fill"; color = AppTheme.Brand.amber
         }
-        return Label(status.title, systemImage: icon)
-            .font(.title2.bold())
-            .foregroundStyle(color)
+        return VStack(alignment: .leading, spacing: AppTheme.Spacing.regular) {
+            Label(status.title, systemImage: icon)
+                .font(.title2.bold())
+                .foregroundStyle(color)
+            if let note = CircuitVerificationReport.summaryNote(result) {
+                Text(note)
+                    .font(.footnote.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
             .padding(AppTheme.Spacing.large)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(color.opacity(0.12), in: RoundedRectangle(cornerRadius: AppTheme.CornerRadius.large))
             .accessibilityAddTraits(.isHeader)
     }
+}
 
-    private struct Check {
-        let title: String
-        let verdict: ProtectionVerdict
-        let detail: String
-        var satisfiedKey: String.LocalizationValue = "sc.verdict.satisfiedModel"
-        var note: String? = nil
+/// F4: proje adını sorar, PDF'i üretir, paylaşım sayfasını açar.
+struct CircuitReportSheet: View {
+    let form: CircuitVerificationViewModel.Form
+    let result: CircuitVerificationResult
+    @AppStorage(CircuitVerificationReport.companyKey) private var company = ""
+    @AppStorage(CircuitVerificationReport.preparedByKey) private var preparedBy = ""
+    @Environment(\.dismiss) private var dismiss
+    @State private var project = ""
+    @State private var fileURL: URL?
+    @State private var failed = false
+
+    private var appVersion: String {
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
+        return "\(version) (\(build))"
     }
 
-    private func checks(_ result: CircuitVerificationResult) -> [Check] {
-        let rating = (viewModel.rating ?? 0).formatted2
-        let overloadFactor = 1.45.formatted2
-        let overload = """
-        IEC 60364-4-43 §433.1
-        Ib ≤ In ≤ Iz · I₂ ≤ \(overloadFactor) × Iz
-        Ib \(result.loadCurrent.formatted2) A · In \(rating) A · Iz \(result.ampacity.formatted2) A
-        I₂ \(result.conventionalTripCurrent.formatted2) A · \(overloadFactor) × Iz \((1.45 * result.ampacity).formatted2) A
-        """
-        let dropLimit = (viewModel.dropLimit ?? 0).formattedPercent()
-        let drop = "IEC 60364-5-52 · " + String(localized: "circuit.annexG") + "\n"
-            + String(format: String(localized: "cable.result.voltageDrop"), result.voltageDropPercent.formattedPercent(), dropLimit)
-        let estimateMark = result.fault.minimumBasis == .estimated ? "≈" : "="
-        var trip = "IEC 60364-4-41 §411.4.4\nIk1 min \(estimateMark) \(result.fault.ik1Min.formatted2) A"
-        if let threshold = result.instantaneousTripCurrent {
-            trip += " · Ia \(threshold.formatted2) A\nIa ≤ Ik1 min"
-        }
-        let tripNote: String?
-        if result.instantaneous == .notSatisfied {
-            tripNote = String(localized: "sc.note.belowInstantaneous")
-        } else if viewModel.form.device == .mccb, result.instantaneous == .satisfied {
-            tripNote = String(localized: "sc.note.mccbTime")
-        } else {
-            tripNote = nil
-        }
-        let thermalResult = result.thermal
-        var thermal = "IEC 60364-4-43 §434.5.2\nk²S² ≥ I²t\n" + String(
-            format: String(localized: "sc.check.thermal.detail"),
-            thermalResult.withstandPhase.formatted2, thermalResult.kPhase.formatted2,
-            thermalResult.withstandPE.formatted2, thermalResult.kPE.formatted2
-        )
-        if let i2t = viewModel.letThroughI2t { thermal += "\nI²t \(i2t.formatted2) A²s" }
-        return [
-            Check(title: String(localized: "circuit.check.overload"), verdict: result.overload, detail: overload),
-            Check(title: String(localized: "result.voltageDrop"), verdict: result.voltageDrop, detail: drop),
-            Check(title: String(localized: "sc.check.disconnection"), verdict: result.instantaneous, detail: trip, note: tripNote),
-            Check(title: String(localized: "sc.check.thermal"), verdict: thermalResult.verdict, detail: thermal,
-                  satisfiedKey: "sc.verdict.satisfiedData"),
-            Check(title: String(localized: "sc.check.breaking"), verdict: result.breakingCapacity, detail: breakingDetail(result),
-                  satisfiedKey: "sc.verdict.satisfiedData")
-        ]
-    }
-
-    private func breakingDetail(_ result: CircuitVerificationResult) -> String {
-        let estimate = (result.originIk3Max / 1000).formatted2
-        let comparison: String
-        if let capacity = viewModel.capacityKA {
-            if let verified = viewModel.verifiedKA {
-                comparison = String(format: String(localized: "sc.check.breaking.detailVerified"),
-                                    capacity.formatted2, verified.formatted2, estimate)
-            } else {
-                comparison = String(format: String(localized: "sc.check.breaking.detail"), capacity.formatted2, estimate)
+    var body: some View {
+        NavigationStack {
+            VStack(alignment: .leading, spacing: AppTheme.Spacing.large) {
+                TextInputFieldView(label: String(localized: "report.project"), text: $project,
+                                   placeholder: String(localized: "field.optional"))
+                    .onChange(of: project) { _, _ in fileURL = nil }
+                if company.isEmpty && preparedBy.isEmpty {
+                    Text(String(localized: "report.settingsHint"))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+                if let fileURL {
+                    ShareLink(item: fileURL) {
+                        Label(String(localized: "action.share"), systemImage: "square.and.arrow.up")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                } else {
+                    Button(String(localized: "report.generate"), systemImage: "doc.richtext") { generate() }
+                        .buttonStyle(.borderedProminent)
+                        .frame(maxWidth: .infinity)
+                }
+                if failed {
+                    WarningNoteView(text: String(localized: "report.failed"))
+                }
+                Spacer()
             }
-        } else {
-            comparison = String(format: String(localized: "circuit.breaking.estimate"), estimate)
+            .padding()
+            .frame(maxWidth: 600)
+            .frame(maxWidth: .infinity)
+            .navigationTitle(String(localized: "report.button"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(String(localized: "action.close")) { dismiss() }
+                }
+            }
         }
-        let cableEnd = String(format: String(localized: "circuit.breaking.cableEnd"), (result.fault.ik3Max / 1000).formatted2)
-        return "IEC 60364-4-43 §434.5.1\n" + comparison + "\n" + cableEnd
+        .presentationDetents([.medium, .large])
+    }
+
+    private func generate() {
+        let date = Date()
+        let report = CircuitVerificationReport(
+            form: form, result: result,
+            metadata: .init(project: project, company: company, preparedBy: preparedBy, date: date, appVersion: appVersion)
+        )
+        let url = FileManager.default.temporaryDirectory
+            .appendingPathComponent(CircuitVerificationReport.fileName(project: project, date: date))
+        do {
+            try PDFReportRenderer.render(report).write(to: url, options: .atomic)
+            fileURL = url
+            failed = false
+        } catch {
+            failed = true
+        }
     }
 }

@@ -73,3 +73,30 @@ struct PowerInputFields: View {
         }
     }
 }
+
+/// Serbest metin alanı (proje adı, firma vb.); `InputFieldView` ile aynı görünüm.
+struct TextInputFieldView: View {
+    let label: String
+    @Binding var text: String
+    var placeholder: String = ""
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
+            Text(label)
+                .font(.caption.weight(.bold))
+                .foregroundStyle(.secondary)
+            TextField(placeholder, text: $text)
+                .font(.body.weight(.semibold))
+                .textInputAutocapitalization(.words)
+                .accessibilityLabel(label)
+                .padding(.horizontal, AppTheme.Spacing.regular)
+                .frame(minHeight: 52)
+                .background(Color(.secondarySystemGroupedBackground),
+                            in: RoundedRectangle(cornerRadius: AppTheme.CornerRadius.medium))
+                .overlay {
+                    RoundedRectangle(cornerRadius: AppTheme.CornerRadius.medium)
+                        .stroke(Color(.separator).opacity(0.32), lineWidth: 1)
+                }
+        }
+    }
+}

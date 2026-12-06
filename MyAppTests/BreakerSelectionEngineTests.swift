@@ -103,7 +103,8 @@ final class ProtectionCheckTests: XCTestCase {
         // IEC 60898-1 Tablo 2/7: B 5·In, C 10·In, D 20·In; MCCB 1,2 × Ii
         XCTAssertEqual(E.instantaneousTripCurrent(device: .mcbB, rating: 16, instantaneousSetting: nil), 80)
         XCTAssertEqual(E.instantaneousTripCurrent(device: .mcbC, rating: 16, instantaneousSetting: nil), 160)
-        XCTAssertEqual(E.instantaneousTripCurrent(device: .mcbD, rating: 16, instantaneousSetting: nil), 320)
+        XCTAssertNil(E.instantaneousTripCurrent(device: .mcbD, rating: 16, instantaneousSetting: nil), "D: üretici değeri yoksa tek Ia yok")
+        XCTAssertEqual(E.instantaneousTripCurrent(device: .mcbD, rating: 16, instantaneousSetting: nil, dUpperMultiple: 20), 320)
         XCTAssertEqual(E.instantaneousTripCurrent(device: .mccb, rating: 250, instantaneousSetting: 2500)!, 3000, accuracy: 1e-9)
         XCTAssertNil(E.instantaneousTripCurrent(device: .mccb, rating: 250, instantaneousSetting: nil))
         XCTAssertNil(E.instantaneousTripCurrent(device: .fuseGG, rating: 63, instantaneousSetting: nil))
@@ -176,11 +177,64 @@ final class ProtectionCheckTests: XCTestCase {
             cable: ShortCircuitCable(material: .copper, insulation: .xlpe, phaseSection: 95, peSection: 50, length: 50, reactancePerKm: 0.08)
         ))
         XCTAssertEqual(E.disconnectionVerdict(device: .mcbC, systemVoltage: 400, rating: 63, instantaneousSetting: nil, ik1Min: r.ik1Min, basis: r.minimumBasis), .satisfied)
-        // D125 → Ia 2500 A ≤ 3489 A; D200 IEC 60898-1 kapsamı dışı (In > 125 A) → doğrulanamadı (ELC-034)
-        XCTAssertEqual(E.disconnectionVerdict(device: .mcbD, systemVoltage: 400, rating: 125, instantaneousSetting: nil, ik1Min: r.ik1Min, basis: r.minimumBasis), .satisfied)
+        // D125 → 20·In 2500 A ≤ 3489 A < 50·In 6250 A: üretici sınırı yoksa doğrulanamadı (ELC-049 P1), 20 girilirse uygun
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbD, systemVoltage: 400, rating: 125, instantaneousSetting: nil, ik1Min: r.ik1Min, basis: r.minimumBasis), .unverifiable(.needsDUpperLimit))
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbD, systemVoltage: 400, rating: 125, instantaneousSetting: nil, dUpperMultiple: 20, ik1Min: r.ik1Min, basis: r.minimumBasis), .satisfied)
+        // D200 IEC 60898-1 kapsamı dışı (In > 125 A) → doğrulanamadı (ELC-034)
         XCTAssertEqual(E.disconnectionVerdict(device: .mcbD, systemVoltage: 400, rating: 200, instantaneousSetting: nil, ik1Min: r.ik1Min, basis: r.minimumBasis), .unverifiable(.outsideMcbScope))
         // Icu 10 kA < tahmini Ik3 maks 10,96 kA → doğrulanamadı + uyarı
         XCTAssertEqual(E.breakingCapacityVerdict(capacity: 10_000, verifiedMaximum: nil, estimatedMaximum: r.ik3Max), .unverifiable(.estimateExceedsCapacity))
+    }
+
+    // MARK: ELC-049 regresyonları
+
+    func testSpecialTypeDNeedsManufacturerUpperLimit() {
+        // Codex vakası: D40, Ik1 min 1023,28 A. Standart D 800 A, özel D 50·In = 2000 A
+        let ik1 = 1023.28
+        XCTAssertNil(E.instantaneousTripCurrent(device: .mcbD, rating: 40, instantaneousSetting: nil))
+        XCTAssertEqual(E.dTripBand(rating: 40), 400...2000)
+        XCTAssertEqual(E.instantaneousTripCurrent(device: .mcbD, rating: 40, instantaneousSetting: nil, dUpperMultiple: 50), 2000)
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbD, systemVoltage: 400, rating: 40, instantaneousSetting: nil, ik1Min: ik1, basis: .calculated), .unverifiable(.needsDUpperLimit))
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbD, systemVoltage: 400, rating: 40, instantaneousSetting: nil, dUpperMultiple: 20, ik1Min: ik1, basis: .calculated), .satisfied)
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbD, systemVoltage: 400, rating: 40, instantaneousSetting: nil, dUpperMultiple: 50, ik1Min: ik1, basis: .calculated), .notSatisfied)
+        // ELC-055: bant girilebilen üretici aralığıyla (10–50·In) aynı. Altı her D için sağlanmaz, 50·In ve üstü sağlanır
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbD, systemVoltage: 400, rating: 40, instantaneousSetting: nil, ik1Min: 399, basis: .calculated), .notSatisfied)
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbD, systemVoltage: 400, rating: 40, instantaneousSetting: nil, ik1Min: 601.0442, basis: .calculated), .unverifiable(.needsDUpperLimit))
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbD, systemVoltage: 400, rating: 40, instantaneousSetting: nil, dUpperMultiple: 15, ik1Min: 601.0442, basis: .calculated), .satisfied)
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbD, systemVoltage: 400, rating: 40, instantaneousSetting: nil, ik1Min: 3000, basis: .estimated), .unverifiable(.estimatedMinimum))
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbD, systemVoltage: 400, rating: 40, instantaneousSetting: nil, ik1Min: 2000, basis: .calculated), .satisfied)
+        // ELC-059: 10·In açık alt sınır. Boş D'de Ik1 min = 400 A (tam 10·In) sağlanmaz; 400,01 A doğrulanamadı
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbD, systemVoltage: 400, rating: 40, instantaneousSetting: nil, ik1Min: 400, basis: .calculated), .notSatisfied)
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbD, systemVoltage: 400, rating: 40, instantaneousSetting: nil, ik1Min: 400.01, basis: .calculated), .unverifiable(.needsDUpperLimit))
+        // Aralık dışı üretici değeri (10, 60) yeşil karar üretmez: band ile ihtiyatlı karar
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbD, systemVoltage: 400, rating: 40, instantaneousSetting: nil, dUpperMultiple: 10, ik1Min: 400, basis: .calculated), .notSatisfied)
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbD, systemVoltage: 400, rating: 40, instantaneousSetting: nil, dUpperMultiple: 60, ik1Min: 2400, basis: .calculated), .satisfied)
+        XCTAssertFalse(E.isValidDUpperMultiple(10))
+        XCTAssertTrue(E.isValidDUpperMultiple(10.01))
+        XCTAssertTrue(E.isValidDUpperMultiple(50))
+        XCTAssertFalse(E.isValidDUpperMultiple(50.01))
+        XCTAssertEqual(E.dTripBandText(rating: 40), "10 × In < Ia ≤ 50 × In (400 A < Ia ≤ 2000 A)".replacingOccurrences(of: "2000", with: 2000.0.formatted2))
+        // B/C etkilenmez
+        XCTAssertEqual(E.disconnectionVerdict(device: .mcbC, systemVoltage: 400, rating: 40, instantaneousSetting: nil, ik1Min: ik1, basis: .calculated), .satisfied)
+    }
+
+    @MainActor
+    func testShortCircuitScreenRejectsOutOfRangeDLimit() {
+        let vm = ShortCircuitViewModel()
+        vm.deviceChoice = .mcbD
+        XCTAssertTrue(vm.isDUpperMultipleValid)
+        vm.dUpperMultipleText = "60"
+        XCTAssertFalse(vm.isDUpperMultipleValid)
+        vm.dUpperMultipleText = "50"
+        XCTAssertTrue(vm.isDUpperMultipleValid)
+        // ELC-059: 10·In açık sınır (Tablo 7 d: 10·In'de 0,1 s içinde açmaz)
+        vm.dUpperMultipleText = "10"
+        XCTAssertFalse(vm.isDUpperMultipleValid)
+        vm.dUpperMultipleText = "10,5"
+        XCTAssertTrue(vm.isDUpperMultipleValid)
+        vm.deviceChoice = .mcbC
+        vm.dUpperMultipleText = "60"
+        XCTAssertTrue(vm.isDUpperMultipleValid, "Gizli alan hesabı engellememeli")
     }
 
     // MARK: ELC-034 regresyonları

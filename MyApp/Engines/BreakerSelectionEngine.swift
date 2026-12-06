@@ -84,6 +84,7 @@ enum ProtectionUnverifiableReason: Equatable {
     case needsVerifiedMaximum      // doğrulanmış beklenen akım yok
     case estimateExceedsCapacity   // doğrulanmış akım yok ve F1 tahmini Icu/Icn'yi aşıyor
     case outsideMcbScope           // IEC 60898-1 kapsamı dışı (U > 440 V ya da In > 125 A)
+    case needsDUpperLimit          // D tipi: Ik1 min 20·In ile 50·In arasında, üretici üst sınırı girilmedi
 }
 
 struct ThermalCheck: Equatable {
@@ -109,15 +110,41 @@ extension BreakerSelectionEngine {
     }
 
     /// Kesin ani açmanın garanti edildiği akım Ia (A). IEC 60898-1 Tablo 2: B 5·In, C 10·In, D 20·In (t < 0,1 s).
+    /// D: Tablo 7 notu — özel uygulamalarda üst sınır 50·In'e kadar çıkabilir; üretici değeri `dUpperMultiple` ile girilir.
+    /// Boşsa tek bir Ia yoktur → nil; karar `disconnectionVerdict` içinde `dTripBand` ile ihtiyatlı verilir (ELC-055).
     /// MCCB: IEC 60947-2 7.2.1.2.4 a) ayar doğruluğu ±%20 → 1,2 × Ii. gG: eğri gerekir → nil.
-    static func instantaneousTripCurrent(device: ProtectiveDevice, rating: Double, instantaneousSetting: Double?) -> Double? {
+    static func instantaneousTripCurrent(device: ProtectiveDevice, rating: Double, instantaneousSetting: Double?,
+                                         dUpperMultiple: Double? = nil) -> Double? {
         switch device {
         case .mcbB: return 5 * rating
         case .mcbC: return 10 * rating
-        case .mcbD: return 20 * rating
+        case .mcbD: return dUpperMultiple.map { $0 * rating }
         case .mccb: return instantaneousSetting.map { 1.2 * $0 }
         case .fuseGG: return nil
         }
+    }
+
+    /// D tipi ani açma üst sınırı: özel D en fazla 50·In (IEC 60898-1 Tablo 7 notu)
+    static let specialDMaxMultiple = 50.0
+    /// D aralığının alt ucu: Tablo 2 D aralığı 10·In'in ÜZERİNDE başlar; Tablo 7 (d) tam 10·In'de 0,1 s içinde açmamayı
+    /// öngörür → 10·In açık sınırdır (ELC-059)
+    static let dLowerMultiple = 10.0
+
+    /// Üreticinin bildirebileceği D üst sınırı (× In): 10 < k ≤ 50 (standart D 20·In, özel D 50·In'e kadar)
+    static func isValidDUpperMultiple(_ multiple: Double) -> Bool {
+        multiple > dLowerMultiple && multiple <= specialDMaxMultiple
+    }
+
+    /// "10 × In < Ia ≤ 50 × In (400 A < Ia ≤ 2.000 A)": üretici değeri girilmemiş D tipinin karar bandı
+    static func dTripBandText(rating: Double) -> String {
+        let band = dTripBand(rating: rating)
+        return "\(dLowerMultiple.formatted2) × In < Ia ≤ \(specialDMaxMultiple.formatted2) × In "
+            + "(\(band.lowerBound.formatted2) A < Ia ≤ \(band.upperBound.formatted2) A)"
+    }
+
+    /// Üretici değeri yokken D tipi Ia'nın sınırları (A); alt uç açık: Ia > lowerBound
+    static func dTripBand(rating: Double) -> ClosedRange<Double> {
+        dLowerMultiple * rating...specialDMaxMultiple * rating
     }
 
     /// IEC 60898-1 kapsamı (§1): fazlar arası en fazla 440 V AC, In en fazla 125 A
@@ -135,13 +162,24 @@ extension BreakerSelectionEngine {
     /// Ani açma eşiği (IEC 60364-4-41 §411.4.4 için ön koşul): Ia ≤ Ik1 min.
     /// MCB'de Ia akımında t < 0,1 s (IEC 60898-1 Tablo 7) → Tablo 41.1'deki en kısa süre (0,1 s) dahil sağlanır.
     /// Kapsam dışı MCB (systemVoltage = hat gerilimi) → doğrulanamadı; standart değerlerinden yeşil karar çıkarılmaz (ELC-034).
+    /// D tipinde üretici üst sınırı girilmediyse `dTripBand` (10·In < Ia ≤ 50·In): Ik1 min ≤ 10·In → sağlanmıyor,
+    /// ≥ 50·In → sağlanır, arası → doğrulanamadı (ELC-049 P1, ELC-055, ELC-059). Aralık dışı üretici değeri yok sayılır.
     static func disconnectionVerdict(device: ProtectiveDevice, systemVoltage: Double, rating: Double, instantaneousSetting: Double?,
+                                     dUpperMultiple: Double? = nil,
                                      ik1Min: Double, basis: MinimumFaultBasis) -> ProtectionVerdict {
         if device == .fuseGG { return .unverifiable(.needsFuseCurve) }
         guard isWithinMcbScope(device: device, systemVoltage: systemVoltage, rating: rating) else {
             return .unverifiable(.outsideMcbScope)
         }
-        guard let ia = instantaneousTripCurrent(device: device, rating: rating, instantaneousSetting: instantaneousSetting) else {
+        let dUpperMultiple = dUpperMultiple.flatMap { isValidDUpperMultiple($0) ? $0 : nil }
+        if device == .mcbD, dUpperMultiple == nil {
+            guard basis == .calculated else { return .unverifiable(.estimatedMinimum) }
+            let band = dTripBand(rating: rating)
+            if ik1Min >= band.upperBound { return .satisfied }
+            return ik1Min <= band.lowerBound ? .notSatisfied : .unverifiable(.needsDUpperLimit)
+        }
+        guard let ia = instantaneousTripCurrent(device: device, rating: rating, instantaneousSetting: instantaneousSetting,
+                                                dUpperMultiple: dUpperMultiple) else {
             return .unverifiable(.missingInstantaneousSetting)
         }
         guard basis == .calculated else { return .unverifiable(.estimatedMinimum) }

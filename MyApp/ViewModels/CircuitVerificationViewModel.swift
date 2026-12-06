@@ -23,6 +23,7 @@ final class CircuitVerificationViewModel {
         var device: ProtectionDeviceChoice = .mcbC
         var rating = ""
         var instantaneousSetting = ""
+        var dUpperMultiple = ""
         var breakingCapacity = ""
         var letThrough = ""
         var voltage = "400"
@@ -55,6 +56,12 @@ final class CircuitVerificationViewModel {
     var capacityKA: Double? { positive(form.breakingCapacity) }
     var verifiedKA: Double? { positive(form.verifiedMaximum) }
     var letThroughI2t: Double? { positive(form.letThrough) }
+
+    /// D tipi üretici ani açma üst sınırı (× In); boş geçerli (bilinmiyor)
+    var isDUpperMultipleValid: Bool {
+        guard form.device == .mcbD, !isBlank(form.dUpperMultiple) else { return true }
+        return positive(form.dUpperMultiple).map(BreakerSelectionEngine.isValidDUpperMultiple) ?? false
+    }
     var dropLimit: Double? { positive(form.dropLimit) }
 
     var powerFactor: Double? {
@@ -145,12 +152,13 @@ final class CircuitVerificationViewModel {
         guard let device = form.device.device, let rating,
               !isMCCB || validOptional(form.instantaneousSetting),
               validOptional(form.breakingCapacity), validOptional(form.letThrough),
-              validOptional(form.verifiedMaximum) else { return nil }
+              validOptional(form.verifiedMaximum), isDUpperMultipleValid else { return nil }
         let capacity = capacityKA.map { $0 * 1000 }
         let verified = verifiedKA.map { $0 * 1000 }
         guard capacity?.isFinite != false, verified?.isFinite != false else { return nil }
         return .init(
             device: device, rating: rating, instantaneousSetting: isMCCB ? positive(form.instantaneousSetting) : nil,
+            dUpperMultiple: form.device == .mcbD ? positive(form.dUpperMultiple) : nil,
             breakingCapacity: capacity, letThroughI2t: letThroughI2t, verifiedMaximum: verified
         )
     }

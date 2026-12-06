@@ -1,0 +1,149 @@
+import XCTest
+import PDFKit
+@testable import ElecCalc
+
+final class CircuitVerificationReportTests: XCTestCase {
+    typealias Report = CircuitVerificationReport
+
+    /// F3 vaka A formu (22 kW, Cu PVC B1, 10 mm², 60 m, C40, 630 kVA).
+    private func caseAForm() -> CircuitVerificationViewModel.Form {
+        var form = CircuitVerificationViewModel.Form()
+        form.inputMode = .power
+        form.power = "22"
+        form.insulation = .pvc
+        form.method = .conduit
+        form.phaseSection = "10"
+        form.length = "60"
+        form.rating = "40"
+        form.transformerKVA = "630"
+        form.loadLoss = "6,5"
+        form.networkMax = "500"
+        form.networkMin = "250"
+        return form
+    }
+
+    private func caseBForm() -> CircuitVerificationViewModel.Form {
+        var form = caseAForm()
+        form.power = "9"
+        form.phaseSection = "2,5"
+        form.length = "250"
+        form.rating = "16"
+        return form
+    }
+
+    private func result(for form: CircuitVerificationViewModel.Form) throws -> CircuitVerificationResult {
+        let model = CircuitVerificationViewModel()
+        model.form = form
+        model.calculate()
+        return try XCTUnwrap(model.result)
+    }
+
+    private let date = Date(timeIntervalSince1970: 1_796_558_400) // 2026-12-06 12:00 UTC
+
+    private func metadata(project: String = "Test", company: String = "") -> Report.Metadata {
+        .init(project: project, company: company, preparedBy: "", date: date, appVersion: "1.5 (16)")
+    }
+
+    private func text(of data: Data) throws -> (String, Int) {
+        let document = try XCTUnwrap(PDFDocument(data: data))
+        return (normalized(document.string ?? ""), document.pageCount)
+    }
+
+    /// PDF metin çıkarımı dar/bölünmez boşlukları düz boşluğa çevirebilir (fr "1,7734 %")
+    private func normalized(_ string: String) -> String {
+        string.replacingOccurrences(of: "\u{202F}", with: " ").replacingOccurrences(of: "\u{00A0}", with: " ")
+    }
+
+    @MainActor
+    func testR1CaseAPDFContainsSummaryValuesAndClauses() throws {
+        let form = caseAForm()
+        let result = try result(for: form)
+        let report = Report(form: form, result: result, metadata: metadata())
+        let data = PDFReportRenderer.render(report)
+        let (string, pages) = try text(of: data)
+        XCTAssertGreaterThanOrEqual(pages, 1)
+        // Şartname sırası: Özet → Girdiler → Koşullar
+        let order = [String(localized: "report.summary"), String(localized: "report.inputs"),
+                     String(localized: "report.conditions"), String(localized: "report.assumptions")]
+            .map { string.range(of: $0)?.lowerBound }
+        XCTAssertFalse(order.contains { $0 == nil })
+        XCTAssertEqual(order.compactMap { $0 }, order.compactMap { $0 }.sorted())
+        for expected in [result.status.title, result.loadCurrent.formatted2, result.voltageDropPercent.formattedPercent(),
+                         result.fault.ik1Min.formatted2, "IEC 60364-4-43", "IEC 60364-4-41", "Test"] {
+            XCTAssertTrue(string.contains(normalized(expected)), "PDF metninde yok: \(expected)")
+        }
+        XCTAssertEqual(result.status, .partiallyVerified)
+        XCTAssertFalse(string.contains(String(localized: "report.company")), "Firma boşken satır yazılmamalı")
+    }
+
+    @MainActor
+    func testR1CompanyRowAppearsWhenSet() throws {
+        let form = caseAForm()
+        let report = Report(form: form, result: try result(for: form), metadata: metadata(company: "Volt SPRL"))
+        let (string, _) = try text(of: PDFReportRenderer.render(report))
+        XCTAssertTrue(string.contains("Volt SPRL"))
+    }
+
+    @MainActor
+    func testR2CaseBFailingConditionsComeFirst() throws {
+        let form = caseBForm()
+        let result = try result(for: form)
+        XCTAssertEqual(result.status, .notSatisfied)
+        let report = Report(form: form, result: result, metadata: metadata())
+        XCTAssertEqual(report.conditions.prefix(2).map(\.verdict), [.notSatisfied, .notSatisfied])
+        XCTAssertEqual(report.conditions.prefix(2).map(\.title),
+                       [String(localized: "result.voltageDrop"), String(localized: "sc.check.disconnection")])
+        let (string, _) = try text(of: PDFReportRenderer.render(report))
+        XCTAssertTrue(string.contains(result.status.title))
+    }
+
+    @MainActor
+    func testR3ReportConditionsAreTheScreenSource() throws {
+        let form = caseAForm()
+        let result = try result(for: form)
+        let report = Report(form: form, result: result, metadata: metadata())
+        let screen = Report.makeConditions(form: form, result: result)
+        XCTAssertEqual(report.conditions.map(\.detail), screen.map(\.detail))
+        XCTAssertEqual(report.conditions.map(\.verdict),
+                       [result.overload, result.voltageDrop, result.instantaneous, result.thermal.verdict,
+                        result.breakingCapacity])
+        XCTAssertTrue(report.conditions[0].detail.contains("Iz \(result.ampacity.formatted2) A"))
+        XCTAssertEqual(report.conditions[4].guidance, String(localized: "circuit.reason.missingCapacity"))
+        // Girdiler: boş isteğe bağlı alan "girilmedi" yazar
+        let protection = try XCTUnwrap(report.inputs.first { $0.title == String(localized: "sc.protection.section") })
+        XCTAssertTrue(protection.rows.contains { $0.value == String(localized: "report.notEntered") })
+    }
+
+    @MainActor
+    func testR5LongTextPaginatesWithFooter() throws {
+        let form = caseAForm()
+        let long = Array(repeating: String(localized: "assumption.circuitVerification"), count: 12).joined(separator: "\n")
+        let report = Report(form: form, result: try result(for: form), metadata: metadata(), assumptions: long)
+        let (string, pages) = try text(of: PDFReportRenderer.render(report))
+        XCTAssertGreaterThanOrEqual(pages, 2)
+        XCTAssertTrue(string.contains(String(format: String(localized: "report.page"), "\(pages)", "\(pages)")))
+    }
+
+    func testPaperSizeFollowsRegion() {
+        XCTAssertEqual(PDFReportRenderer.paperSize(region: Locale.Region("US")), PDFReportRenderer.letter)
+        XCTAssertEqual(PDFReportRenderer.paperSize(region: Locale.Region("CA")), PDFReportRenderer.letter)
+        XCTAssertEqual(PDFReportRenderer.paperSize(region: Locale.Region("BE")), PDFReportRenderer.a4)
+        XCTAssertEqual(PDFReportRenderer.paperSize(region: nil), PDFReportRenderer.a4)
+    }
+
+    func testR7FileNameIsSanitized() {
+        XCTAssertEqual(Report.fileName(project: "Proje/1:A", date: date), "ElecCalc-Proje-1-A-2026-12-06.pdf")
+        XCTAssertEqual(Report.fileName(project: "  ", date: date), "ElecCalc-2026-12-06.pdf")
+        XCTAssertEqual(Report.fileName(project: "Şantiye B blok", date: date), "ElecCalc-Şantiye-B-blok-2026-12-06.pdf")
+    }
+
+    @MainActor
+    func testR6InputChangeClearsResultSoNoStaleReport() throws {
+        let model = CircuitVerificationViewModel()
+        model.form = caseAForm()
+        model.calculate()
+        XCTAssertNotNil(model.result)
+        model.form.length = "61"
+        XCTAssertNil(model.result)
+    }
+}

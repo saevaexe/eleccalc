@@ -98,6 +98,9 @@
 		B100006B /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C100006B /* PaywallView.swift */; };
 		B100006C /* ProBadgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C100006C /* ProBadgeView.swift */; };
 		B100006E /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C100006E /* SettingsView.swift */; };
+		B1000074 /* CircuitVerificationReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1000074 /* CircuitVerificationReport.swift */; };
+		B1000075 /* PDFReportRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1000075 /* PDFReportRenderer.swift */; };
+		B1000076 /* CircuitVerificationReportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1000076 /* CircuitVerificationReportTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -205,6 +208,9 @@
 		C100006D /* ElecCalcProducts.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = ElecCalcProducts.storekit; sourceTree = "<group>"; };
 		C100006E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		T1000001 /* MyAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MyAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C1000074 /* CircuitVerificationReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircuitVerificationReport.swift; sourceTree = "<group>"; };
+		C1000075 /* PDFReportRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFReportRenderer.swift; sourceTree = "<group>"; };
+		C1000076 /* CircuitVerificationReportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircuitVerificationReportTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -304,6 +310,7 @@
 				C1000023 /* UnitConverterEngine.swift */,
 				C1000040 /* ShortCircuitEngine.swift */,
 				C1000070 /* CircuitVerificationEngine.swift */,
+				C1000074 /* CircuitVerificationReport.swift */,
 				C1000041 /* MotorCalcEngine.swift */,
 				C1000042 /* LightingEngine.swift */,
 				C1000043 /* EnergyConsumptionEngine.swift */,
@@ -421,6 +428,7 @@
 			isa = PBXGroup;
 			children = (
 				C1000018 /* InputFieldView.swift */,
+				C1000075 /* PDFReportRenderer.swift */,
 				C1000019 /* ResultCardView.swift */,
 				C100001A /* CalculateButton.swift */,
 				C100001B /* UnitPickerView.swift */,
@@ -580,6 +588,7 @@
 				C1000037 /* UnitConverterEngineTests.swift */,
 				C1000050 /* ShortCircuitEngineTests.swift */,
 				C1000073 /* CircuitVerificationEngineTests.swift */,
+				C1000076 /* CircuitVerificationReportTests.swift */,
 				C1000051 /* MotorCalcEngineTests.swift */,
 				C1000052 /* LightingEngineTests.swift */,
 				C1000053 /* EnergyConsumptionEngineTests.swift */,
@@ -739,6 +748,8 @@
 				B100002E /* SearchBarView.swift in Sources */,
 				B1000040 /* ShortCircuitEngine.swift in Sources */,
 				B1000070 /* CircuitVerificationEngine.swift in Sources */,
+				B1000075 /* PDFReportRenderer.swift in Sources */,
+				B1000074 /* CircuitVerificationReport.swift in Sources */,
 				B1000041 /* MotorCalcEngine.swift in Sources */,
 				B1000042 /* LightingEngine.swift in Sources */,
 				B1000043 /* EnergyConsumptionEngine.swift in Sources */,
@@ -781,6 +792,7 @@
 				B1000037 /* UnitConverterEngineTests.swift in Sources */,
 				B1000050 /* ShortCircuitEngineTests.swift in Sources */,
 				B1000073 /* CircuitVerificationEngineTests.swift in Sources */,
+				B1000076 /* CircuitVerificationReportTests.swift in Sources */,
 				B1000051 /* MotorCalcEngineTests.swift in Sources */,
 				B1000052 /* LightingEngineTests.swift in Sources */,
 				B1000053 /* EnergyConsumptionEngineTests.swift in Sources */,

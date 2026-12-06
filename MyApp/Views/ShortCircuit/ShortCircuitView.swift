@@ -12,7 +12,7 @@ struct ShortCircuitView: View {
                 // Kaynak: şebeke + trafo
                 VStack(spacing: AppTheme.Spacing.large) {
                     InputFieldView(
-                        label: String(localized: "field.systemVoltage"),
+                        label: String(localized: "circuit.lineVoltage"),
                         text: $viewModel.systemVoltageText,
                         unit: "V",
                         isValueAllowed: viewModel.isVoltageValid
@@ -135,6 +135,15 @@ struct ShortCircuitView: View {
                                     unit: "A",
                                     placeholder: String(localized: "field.optional"),
                                     isValueAllowed: viewModel.isInstantaneousSettingValid
+                                )
+                            }
+                            if viewModel.deviceChoice == .mcbD {
+                                InputFieldView(
+                                    label: String(localized: "sc.dUpperMultiple"),
+                                    text: $viewModel.dUpperMultipleText,
+                                    unit: "× In",
+                                    placeholder: String(localized: "field.optional"),
+                                    isValueAllowed: viewModel.isDUpperMultipleValid
                                 )
                             }
                         }
@@ -268,11 +277,17 @@ struct ShortCircuitView: View {
 
     private func disconnectionDetail(_ protection: ProtectionCheckResult, result: ShortCircuitResult) -> String {
         let ik1 = "Ik1 min \((result.ik1Min / 1000).formatted2) kA"
+        if protection.device == .mcbD, protection.tripCurrent == nil, protection.disconnection != .unverifiable(.outsideMcbScope) {
+            return BreakerSelectionEngine.dTripBandText(rating: protection.rating) + "\n" + ik1
+        }
         guard let ia = protection.tripCurrent else { return ik1 }
         // t < 0,1 s yalnız IEC 60898-1 MCB için (Tablo 7); MCCB'de süre üreticiden
-        let rule = protection.device == .mccb
-            ? "Ia = \(1.2.formatted2) × Ii ≤ Ik1 min"
-            : "Ia ≤ Ik1 min (t < \(0.1.formatted2) s)"
+        let rule: String
+        switch protection.device {
+        case .mccb: rule = "Ia = \(1.2.formatted2) × Ii ≤ Ik1 min"
+        case .mcbD: rule = "Ia = \((ia / protection.rating).formatted2) × In ≤ Ik1 min (t < \(0.1.formatted2) s)"
+        default:    rule = "Ia ≤ Ik1 min (t < \(0.1.formatted2) s)"
+        }
         return "\(rule)\nIa \((ia / 1000).formatted2) kA · \(ik1)"
     }
 
@@ -325,29 +340,15 @@ struct ProtectionVerdictCard: View {
     var note: String? = nil
 
     private var style: (symbol: String, color: Color, label: String) {
+        let label = verdict.label(satisfiedKey: satisfiedKey)
         switch verdict {
-        case .satisfied:
-            return ("checkmark.circle.fill", .green, String(localized: satisfiedKey))
-        case .notSatisfied:
-            return ("xmark.octagon.fill", .red, String(localized: "sc.verdict.notSatisfied"))
-        case .unverifiable:
-            return ("questionmark.circle.fill", AppTheme.Brand.amber, String(localized: "sc.verdict.unverifiable"))
+        case .satisfied:    return ("checkmark.circle.fill", .green, label)
+        case .notSatisfied: return ("xmark.octagon.fill", .red, label)
+        case .unverifiable: return ("questionmark.circle.fill", AppTheme.Brand.amber, label)
         }
     }
 
-    private var reason: String? {
-        guard case .unverifiable(let reason) = verdict else { return nil }
-        switch reason {
-        case .estimatedMinimum:            return String(localized: "sc.reason.estimatedMinimum")
-        case .missingInstantaneousSetting: return String(localized: "sc.reason.missingSetting")
-        case .needsFuseCurve:              return String(localized: "sc.reason.fuseCurve")
-        case .needsLetThrough:             return String(localized: "sc.reason.letThrough")
-        case .missingBreakingCapacity:     return String(localized: "circuit.reason.missingCapacity")
-        case .needsVerifiedMaximum:        return String(localized: "sc.reason.verifiedMaximum")
-        case .estimateExceedsCapacity:     return String(localized: "sc.reason.estimateExceeds")
-        case .outsideMcbScope:             return String(localized: "sc.reason.outsideMcbScope")
-        }
-    }
+    private var reason: String? { verdict.reasonText }
 
     var body: some View {
         VStack(alignment: .leading, spacing: AppTheme.Spacing.regular) {

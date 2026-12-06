@@ -3,6 +3,8 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(SubscriptionManager.self) private var subscriptionManager
     @State private var showPaywall = false
+    @AppStorage(CircuitVerificationReport.companyKey) private var reportCompany = ""
+    @AppStorage(CircuitVerificationReport.preparedByKey) private var reportPreparedBy = ""
 
     private var appVersion: String {
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
@@ -14,6 +16,19 @@ struct SettingsView: View {
         ScrollView {
             LazyVStack(spacing: AppTheme.Spacing.extraLarge) {
                 subscriptionHero
+
+                settingsGroup(String(localized: "settings.report")) {
+                    VStack(alignment: .leading, spacing: AppTheme.Spacing.large) {
+                        TextInputFieldView(label: String(localized: "report.company"), text: $reportCompany,
+                                           placeholder: String(localized: "field.optional"))
+                        TextInputFieldView(label: String(localized: "report.preparedBy"), text: $reportPreparedBy,
+                                           placeholder: String(localized: "field.optional"))
+                        Text(String(localized: "settings.report.footer"))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(.vertical, AppTheme.Spacing.regular)
+                }
 
                 settingsGroup(String(localized: "settings.feedback")) {
                     settingsLink(
@@ -50,7 +65,7 @@ struct SettingsView: View {
                 settingsGroup(String(localized: "settings.about")) {
                     infoRow(String(localized: "settings.version"), value: appVersion)
                     rowDivider
-                    infoRow(String(localized: "settings.calculators"), value: "15")
+                    infoRow(String(localized: "settings.calculators"), value: "\(CalculationCategory.allCases.count)")
                 }
 
                 Text(String(localized: "settings.disclaimer"))
@@ -152,7 +167,8 @@ struct SettingsView: View {
         @ViewBuilder content: () -> Content
     ) -> some View {
         VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
-            Text(title.uppercased())
+            Text(title)
+                .textCase(.uppercase)
                 .font(.caption.weight(.bold))
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, AppTheme.Spacing.small)

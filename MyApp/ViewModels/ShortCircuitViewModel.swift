@@ -61,6 +61,7 @@ final class ShortCircuitViewModel {
     var deviceChoice: ProtectionDeviceChoice = .none { didSet { invalidateResult() } }
     var ratingText: String = "" { didSet { invalidateResult() } }
     var instantaneousSettingText: String = "" { didSet { invalidateResult() } }
+    var dUpperMultipleText: String = "" { didSet { invalidateResult() } }
     var breakingCapacityText: String = "" { didSet { invalidateResult() } }
     var verifiedMaximumText: String = "" { didSet { invalidateResult() } }
     var letThroughText: String = "" { didSet { invalidateResult() } }
@@ -175,6 +176,13 @@ final class ShortCircuitViewModel {
     private var instantaneousSetting: Double?? { optionalPositive(instantaneousSettingText) }
     /// Ii yalnız MCCB seçiliyken doğrulanır (gizli alan hesabı engellemesin)
     var isInstantaneousSettingValid: Bool { deviceChoice != .mccb || instantaneousSetting != nil }
+    /// D tipi üretici ani açma üst sınırı (× In); boş = bilinmiyor
+    private var dUpperMultiple: Double?? {
+        guard let value = optionalPositive(dUpperMultipleText) else { return nil }
+        guard let multiple = value else { return .some(nil) }
+        return BreakerSelectionEngine.isValidDUpperMultiple(multiple) ? .some(multiple) : nil
+    }
+    var isDUpperMultipleValid: Bool { deviceChoice != .mcbD || dUpperMultiple != nil }
     private var breakingCapacity: Double?? { optionalPositive(breakingCapacityText) }
     var isBreakingCapacityValid: Bool { breakingCapacity != nil }
     private var verifiedMaximum: Double?? { optionalPositive(verifiedMaximumText) }
@@ -184,7 +192,7 @@ final class ShortCircuitViewModel {
 
     private var isProtectionInputValid: Bool {
         guard isProtectionActive else { return true }
-        return rating != nil && isInstantaneousSettingValid && isBreakingCapacityValid
+        return rating != nil && isInstantaneousSettingValid && isDUpperMultipleValid && isBreakingCapacityValid
             && isVerifiedMaximumValid && isLetThroughValid
     }
 
@@ -216,6 +224,11 @@ final class ShortCircuitViewModel {
             guard let setting = instantaneousSetting else { return nil }
             usedSetting = setting
         }
+        var usedDMultiple: Double?
+        if device == .mcbD {
+            guard let multiple = dUpperMultiple else { return nil }
+            usedDMultiple = multiple
+        }
         // Kesme kapasitesi cihazın takıldığı noktadaki akımla karşılaştırılır: kablo başı = kablosuz hesap
         guard let voltage, let transformerKVA, let ukPercent, let loadLoss, let networkMax, let networkMin,
               let origin = cable == nil ? result : ShortCircuitEngine.calculate(
@@ -235,11 +248,12 @@ final class ShortCircuitViewModel {
             rating: rating,
             // Kapsam dışı MCB'de IEC 60898-1 eşiği gösterilmez (ELC-034)
             tripCurrent: BreakerSelectionEngine.isWithinMcbScope(device: device, systemVoltage: voltage, rating: rating)
-                ? BreakerSelectionEngine.instantaneousTripCurrent(device: device, rating: rating, instantaneousSetting: usedSetting)
+                ? BreakerSelectionEngine.instantaneousTripCurrent(device: device, rating: rating, instantaneousSetting: usedSetting,
+                                                                 dUpperMultiple: usedDMultiple)
                 : nil,
             disconnection: BreakerSelectionEngine.disconnectionVerdict(
                 device: device, systemVoltage: voltage, rating: rating, instantaneousSetting: usedSetting,
-                ik1Min: result.ik1Min, basis: result.minimumBasis
+                dUpperMultiple: usedDMultiple, ik1Min: result.ik1Min, basis: result.minimumBasis
             ),
             thermal: thermal,
             breakingCapacity: capacity,
@@ -307,6 +321,7 @@ final class ShortCircuitViewModel {
         deviceChoice = .none
         ratingText = ""
         instantaneousSettingText = ""
+        dUpperMultipleText = ""
         breakingCapacityText = ""
         verifiedMaximumText = ""
         letThroughText = ""

@@ -152,6 +152,57 @@ final class CircuitVerificationEngineTests: XCTestCase {
         XCTAssertEqual(result.status, .partiallyVerified)
     }
 
+    func testMCCBSatisfiedThresholdStillLeavesTripTimeOpen() throws {
+        // ELC-049 P2: 60 m, MCCB Ir 40 A, Ii 300 A → Ia 360 A ≤ Ik1 min 601,04 A, tüm veriler girili
+        let protection = Engine.Protection(device: .mccb, rating: 40, instantaneousSetting: 300,
+                                           breakingCapacity: 10_000, letThroughI2t: 100_000, verifiedMaximum: 9000)
+        let result = try verify(protection: protection)
+        XCTAssertEqual(result.instantaneousTripCurrent ?? 0, 360, accuracy: 1e-9)
+        XCTAssertEqual(result.instantaneous, .satisfied)
+        XCTAssertTrue(result.requiresTripTimeCheck)
+        XCTAssertEqual(result.status, .partiallyVerified)
+        XCTAssertNotNil(CircuitVerificationReport.summaryNote(result))
+        // MCB'de süre IEC 60898-1 ile sabit: aynı tam veriyle uygun kalır
+        XCTAssertFalse(try verify(protection: makeProtection(complete: true)).requiresTripTimeCheck)
+    }
+
+    @MainActor
+    func testSpecialTypeDBandIsPartialUntilManufacturerLimitEntered() throws {
+        // ELC-049 P1: 35 m, D40 → Ik1 min 20·In ile 50·In arasında
+        func protection(_ multiple: Double?) -> Engine.Protection {
+            .init(device: .mcbD, rating: 40, instantaneousSetting: nil, dUpperMultiple: multiple,
+                  breakingCapacity: 10_000, letThroughI2t: 100_000, verifiedMaximum: 9000)
+        }
+        let cable = makeCable(length: 35)
+        let unknown = try verify(cable: cable, protection: protection(nil))
+        XCTAssertEqual(unknown.fault.ik1Min, 1023.28, accuracy: 0.01)
+        XCTAssertEqual(unknown.instantaneous, .unverifiable(.needsDUpperLimit))
+        XCTAssertEqual(unknown.status, .partiallyVerified)
+        XCTAssertNil(unknown.instantaneousTripCurrent)
+        let form: CircuitVerificationViewModel.Form = {
+            var f = CircuitVerificationViewModel.Form(); f.device = .mcbD; f.rating = "40"; return f
+        }()
+        let trip = CircuitVerificationReport.makeConditions(form: form, result: unknown)
+            .first { $0.verdict == unknown.instantaneous }?.detail ?? ""
+        XCTAssertTrue(trip.contains(BreakerSelectionEngine.dTripBandText(rating: 40)), trip)
+        XCTAssertEqual(try verify(cable: cable, protection: protection(20)).instantaneous, .satisfied)
+        let special = try verify(cable: cable, protection: protection(50))
+        XCTAssertEqual(special.instantaneousTripCurrent, 2000)
+        XCTAssertEqual(special.status, .notSatisfied)
+        // ELC-059: 10·In açık sınır → motor tam 10 değerini reddeder
+        XCTAssertNil(Engine.verify(load: makeLoad(), cable: cable, method: .conduit, ambientTemp: 30, circuitCount: 1,
+                                   source: makeSource(), protection: protection(10)))
+        // Ekran da tam 10'u reddeder, 10'un üstünü kabul eder
+        let model = CircuitVerificationViewModel()
+        model.form.device = .mcbD
+        model.form.dUpperMultiple = "10"
+        XCTAssertFalse(model.isDUpperMultipleValid)
+        model.form.dUpperMultiple = "10,5"
+        XCTAssertTrue(model.isDUpperMultipleValid)
+        model.form.dUpperMultiple = ""
+        XCTAssertTrue(model.isDUpperMultipleValid)
+    }
+
     @MainActor
     func testViewModelValidatesInputsClearsStaleResultAndSavesHistory() throws {
         let model = CircuitVerificationViewModel()
