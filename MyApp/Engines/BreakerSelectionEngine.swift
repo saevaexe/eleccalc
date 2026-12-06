@@ -80,6 +80,7 @@ enum ProtectionUnverifiableReason: Equatable {
     case missingInstantaneousSetting // MCCB Ii girilmedi
     case needsFuseCurve            // gG: üretici zaman-akım eğrisi gerekli
     case needsLetThrough           // I²t üretici verisi girilmedi
+    case missingBreakingCapacity   // cihazın anma kesme kapasitesi girilmedi
     case needsVerifiedMaximum      // doğrulanmış beklenen akım yok
     case estimateExceedsCapacity   // doğrulanmış akım yok ve F1 tahmini Icu/Icn'yi aşıyor
     case outsideMcbScope           // IEC 60898-1 kapsamı dışı (U > 440 V ya da In > 125 A)

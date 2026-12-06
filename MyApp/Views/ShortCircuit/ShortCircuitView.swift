@@ -317,7 +317,7 @@ struct ShortCircuitView: View {
 }
 
 /// F2 karar kartı: uygun / sağlanmıyor / doğrulanamadı (+ neden)
-private struct ProtectionVerdictCard: View {
+struct ProtectionVerdictCard: View {
     let title: String
     let verdict: ProtectionVerdict
     let satisfiedKey: String.LocalizationValue
@@ -342,6 +342,7 @@ private struct ProtectionVerdictCard: View {
         case .missingInstantaneousSetting: return String(localized: "sc.reason.missingSetting")
         case .needsFuseCurve:              return String(localized: "sc.reason.fuseCurve")
         case .needsLetThrough:             return String(localized: "sc.reason.letThrough")
+        case .missingBreakingCapacity:     return String(localized: "circuit.reason.missingCapacity")
         case .needsVerifiedMaximum:        return String(localized: "sc.reason.verifiedMaximum")
         case .estimateExceedsCapacity:     return String(localized: "sc.reason.estimateExceeds")
         case .outsideMcbScope:             return String(localized: "sc.reason.outsideMcbScope")

@@ -26,7 +26,7 @@ struct HomeView: View {
             ),
             ElectricalToolSection(
                 title: String(localized: "home.section.cableProtection"),
-                categories: [.cableSection, .voltageDrop, .cableAmpacity, .breakerSelection, .shortCircuit]
+                categories: [.cableSection, .circuitVerification, .voltageDrop, .cableAmpacity, .breakerSelection, .shortCircuit]
             ),
             ElectricalToolSection(
                 title: String(localized: "home.section.powerSystems"),

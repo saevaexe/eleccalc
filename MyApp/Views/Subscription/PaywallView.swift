@@ -161,6 +161,7 @@ struct PaywallView: View {
                 featureRow("ruler.fill", String(localized: "paywall.feature1"), color: AppTheme.Brand.electricBlue)
                 featureRow("bolt.horizontal.circle.fill", String(localized: "paywall.feature2"), color: AppTheme.Brand.amber)
                 featureRow("shield.checkered", String(localized: "paywall.feature3"), color: .green)
+                featureRow(CalculationCategory.circuitVerification.iconName, CalculationCategory.circuitVerification.title, color: .teal)
                 featureRow("tray.full.fill", String(localized: "paywall.feature4"), color: .indigo)
             }
         }

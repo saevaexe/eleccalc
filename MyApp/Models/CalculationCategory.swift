@@ -4,6 +4,7 @@ enum CalculationCategory: String, Codable, CaseIterable, Identifiable, Hashable 
     case ohmLaw
     case power
     case cableSection
+    case circuitVerification
     case voltageDrop
     case compensation
     case transformer
@@ -33,6 +34,7 @@ enum CalculationCategory: String, Codable, CaseIterable, Identifiable, Hashable 
         case .ohmLaw:            return String(localized: "category.ohmLaw")
         case .power:             return String(localized: "category.power")
         case .cableSection:      return String(localized: "category.cableSection")
+        case .circuitVerification: return String(localized: "category.circuitVerification")
         case .voltageDrop:       return String(localized: "category.voltageDrop")
         case .compensation:      return String(localized: "category.compensation")
         case .transformer:       return String(localized: "category.transformer")
@@ -53,6 +55,7 @@ enum CalculationCategory: String, Codable, CaseIterable, Identifiable, Hashable 
         case .ohmLaw:            return String(localized: "category.ohmLaw.subtitle")
         case .power:             return String(localized: "category.power.subtitle")
         case .cableSection:      return String(localized: "category.cableSection.subtitle")
+        case .circuitVerification: return String(localized: "category.circuitVerification.subtitle")
         case .voltageDrop:       return String(localized: "category.voltageDrop.subtitle")
         case .compensation:      return String(localized: "category.compensation.subtitle")
         case .transformer:       return String(localized: "category.transformer.subtitle")
@@ -73,6 +76,7 @@ enum CalculationCategory: String, Codable, CaseIterable, Identifiable, Hashable 
         case .ohmLaw:            return "bolt.circle.fill"
         case .power:             return "powerplug.fill"
         case .cableSection:      return "cable.connector"
+        case .circuitVerification: return "checkmark.shield"
         case .voltageDrop:       return "arrow.down.right.circle.fill"
         case .compensation:      return "gauge.with.dots.needle.33percent"
         case .transformer:       return "square.stack.3d.up.fill"
@@ -93,6 +97,7 @@ enum CalculationCategory: String, Codable, CaseIterable, Identifiable, Hashable 
         case .ohmLaw:            return AppTheme.CategoryColor.ohmLaw
         case .power:             return AppTheme.CategoryColor.power
         case .cableSection:      return AppTheme.CategoryColor.cableSection
+        case .circuitVerification: return AppTheme.CategoryColor.circuitVerification
         case .voltageDrop:       return AppTheme.CategoryColor.voltageDrop
         case .compensation:      return AppTheme.CategoryColor.compensation
         case .transformer:       return AppTheme.CategoryColor.transformer

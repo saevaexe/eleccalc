@@ -27,6 +27,7 @@ enum AppTheme {
         static let ohmLaw = Color.blue
         static let power = Color.orange
         static let cableSection = Color.green
+        static let circuitVerification = Color.teal
         static let voltageDrop = Color.purple
         static let compensation = Color.red
         static let transformer = Color.brown

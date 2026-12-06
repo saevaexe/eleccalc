@@ -97,6 +97,7 @@ struct ContentView: View {
         case .ohmLaw:           OhmLawView()
         case .power:            PowerView()
         case .cableSection:     CableSectionView()
+        case .circuitVerification: CircuitVerificationView()
         case .voltageDrop:      VoltageDropView()
         case .compensation:     CompensationView()
         case .transformer:      TransformerView()

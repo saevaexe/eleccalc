@@ -72,6 +72,7 @@ private enum ScreenshotScene: String {
     case transformer
     case breakerSelection
     case shortCircuit
+    case circuitVerification
     case history
     case settings
     case paywall
@@ -109,6 +110,8 @@ private struct ScreenshotRootView: View {
                 ContentView(pendingCategory: $pendingCategory, initialPath: [.breakerSelection])
             case .shortCircuit:
                 ContentView(pendingCategory: $pendingCategory, initialPath: [.shortCircuit])
+            case .circuitVerification:
+                NavigationStack { CircuitVerificationView(showsSample: true) }
             case .history:
                 ContentView(pendingCategory: $pendingCategory, initialTab: 1)
             case .settings:
@@ -123,6 +126,7 @@ private struct ScreenshotRootView: View {
     }
 
     private func seedModelContext() {
+        guard scene != .circuitVerification else { return }
         try? modelContext.delete(model: CalculationRecord.self)
         guard scene == .history || scene == .home else { return }
 
@@ -221,6 +225,7 @@ private struct ScreenshotPaywallView: View {
                 featureRow("ruler.fill", String(localized: "paywall.feature1"), color: AppTheme.Brand.electricBlue)
                 featureRow("bolt.horizontal.circle.fill", String(localized: "paywall.feature2"), color: AppTheme.Brand.amber)
                 featureRow("shield.checkered", String(localized: "paywall.feature3"), color: .green)
+                featureRow(CalculationCategory.circuitVerification.iconName, CalculationCategory.circuitVerification.title, color: .teal)
                 featureRow("tray.full.fill", String(localized: "paywall.feature4"), color: .indigo)
             }
         }
