@@ -8,6 +8,8 @@ struct InputFieldView: View {
     var isDisabled: Bool = false
     var isValueAllowed: Bool = true
 
+    @Environment(\.analyticsTool) private var analyticsTool
+
     private var isInvalid: Bool {
         !isDisabled && !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             && (!isValueAllowed || Double(localizedInput: text) == nil)
@@ -43,6 +45,14 @@ struct InputFieldView: View {
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(.red)
             }
+        }
+        // Yalnız geçersiz duruma geçişte; alan adı ve girilen değer gönderilmez.
+        .onChange(of: isInvalid) { _, invalid in
+            guard invalid else { return }
+            Analytics.capture("validation_error", [
+                "tool": analyticsTool,
+                "reason": Double(localizedInput: text) == nil ? "not_a_number" : "out_of_range"
+            ])
         }
     }
 }
