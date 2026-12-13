@@ -43,6 +43,18 @@ extension Double {
         return formatter.string(from: NSNumber(value: self)) ?? "\(self)"
     }
 
+    /// Sonuç satırları için en fazla `digits` ondalık (ör. akım 37,36 A).
+    func formatted(maxFractionDigits digits: Int) -> String {
+        let formatter = NumberFormatter()
+        formatter.minimumFractionDigits = 0
+        formatter.maximumFractionDigits = digits
+        formatter.numberStyle = .decimal
+        return formatter.string(from: NSNumber(value: self)) ?? "\(self)"
+    }
+
+    /// kA sonuçları: 10 kA ve üstü bir, altı iki ondalık (23,7 kA · 2,37 kA).
+    var formattedKA: String { formatted(maxFractionDigits: abs(self) >= 10 ? 1 : 2) }
+
     var formattedEngineering: String {
         if self >= 1_000_000 {
             return "\((self / 1_000_000).formatted2) M"
@@ -56,11 +68,11 @@ extension Double {
 
     /// Formats a value expressed in percentage points using the active locale.
     /// For example, `1.351` becomes `%1,351` in Turkish and `1,351 %` in German.
-    func formattedPercent(locale: Locale = .current) -> String {
+    func formattedPercent(locale: Locale = .current, maxFractionDigits: Int = 4) -> String {
         (self / 100).formatted(
             .percent
                 .locale(locale)
-                .precision(.fractionLength(0...4))
+                .precision(.fractionLength(0...maxFractionDigits))
         )
     }
 }

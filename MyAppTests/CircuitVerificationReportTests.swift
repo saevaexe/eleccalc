@@ -49,7 +49,7 @@ final class CircuitVerificationReportTests: XCTestCase {
         return (normalized(document.string ?? ""), document.pageCount)
     }
 
-    /// PDF metin çıkarımı dar/bölünmez boşlukları düz boşluğa çevirebilir (fr "1,7734 %")
+    /// PDF metin çıkarımı dar/bölünmez boşlukları düz boşluğa çevirebilir (fr "1,77 %")
     private func normalized(_ string: String) -> String {
         string.replacingOccurrences(of: "\u{202F}", with: " ").replacingOccurrences(of: "\u{00A0}", with: " ")
     }
@@ -68,8 +68,8 @@ final class CircuitVerificationReportTests: XCTestCase {
             .map { string.range(of: $0)?.lowerBound }
         XCTAssertFalse(order.contains { $0 == nil })
         XCTAssertEqual(order.compactMap { $0 }, order.compactMap { $0 }.sorted())
-        for expected in [result.status.title, result.loadCurrent.formatted2, result.voltageDropPercent.formattedPercent(),
-                         result.fault.ik1Min.formatted2, "IEC 60364-4-43", "IEC 60364-4-41", "Test"] {
+        for expected in [result.status.title, result.loadCurrent.formatted(maxFractionDigits: 2), result.voltageDropPercent.formattedPercent(maxFractionDigits: 2),
+                         result.fault.ik1Min.formatted(maxFractionDigits: 2), "IEC 60364-4-43", "IEC 60364-4-41", "Test"] {
             XCTAssertTrue(string.contains(normalized(expected)), "PDF metninde yok: \(expected)")
         }
         XCTAssertEqual(result.status, .partiallyVerified)

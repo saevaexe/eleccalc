@@ -190,13 +190,13 @@ struct ShortCircuitView: View {
                 if viewModel.hasCalculated, let result = viewModel.result {
                     ResultCardView(
                         title: String(localized: "sc.result.ik3max"),
-                        value: (result.ik3Max / 1000).formatted2,
+                        value: (result.ik3Max / 1000).formattedKA,
                         unit: "kA",
                         formula: "Ik3 = c_max × U / (√3 × |Zk|)\nc_max \(result.cMax.formatted2) · K_T \(result.transformerCorrection.formatted2) · |Zk| \((result.impedance3Max.magnitude * 1000).formatted2) mΩ"
                     )
                     ResultCardView(
                         title: String(localized: "sc.result.peak3"),
-                        value: (result.peak / 1000).formatted2,
+                        value: (result.peak / 1000).formattedKA,
                         unit: "kA",
                         formula: "ip = κ × √2 × Ik3,  κ = \(1.02.formatted2) + \(0.98.formatted2)·e^(−3R/X) = \(result.kappa.formatted2)"
                     )
@@ -204,16 +204,17 @@ struct ShortCircuitView: View {
                     WarningNoteView(text: String(localized: "sc.warning.maxEstimate"))
                     ResultCardView(
                         title: String(localized: "sc.result.ik1max"),
-                        value: (result.ik1Max / 1000).formatted2,
+                        value: (result.ik1Max / 1000).formattedKA,
                         unit: "kA",
                         formula: "Ik1 = c_max × U0 / |⅔ZQ + K_T·ZT + Zf + ZPE|"
                     )
                     ResultCardView(
                         title: String(localized: "sc.result.ik1min"),
-                        value: (result.ik1Min / 1000).formatted2,
+                        value: (result.ik1Min / 1000).formattedKA,
                         unit: "kA",
                         formula: ik1MinFormula(result)
                     )
+                    .id("ik1min")
                     if result.minimumBasis == .estimated {
                         WarningNoteView(text: String(localized: "sc.warning.minEstimated"))
                     }
@@ -261,7 +262,7 @@ struct ShortCircuitView: View {
             // Ekran görüntüsü: sonuç kartlarına kaydır
             if ProcessInfo.processInfo.arguments.contains("scrollToResults") {
                 try? await Task.sleep(for: .seconds(1))
-                proxy.scrollTo("assumption", anchor: .bottom)
+                proxy.scrollTo("ik1min", anchor: .top)
             }
         }
 #endif
@@ -276,7 +277,7 @@ struct ShortCircuitView: View {
     }
 
     private func disconnectionDetail(_ protection: ProtectionCheckResult, result: ShortCircuitResult) -> String {
-        let ik1 = "Ik1 min \((result.ik1Min / 1000).formatted2) kA"
+        let ik1 = "Ik1 min \((result.ik1Min / 1000).formattedKA) kA"
         if protection.device == .mcbD, protection.tripCurrent == nil, protection.disconnection != .unverifiable(.outsideMcbScope) {
             return BreakerSelectionEngine.dTripBandText(rating: protection.rating) + "\n" + ik1
         }
@@ -288,12 +289,12 @@ struct ShortCircuitView: View {
         case .mcbD: rule = "Ia = \((ia / protection.rating).formatted2) × In ≤ Ik1 min (t < \(0.1.formatted2) s)"
         default:    rule = "Ia ≤ Ik1 min (t < \(0.1.formatted2) s)"
         }
-        return "\(rule)\nIa \((ia / 1000).formatted2) kA · \(ik1)"
+        return "\(rule)\nIa \((ia / 1000).formattedKA) kA · \(ik1)"
     }
 
     /// Kararın dayandığı akım kartta görünsün: doğrulanmış değer girildiyse o, yoksa yalnız tahmin (ELC-034)
     private func breakingDetail(_ protection: ProtectionCheckResult, capacity: Double) -> String {
-        let estimate = (protection.originIk3Max / 1000).formatted2
+        let estimate = (protection.originIk3Max / 1000).formattedKA
         guard let verified = protection.verifiedMaximum else {
             return String(format: String(localized: "sc.check.breaking.detail"), (capacity / 1000).formatted2, estimate)
         }

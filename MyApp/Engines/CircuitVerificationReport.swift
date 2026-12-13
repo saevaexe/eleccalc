@@ -75,17 +75,17 @@ struct CircuitVerificationReport {
         let overload = """
         IEC 60364-4-43 §433.1
         Ib ≤ In ≤ Iz · I₂ ≤ \(overloadFactor) × Iz
-        Ib \(result.loadCurrent.formatted2) A · In \(rating) A · Iz \(result.ampacity.formatted2) A
-        I₂ \(result.conventionalTripCurrent.formatted2) A · \(overloadFactor) × Iz \((1.45 * result.ampacity).formatted2) A
+        Ib \(result.loadCurrent.formatted(maxFractionDigits: 2)) A · In \(rating) A · Iz \(result.ampacity.formatted(maxFractionDigits: 2)) A
+        I₂ \(result.conventionalTripCurrent.formatted(maxFractionDigits: 2)) A · \(overloadFactor) × Iz \((1.45 * result.ampacity).formatted(maxFractionDigits: 2)) A
         """
         let dropLimit = (number(form.dropLimit) ?? 0).formattedPercent()
         let drop = "IEC 60364-5-52 · " + String(localized: "circuit.annexG") + "\n"
             + String(format: String(localized: "cable.result.voltageDrop"),
-                     result.voltageDropPercent.formattedPercent(), dropLimit)
+                     result.voltageDropPercent.formattedPercent(maxFractionDigits: 2), dropLimit)
         let estimateMark = result.fault.minimumBasis == .estimated ? "≈" : "="
-        var trip = "IEC 60364-4-41 §411.4.4\nIk1 min \(estimateMark) \(result.fault.ik1Min.formatted2) A"
+        var trip = "IEC 60364-4-41 §411.4.4\nIk1 min \(estimateMark) \(result.fault.ik1Min.formatted(maxFractionDigits: 2)) A"
         if let threshold = result.instantaneousTripCurrent {
-            trip += " · Ia \(threshold.formatted2) A\nIa ≤ Ik1 min"
+            trip += " · Ia \(threshold.formatted(maxFractionDigits: 2)) A\nIa ≤ Ik1 min"
             if form.device == .mcbD, let rating = number(form.rating) {
                 trip += " · Ia = \((threshold / rating).formatted2) × In"
             }
@@ -104,8 +104,8 @@ struct CircuitVerificationReport {
         let thermalResult = result.thermal
         var thermal = "IEC 60364-4-43 §434.5.2\nk²S² ≥ I²t\n" + String(
             format: String(localized: "sc.check.thermal.detail"),
-            thermalResult.withstandPhase.formatted2, thermalResult.kPhase.formatted2,
-            thermalResult.withstandPE.formatted2, thermalResult.kPE.formatted2
+            thermalResult.withstandPhase.formatted(maxFractionDigits: 0), thermalResult.kPhase.formatted2,
+            thermalResult.withstandPE.formatted(maxFractionDigits: 0), thermalResult.kPE.formatted2
         )
         if let i2t = number(form.letThrough) { thermal += "\nI²t \(i2t.formatted2) A²s" }
         return [
@@ -125,7 +125,7 @@ struct CircuitVerificationReport {
 
     private static func breakingDetail(form: CircuitVerificationViewModel.Form,
                                        result: CircuitVerificationResult) -> String {
-        let estimate = (result.originIk3Max / 1000).formatted2
+        let estimate = (result.originIk3Max / 1000).formattedKA
         let comparison: String
         if let capacity = number(form.breakingCapacity) {
             if let verified = number(form.verifiedMaximum) {
@@ -138,7 +138,7 @@ struct CircuitVerificationReport {
             comparison = String(format: String(localized: "circuit.breaking.estimate"), estimate)
         }
         let cableEnd = String(format: String(localized: "circuit.breaking.cableEnd"),
-                              (result.fault.ik3Max / 1000).formatted2)
+                              (result.fault.ik3Max / 1000).formattedKA)
         return "IEC 60364-4-43 §434.5.1\n" + comparison + "\n" + cableEnd
     }
 
