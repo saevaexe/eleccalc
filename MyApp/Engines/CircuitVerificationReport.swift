@@ -74,10 +74,11 @@ struct CircuitVerificationReport {
         // Karar veren karşılaştırmalar ekranda kararla çelişmesin: tüm satır aynı, sırayı koruyan ondalıkla (ELC-117)
         let inValue = number(form.rating) ?? 0
         let ib = result.loadCurrent, iz = result.ampacity, i2 = result.conventionalTripCurrent, limitIz = 1.45 * result.ampacity
-        let overloadDigits = [(ib, inValue), (inValue, iz), (ib, iz), (i2, limitIz)]
-            .map { Double.fractionDigits(preserving: $0.0, $0.1, from: 2) }.max() ?? 2
-        func amps(_ value: Double) -> String { value.formatted(maxFractionDigits: overloadDigits) }
-        let rating = inValue.decimalString(maxFractionDigits: Double.inputDigits(overloadDigits))
+        let overloadDigits = Double.resultDigits([
+            .resultAndInput(ib, inValue), .resultAndInput(iz, inValue), .results(ib, iz), .results(i2, limitIz)
+        ], from: 2)
+        func amps(_ value: Double) -> String { value.decimalString(maxFractionDigits: overloadDigits) }
+        let rating = inValue.inputText
         let overload = """
         IEC 60364-4-43 §433.1
         Ib ≤ In ≤ Iz · I₂ ≤ \(overloadFactor) × Iz
@@ -110,21 +111,17 @@ struct CircuitVerificationReport {
         }
         let thermalResult = result.thermal
         let letThrough = number(form.letThrough)
-        func withstandDigits(_ withstand: Double) -> Int {
-            letThrough.map { Double.fractionDigits(preserving: withstand, $0, from: 0) } ?? 0
-        }
+        let withstandDigits = Double.resultDigits(
+            letThrough.map { [.resultAndInput(thermalResult.withstandPhase, $0),
+                              .resultAndInput(thermalResult.withstandPE, $0)] } ?? [], from: 0)
         var thermal = "IEC 60364-4-43 §434.5.2\nk²S² ≥ I²t\n" + String(
             format: String(localized: "sc.check.thermal.detail"),
-            thermalResult.withstandPhase.formatted(maxFractionDigits: withstandDigits(thermalResult.withstandPhase)),
+            thermalResult.withstandPhase.decimalString(maxFractionDigits: withstandDigits),
             thermalResult.kPhase.formatted2,
-            thermalResult.withstandPE.formatted(maxFractionDigits: withstandDigits(thermalResult.withstandPE)),
+            thermalResult.withstandPE.decimalString(maxFractionDigits: withstandDigits),
             thermalResult.kPE.formatted2
         )
-        if let i2t = letThrough {
-            let digits = Double.inputDigits(max(withstandDigits(thermalResult.withstandPhase),
-                                                withstandDigits(thermalResult.withstandPE)))
-            thermal += "\nI²t \(i2t.decimalString(maxFractionDigits: digits)) A²s"
-        }
+        if let i2t = letThrough { thermal += "\nI²t \(i2t.inputText) A²s" }
         return [
             Condition(title: String(localized: "circuit.check.overload"), verdict: result.overload,
                       satisfiedKey: "sc.verdict.satisfiedModel", detail: overload, note: nil),
@@ -140,16 +137,12 @@ struct CircuitVerificationReport {
         ]
     }
 
-    /// Kesme kapasitesi satırı (kA): kapasite ile doğrulanmış değer (iki girdi) ortak ondalıkla,
-    /// tahmin ile kapasite sırası korunarak; girdiler en az 4 ondalık (ELC-117/132).
+    /// Kesme kapasitesi satırı (kA): kapasite ve doğrulanmış değer girdi olarak tam,
+    /// tahmin kapasiteye göre ilişkisi korunarak (ELC-117/138).
     static func breakingTexts(capacity: Double, verified: Double?, estimate: Double)
         -> (capacity: String, verified: String?, estimate: String) {
-        let estimateDigits = Double.fractionDigits(preserving: estimate, capacity, from: Double.kADigits(estimate))
-        let pairDigits = verified.map { Double.fractionDigits(preserving: capacity, $0, from: 4) } ?? 4
-        let inputDigits = Double.inputDigits(max(estimateDigits, pairDigits))
-        return (capacity.decimalString(maxFractionDigits: inputDigits),
-                verified?.decimalString(maxFractionDigits: inputDigits),
-                estimate.formatted(maxFractionDigits: estimateDigits))
+        let digits = Double.resultDigits([.resultAndInput(estimate, capacity)], from: Double.kADigits(estimate))
+        return (capacity.inputText, verified?.inputText, estimate.decimalString(maxFractionDigits: digits))
     }
 
     private static func breakingDetail(form: CircuitVerificationViewModel.Form,
@@ -237,7 +230,8 @@ struct CircuitVerificationReport {
 
     private static func value(_ text: String, _ unit: String) -> String {
         guard let number = Double(localizedInput: text) else { return String(localized: "report.notEntered") }
-        return unit.isEmpty ? number.formatted2 : "\(number.formatted2) \(unit)"
+        // Girdi özeti girildiği gibi: koşul satırlarıyla aynı hassasiyet (ELC-138)
+        return unit.isEmpty ? number.inputText : "\(number.inputText) \(unit)"
     }
 
     private static func number(_ text: String) -> Double? {

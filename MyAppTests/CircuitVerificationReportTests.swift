@@ -188,15 +188,15 @@ final class CircuitVerificationReportTests: XCTestCase {
     }
 
     func testPairKeepsBaseDigitsWhenOrderIsClear() {
-        XCTAssertEqual(Double.fractionDigits(preserving: 37.358, 40, from: 2), 2)
-        XCTAssertEqual(Double.fractionDigits(preserving: 40, 40, from: 2), 2)
+        XCTAssertEqual(Double.resultDigits([.resultAndInput(37.358, 40)], from: 2), 2)
+        XCTAssertEqual(Double.resultDigits([.results(40, 40)], from: 2), 2)
         XCTAssertEqual(Double.formattedKAPair(23.69, 25).0, localized("23.7"))
         XCTAssertEqual(Double.formattedKAPair(24.96, 25).0, localized("24.96"))
     }
 
     func testReportOverloadLineKeepsOrderAgainstRating() {
         // Ib 40,004 A ile In 40 A: Ib "40" basılmamalı
-        XCTAssertEqual(Double.fractionDigits(preserving: 40.004, 40, from: 2), 3)
+        XCTAssertEqual(Double.resultDigits([.resultAndInput(40.004, 40)], from: 2), 3)
     }
 
     // MARK: - ELC-123: karar gerçek biçimlenmiş metinden
@@ -261,5 +261,59 @@ final class CircuitVerificationReportTests: XCTestCase {
         let pair = Double.formattedPercentPair(1.7734, limit: 3.125)
         XCTAssertTrue(pair.0.contains(localized("1.77")), pair.0)
         XCTAssertTrue(pair.1.contains(localized("3.125")), pair.1)
+    }
+
+    // MARK: - ELC-138: girdi özeti tam, eşit çiftler eşit
+
+    private func report(_ form: CircuitVerificationViewModel.Form) throws -> Report {
+        let model = CircuitVerificationViewModel()
+        model.form = form
+        model.calculate()
+        let result = try XCTUnwrap(model.result)
+        return Report(form: form, result: result,
+                      metadata: .init(project: "", company: "", preparedBy: "", date: .now, appVersion: "1"))
+    }
+
+    private func detail(_ report: Report, _ key: String.LocalizationValue) throws -> String {
+        try XCTUnwrap(report.conditions.first { $0.title == String(localized: key) }).detail
+    }
+
+    func testInputSummaryMatchesConditionPrecision() throws {
+        var form = caseAForm()
+        form.inputMode = .current
+        form.current = "40"
+        form.rating = "39,99999"
+        form.breakingCapacity = "25,00001"
+        form.verifiedMaximum = "25"
+        let report = try report(form)
+        let rows = report.inputs.flatMap(\.rows).map(\.value)
+        XCTAssertTrue(rows.contains("\(localized("39.99999")) A"), "\(rows)")
+        XCTAssertTrue(rows.contains("\(localized("25.00001")) kA"), "\(rows)")
+        XCTAssertTrue(try detail(report, "circuit.check.overload").contains("In \(localized("39.99999")) A"))
+        XCTAssertTrue(try detail(report, "sc.check.breaking").contains(localized("25.00001")))
+    }
+
+    func testEqualPairsPrintEqual() throws {
+        let percent = Double.formattedPercentPair(3.125, limit: 3.125)
+        XCTAssertEqual(percent.0, percent.1)
+        let breaking = CircuitVerificationReport.breakingTexts(capacity: 24.96, verified: nil, estimate: 24.96)
+        XCTAssertEqual(breaking.capacity, breaking.estimate)
+
+        var form = caseAForm()
+        form.inputMode = .current
+        form.current = "40"
+        form.rating = "40"
+        form.letThrough = "1322500"
+        let report = try report(form)
+        XCTAssertTrue(try detail(report, "circuit.check.overload").contains("Ib 40 A · In 40 A"))
+        let thermal = try detail(report, "sc.check.thermal")
+        XCTAssertTrue(thermal.contains("1\(Locale.current.groupingSeparator ?? ",")322\(Locale.current.groupingSeparator ?? ",")500 A²s (k"), thermal)
+        XCTAssertTrue(thermal.contains("I²t 1\(Locale.current.groupingSeparator ?? ",")322\(Locale.current.groupingSeparator ?? ",")500 A²s"), thermal)
+    }
+
+    func testPercentLimitWithoutBinaryNoise() {
+        let pair = Double.formattedPercentPair(1.7734, limit: 4.1)
+        XCTAssertTrue(pair.1.contains(localized("4.1")), pair.1)
+        XCTAssertFalse(pair.1.contains("0000"), pair.1)
     }
 }

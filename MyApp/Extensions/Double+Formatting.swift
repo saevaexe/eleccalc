@@ -52,44 +52,73 @@ extension Double {
         return formatter.string(from: NSNumber(value: self)) ?? "\(self)"
     }
 
+    /// Kullanıcı girdisi girildiği gibi: 15 anlamlı basamak (ikili kayan nokta gürültüsü görünmez,
+    /// 39,99999 · 25,00001 · 0,1 olduğu gibi). ELC-138.
+    var inputText: String {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        formatter.usesSignificantDigits = true
+        formatter.minimumSignificantDigits = 1
+        formatter.maximumSignificantDigits = 15
+        return formatter.string(from: NSNumber(value: self)) ?? "\(self)"
+    }
+
     /// Sonuç satırları için en fazla `digits` ondalık (ör. akım 37,36 A).
     /// Sıfırdan farklı değer hiçbir zaman "0" basılmaz: gerekirse ondalık artar (3 A → 0,003 kA).
     func formatted(maxFractionDigits digits: Int) -> String {
-        decimalString(maxFractionDigits: Double.fractionDigits(preserving: self, self, from: digits))
+        decimalString(maxFractionDigits: Double.resultDigits([.results(self, self)], from: digits))
     }
 
     /// kA sonuçları: 10 kA ve üstü bir, altı iki ondalık (23,7 kA · 2,37 kA).
     var formattedKA: String { formatted(maxFractionDigits: Double.kADigits(self)) }
 
-    /// Ondalık sayısı, son biçimlenmiş metinlere bakılarak seçilir (ELC-117/123):
-    /// `base`'den başlayıp farklı iki değer farklı, sıfırdan farklı değer "0"dan farklı görünene kadar artar.
-    /// Yuvarlama monoton olduğundan metinler farklıysa sıra da korunur.
+    static func kADigits(_ values: Double...) -> Int { values.allSatisfy { abs($0) >= 10 } ? 1 : 2 }
+
+    // MARK: - Karşılaştırılan değerler (ELC-117/123/132/138)
+
+    /// Bir kontrolün karşılaştırdığı iki değer. Girdi `inputText` ile tam, hesaplanan sonuç seçilen ondalıkla basılır.
+    enum ComparedPair {
+        case results(Double, Double)           // ikisi de hesaplanan
+        case resultAndInput(Double, Double)    // sonuç, girdi
+    }
+
     static let fractionDigitLimit = 15
 
-    static func fractionDigits(_ a: Double, _ b: Double, from base: Int,
-                               format: (Double, Int) -> String) -> Int {
-        guard a.isFinite, b.isFinite else { return max(base, 0) }
+    /// Hesaplanan değerlerin ortak ondalık sayısı: `base`'den başlar, tüm çiftlerin basılmış metinleri
+    /// geri okunduğunda gerçek ilişkiyi (<, =, >) gösterene ve sıfır olmayan değer 0 görünmeyene kadar artar.
+    static func resultDigits(_ pairs: [ComparedPair], from base: Int,
+                             format: (Double, Int) -> String = { $0.decimalString(maxFractionDigits: $1) },
+                             input: (Double) -> String = { $0.inputText },
+                             parse: (String) -> Double? = Double.parseDecimal) -> Int {
         let start = max(base, 0)
         guard start < fractionDigitLimit else { return start }
         for digits in start...fractionDigitLimit {
-            let zero = format(0, digits)
-            let ta = format(a, digits), tb = format(b, digits)
-            let distinct = a == b || ta != tb
-            let nonZero = (a == 0 || ta != zero) && (b == 0 || tb != zero)
-            if distinct && nonZero { return digits }
+            let ok = pairs.allSatisfy { pair in
+                let (a, b, ta, tb): (Double, Double, String, String)
+                switch pair {
+                case let .results(x, y):        (a, b, ta, tb) = (x, y, format(x, digits), format(y, digits))
+                case let .resultAndInput(x, y): (a, b, ta, tb) = (x, y, format(x, digits), input(y))
+                }
+                guard a.isFinite, b.isFinite else { return true }
+                guard let va = parse(ta), let vb = parse(tb) else { return false }
+                let relationKept = (a < b) == (va < vb) && (a > b) == (va > vb)
+                let nonZero = (a == 0 || va != 0) && (b == 0 || vb != 0)
+                return relationKept && nonZero
+            }
+            if ok { return digits }
         }
         return fractionDigitLimit
     }
 
-    static func fractionDigits(preserving a: Double, _ b: Double, from base: Int) -> Int {
-        fractionDigits(a, b, from: base) { $0.decimalString(maxFractionDigits: $1) }
+    static func parseDecimal(_ text: String) -> Double? {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        return formatter.number(from: text)?.doubleValue
     }
 
-    static func kADigits(_ values: Double...) -> Int { values.allSatisfy { abs($0) >= 10 } ? 1 : 2 }
-
-    /// Karşılaştırılan iki sonuç aynı ondalıkla, sıraları korunarak.
+    /// İki hesaplanan sonuç aynı ondalıkla, ilişkileri korunarak.
     static func formattedPair(_ a: Double, _ b: Double, maxFractionDigits base: Int) -> (String, String) {
-        let digits = fractionDigits(preserving: a, b, from: base)
+        let digits = resultDigits([.results(a, b)], from: base)
         return (a.decimalString(maxFractionDigits: digits), b.decimalString(maxFractionDigits: digits))
     }
 
@@ -98,15 +127,19 @@ extension Double {
         formattedPair(a, b, maxFractionDigits: kADigits(a, b))
     }
 
-    /// Kullanıcı girdisi en az eski hassasiyetiyle (4 ondalık), karşılaştırma daha fazlasını gerektiriyorsa onunla (ELC-132).
-    static func inputDigits(_ digits: Int) -> Int { max(4, digits) }
-
-    /// Yüzde çifti, hesaplanan sonuç ve girilen sınır (ör. düşüm ve sınırı): sonuç iki ondalıktan başlar,
-    /// sınır en az 4 ondalık; seçilen hassasiyet iki tarafa da uygulanır.
+    /// Yüzde: hesaplanan sonuç (iki ondalıktan başlar) ve girilen sınır (tam), ilişki korunarak.
     static func formattedPercentPair(_ result: Double, limit: Double, locale: Locale = .current) -> (String, String) {
-        let digits = fractionDigits(result, limit, from: 2) { $0.formattedPercent(locale: locale, maxFractionDigits: $1) }
-        return (result.formattedPercent(locale: locale, maxFractionDigits: digits),
-                limit.formattedPercent(locale: locale, maxFractionDigits: inputDigits(digits)))
+        func percent(_ value: Double, _ digits: Int) -> String {
+            value.formattedPercent(locale: locale, maxFractionDigits: digits)
+        }
+        func parse(_ text: String) -> Double? {
+            (try? Double(text, format: .percent.locale(locale))).map { $0 * 100 }
+        }
+        // Girdi tam: anlamlı basamakla (0,041 × 100 gibi ikili gürültü görünmez)
+        let limitText = (limit / 100).formatted(.percent.locale(locale).precision(.significantDigits(1...15)))
+        let digits = resultDigits([.resultAndInput(result, limit)], from: 2, format: percent,
+                                  input: { _ in limitText }, parse: parse)
+        return (percent(result, digits), limitText)
     }
 
     var formattedEngineering: String {
