@@ -108,7 +108,7 @@ struct PaywallView: View {
             HStack(spacing: AppTheme.Spacing.medium) {
                 metricPill("checkmark.seal.fill", String(localized: "paywall.metric1"))
                 metricPill("square.grid.2x2.fill", String(localized: "paywall.metric2"))
-                metricPill("clock.arrow.circlepath", String(localized: "paywall.metric3"))
+                metricPill("doc.richtext", String(localized: "paywall.metric3"))
             }
         }
         .padding(20)
@@ -158,12 +158,16 @@ struct PaywallView: View {
                 .font(.headline)
 
             VStack(spacing: AppTheme.Spacing.regular) {
-                featureRow("ruler.fill", String(localized: "paywall.feature1"), color: AppTheme.Brand.electricBlue)
-                featureRow("bolt.horizontal.circle.fill", String(localized: "paywall.feature2"), color: AppTheme.Brand.amber)
-                featureRow("shield.checkered", String(localized: "paywall.feature3"), color: .green)
-                featureRow(CalculationCategory.circuitVerification.iconName, CalculationCategory.circuitVerification.title, color: .teal)
-                featureRow("tray.full.fill", String(localized: "paywall.feature4"), color: .indigo)
+                featureRow(CalculationCategory.circuitVerification.iconName, String(localized: "paywall.pro.verify"), color: .teal)
+                featureRow("doc.richtext.fill", String(localized: "paywall.pro.report"), color: AppTheme.Brand.electricBlue)
+                featureRow("bolt.horizontal.circle.fill", String(localized: "paywall.pro.protection"), color: AppTheme.Brand.amber)
+                featureRow("gearshape.2.fill", String(localized: "paywall.pro.tools"), color: .indigo)
             }
+
+            Label(String(localized: "paywall.freeNote"), systemImage: "checkmark.circle")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(20)
         .background(

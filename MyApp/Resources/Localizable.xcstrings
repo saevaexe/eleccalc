@@ -17381,218 +17381,6 @@
         }
       }
     },
-    "paywall.feature1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kabeldimensionierung, Spannungsfall, Strombelastbarkeit und Schutzschalterauswahl"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cable sizing, voltage drop, ampacity, and breaker selection"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dimensionado de cables, caída de tensión, capacidad de corriente y selección de interruptor"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dimensionnement des câbles, chute de tension, courant admissible et choix du disjoncteur"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dimensionamento cavi, caduta di tensione, portata e scelta dell’interruttore"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ケーブルサイズ選定・電圧降下・許容電流・遮断器選定"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dimensionamento de cabos, queda de tensão, capacidade de condução e seleção de disjuntor"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kablo kesiti, gerilim düşümü, ampasite ve kesici seçimi"
-          }
-        }
-      }
-    },
-    "paywall.feature2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Werkzeuge für Leistung, Transformator, Kompensation, Motor und Kurzschluss"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Power, transformer, compensation, motor, and short-circuit tools"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Herramientas de potencia, transformador, compensación, motor y cortocircuito"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Outils puissance, transformateur, compensation, moteur et court-circuit"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Strumenti per potenza, trasformatore, rifasamento, motore e cortocircuito"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "電力・変圧器・力率改善・モーター・短絡のツール"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ferramentas de potência, transformador, compensação, motor e curto-circuito"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Güç, trafo, kompanzasyon, motor ve kısa devre araçları"
-          }
-        }
-      }
-    },
-    "paywall.feature3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "IEC-basierte Berechnungen für Baustelle und Büro"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "IEC-based calculations for field and office use"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cálculos basados en IEC para campo y oficina"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Calculs basés sur l’IEC pour le terrain et le bureau"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Calcoli basati su IEC per cantiere e ufficio"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "現場とオフィスで使えるIEC準拠の計算"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cálculos baseados na IEC para campo e escritório"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saha ve ofis kullanımı için IEC tabanlı hesaplar"
-          }
-        }
-      }
-    },
-    "paywall.feature4" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Unbegrenzter Verlauf, Favoriten und Formelübersicht"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlimited history, favorites, and formula reference"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Historial ilimitado, favoritos y referencia de fórmulas"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Historique illimité, favoris et référence des formules"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cronologia illimitata, preferiti e riferimento delle formule"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "無制限の履歴・お気に入り・公式リファレンス"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Histórico ilimitado, favoritos e referência de fórmulas"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sınırsız geçmiş, favoriler ve formül referansı"
-          }
-        }
-      }
-    },
     "paywall.includedTitle" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -17704,50 +17492,50 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "15 tools"
+            "state" : "translated",
+            "value" : "11 PRO-Tools"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "15 tools"
+            "value" : "11 PRO tools"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "15 tools"
+            "state" : "translated",
+            "value" : "11 herramientas PRO"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "15 tools"
+            "state" : "translated",
+            "value" : "11 outils PRO"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "15 tools"
+            "state" : "translated",
+            "value" : "11 strumenti PRO"
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "15 tools"
+            "state" : "translated",
+            "value" : "PROツール11種"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "15 tools"
+            "state" : "translated",
+            "value" : "11 ferramentas PRO"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "15 araç"
+            "value" : "11 PRO araç"
           }
         }
       }
@@ -17757,50 +17545,50 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Verlauf"
+            "state" : "translated",
+            "value" : "PDF-Bericht"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "History"
+            "value" : "PDF report"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Historial"
+            "state" : "translated",
+            "value" : "Informe PDF"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Historique"
+            "state" : "translated",
+            "value" : "Rapport PDF"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cronologia"
+            "state" : "translated",
+            "value" : "Report PDF"
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "履歴"
+            "state" : "translated",
+            "value" : "PDFレポート"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Histórico"
+            "state" : "translated",
+            "value" : "Relatório PDF"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geçmiş"
+            "value" : "PDF rapor"
           }
         }
       }
@@ -18499,50 +18287,50 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Schalten Sie das komplette Set an Elektrorechnern frei — entwickelt für Ingenieure, Techniker und Entscheidungen auf der Baustelle."
+            "state" : "translated",
+            "value" : "Die Grundrechner bleiben kostenlos. PRO ergänzt Stromkreisprüfung, PDF-Berichte und 11 weitere Werkzeuge für Baustelle und Büro."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unlock the complete set of electrical calculators built for engineers, technicians, and job-site decisions."
+            "value" : "The core calculators stay free. PRO adds circuit verification, PDF reports and 11 advanced tools for field and office work."
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Desbloquee el conjunto completo de calculadoras eléctricas creado para ingenieros, técnicos y decisiones a pie de obra."
+            "state" : "translated",
+            "value" : "Las calculadoras básicas siguen siendo gratuitas. PRO añade la verificación de circuito, informes PDF y 11 herramientas avanzadas para la obra y la oficina."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Débloquez l’ensemble complet de calculateurs électriques conçu pour les ingénieurs, les techniciens et les décisions sur chantier."
+            "state" : "translated",
+            "value" : "Les calculateurs de base restent gratuits. PRO ajoute la vérification de circuit, les rapports PDF et 11 outils avancés pour le chantier et le bureau."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sblocca il set completo di calcolatori elettrici pensato per ingegneri, tecnici e decisioni in cantiere."
+            "state" : "translated",
+            "value" : "I calcolatori di base restano gratuiti. PRO aggiunge la verifica del circuito, i report PDF e 11 strumenti avanzati per cantiere e ufficio."
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "エンジニア・技術者・現場での判断のために作られた電気計算ツール一式をアンロック。"
+            "state" : "translated",
+            "value" : "基本の計算ツールは無料のまま。PROでは回路の検証、PDFレポート、現場とオフィス向けの11の高度なツールが使えます。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Desbloqueie o conjunto completo de calculadoras elétricas criado para engenheiros, técnicos e decisões em campo."
+            "state" : "translated",
+            "value" : "As calculadoras básicas continuam gratuitas. O PRO adiciona verificação de circuito, relatórios em PDF e 11 ferramentas avançadas para campo e escritório."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mühendisler, teknisyenler ve saha kararları için geliştirilen tüm elektrik hesaplayıcılarını açın."
+            "value" : "Temel hesaplayıcılar ücretsiz kalır. PRO; devre doğrulama, PDF rapor ve saha ile ofis için 11 ileri araç ekler."
           }
         }
       }
@@ -18658,50 +18446,50 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Professionelle Elektroberechnungen, ohne Grenzen"
+            "state" : "translated",
+            "value" : "Stromkreis prüfen, Bericht teilen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Professional electrical calculations, without limits"
+            "value" : "Check your circuit, share your report"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cálculos eléctricos profesionales, sin límites"
+            "state" : "translated",
+            "value" : "Verifique su circuito, comparta su informe"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Calculs électriques professionnels, sans limites"
+            "state" : "translated",
+            "value" : "Vérifiez votre circuit, partagez votre rapport"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Calcoli elettrici professionali, senza limiti"
+            "state" : "translated",
+            "value" : "Verifica il circuito, condividi il report"
           }
         },
         "ja" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "プロの電気計算を、制限なく"
+            "state" : "translated",
+            "value" : "回路を検証し、レポートを共有"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cálculos elétricos profissionais, sem limites"
+            "state" : "translated",
+            "value" : "Verifique seu circuito, compartilhe seu relatório"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Profesyonel elektrik hesapları, sınırsız"
+            "value" : "Devrenizi kontrol edin, raporunuzu paylaşın"
           }
         }
       }
@@ -24050,6 +23838,271 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Belirleyici: gerilim düşümü"
+          }
+        }
+      }
+    },
+    "paywall.pro.verify" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circuit verification (TN): load, cable and protection in one check"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devre doğrulama (TN): yük, kablo ve koruma tek kontrolde"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stromkreisprüfung (TN): Last, Kabel und Schutz in einer Prüfung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérification de circuit (TN) : charge, câble et protection en un seul contrôle"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificación de circuito (TN): carga, cable y protección en una sola comprobación"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica del circuito (TN): carico, cavo e protezione in un unico controllo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificação de circuito (TN): carga, cabo e proteção em uma única checagem"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回路の検証（TN系統）：負荷・ケーブル・保護をまとめてチェック"
+          }
+        }
+      }
+    },
+    "paywall.pro.report" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF report with your project name, ready to share"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proje adınızla PDF rapor, paylaşıma hazır"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDF-Bericht mit Ihrem Projektnamen, bereit zum Teilen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rapport PDF avec le nom de votre projet, prêt à partager"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informe PDF con el nombre de su proyecto, listo para compartir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report PDF con il nome del progetto, pronto da condividere"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relatório em PDF com o nome do seu projeto, pronto para compartilhar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロジェクト名入りのPDFレポートをそのまま共有"
+          }
+        }
+      }
+    },
+    "paywall.pro.protection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Short circuit, voltage drop, ampacity and breaker selection"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kısa devre, gerilim düşümü, kablo ampasitesi ve kesici seçimi"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurzschluss, Spannungsfall, Strombelastbarkeit und Schutzschalterauswahl"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Court-circuit, chute de tension, courant admissible et choix du disjoncteur"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cortocircuito, caída de tensión, capacidad de corriente y selección de interruptor"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cortocircuito, caduta di tensione, portata del cavo e scelta dell’interruttore"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Curto-circuito, queda de tensão, capacidade de condução e seleção de disjuntor"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "短絡・電圧降下・許容電流・遮断器の選定"
+          }
+        }
+      }
+    },
+    "paywall.pro.tools" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transformer, compensation, motor, grounding, lighting and energy consumption"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trafo, kompanzasyon, motor, topraklama, aydınlatma ve enerji tüketimi"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transformator, Kompensation, Motor, Erdung, Beleuchtung und Energieverbrauch"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transformateur, compensation, moteur, mise à la terre, éclairage et consommation d’énergie"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transformador, compensación, motor, puesta a tierra, iluminación y consumo de energía"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trasformatore, rifasamento, motore, messa a terra, illuminazione e consumo energetico"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transformador, compensação, motor, aterramento, iluminação e consumo de energia"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変圧器・力率改善・モーター・接地・照明・電力消費"
+          }
+        }
+      }
+    },
+    "paywall.freeNote" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Always free: cable sizing, power, Ohm's law, unit converter, formulas, history and favorites."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her zaman ücretsiz: kablo kesiti, güç, Ohm kanunu, birim dönüştürücü, formüller, geçmiş ve favoriler."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Immer kostenlos: Kabelquerschnitt, Leistung, Ohmsches Gesetz, Einheitenumrechner, Formeln, Verlauf und Favoriten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toujours gratuit : section de câble, puissance, loi d’Ohm, convertisseur d’unités, formules, historique et favoris."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siempre gratis: sección de cable, potencia, ley de Ohm, conversor de unidades, fórmulas, historial y favoritos."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sempre gratis: sezione del cavo, potenza, legge di Ohm, convertitore di unità, formule, cronologia e preferiti."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sempre grátis: seção do cabo, potência, lei de Ohm, conversor de unidades, fórmulas, histórico e favoritos."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "いつでも無料：ケーブルサイズ、電力、オームの法則、単位換算、公式集、履歴、お気に入り"
           }
         }
       }

@@ -222,12 +222,16 @@ private struct ScreenshotPaywallView: View {
                 .font(.headline)
 
             VStack(spacing: AppTheme.Spacing.regular) {
-                featureRow("ruler.fill", String(localized: "paywall.feature1"), color: AppTheme.Brand.electricBlue)
-                featureRow("bolt.horizontal.circle.fill", String(localized: "paywall.feature2"), color: AppTheme.Brand.amber)
-                featureRow("shield.checkered", String(localized: "paywall.feature3"), color: .green)
-                featureRow(CalculationCategory.circuitVerification.iconName, CalculationCategory.circuitVerification.title, color: .teal)
-                featureRow("tray.full.fill", String(localized: "paywall.feature4"), color: .indigo)
+                featureRow(CalculationCategory.circuitVerification.iconName, String(localized: "paywall.pro.verify"), color: .teal)
+                featureRow("doc.richtext.fill", String(localized: "paywall.pro.report"), color: AppTheme.Brand.electricBlue)
+                featureRow("bolt.horizontal.circle.fill", String(localized: "paywall.pro.protection"), color: AppTheme.Brand.amber)
+                featureRow("gearshape.2.fill", String(localized: "paywall.pro.tools"), color: .indigo)
             }
+
+            Label(String(localized: "paywall.freeNote"), systemImage: "checkmark.circle")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(20)
         .background(
@@ -258,7 +262,7 @@ private struct ScreenshotPaywallView: View {
             VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
                 Text(String(localized: "paywall.bestValue"))
                     .font(.headline)
-                Text(String(localized: "paywall.subtitle"))
+                Text(String(localized: "paywall.plan.yearlySubtitle"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.leading)
