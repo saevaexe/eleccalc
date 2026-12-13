@@ -3,6 +3,7 @@ import StoreKit
 
 struct PaywallView: View {
     var contextCategory: CalculationCategory? = nil
+    var source: String = "unknown"
 
     @Environment(SubscriptionManager.self) private var subscriptionManager
     @Environment(\.dismiss) private var dismiss
@@ -47,6 +48,12 @@ struct PaywallView: View {
                 Button("OK") { errorMessage = nil }
             } message: {
                 if let msg = errorMessage { Text(msg) }
+            }
+            .onAppear {
+                Analytics.capture("paywall_view", [
+                    "source": source,
+                    "context": contextCategory?.rawValue ?? "general"
+                ])
             }
             .task {
                 if subscriptionManager.products.isEmpty {
@@ -440,6 +447,7 @@ struct PaywallView: View {
                 dismiss()
             }
         } catch {
+            Analytics.capture("purchase_error", ["product_id": product.id, "source": source])
             errorMessage = error.localizedDescription
         }
     }

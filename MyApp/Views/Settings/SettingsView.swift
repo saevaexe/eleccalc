@@ -82,7 +82,7 @@ struct SettingsView: View {
         .navigationTitle(String(localized: "tab.settings"))
         .navigationBarTitleDisplayMode(.large)
         .fullScreenCover(isPresented: $showPaywall) {
-            PaywallView()
+            PaywallView(source: "settings")
         }
     }
 

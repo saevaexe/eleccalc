@@ -1,0 +1,4 @@
+// Gizli olmayan ortak ayarlar. Gerçek anahtarlar git dışındaki Secrets.xcconfig'te.
+// Dosya yoksa analitik kapalı derlenir (PostHogAPIKey boş kalır).
+POSTHOG_API_KEY =
+#include? "Secrets.xcconfig"

@@ -67,7 +67,7 @@ struct HomeView: View {
         .navigationTitle(String(localized: "app.title"))
         .navigationBarTitleDisplayMode(.inline)
         .fullScreenCover(isPresented: $showPaywall) {
-            PaywallView(contextCategory: paywallCategory)
+            PaywallView(contextCategory: paywallCategory, source: "home")
         }
     }
 

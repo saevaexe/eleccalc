@@ -33,3 +33,6 @@ Screenshots/
 
 # Editor/tool backups
 *.bak
+
+# Secrets
+Config/Secrets.xcconfig

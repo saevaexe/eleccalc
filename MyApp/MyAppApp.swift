@@ -52,6 +52,7 @@ struct MyAppApp: App {
             }
         }
         .task {
+            Analytics.captureFirstOpenIfNeeded()
             SpotlightIndexer.indexAll()
             try? await Task.sleep(for: .seconds(0.9))
             withAnimation(.easeOut(duration: 0.3)) {

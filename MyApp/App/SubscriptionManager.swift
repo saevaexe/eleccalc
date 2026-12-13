@@ -53,11 +53,14 @@ final class SubscriptionManager {
         case .success(let verification):
             let transaction = try checkVerified(verification)
             purchasedProductIDs.insert(transaction.productID)
+            Analytics.capturePurchase(transaction)
             await transaction.finish()
             return true
         case .userCancelled:
+            Analytics.capture("purchase_cancelled", ["product_id": product.id])
             return false
         case .pending:
+            Analytics.capture("purchase_pending", ["product_id": product.id])
             return false
         @unknown default:
             return false

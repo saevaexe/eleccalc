@@ -68,7 +68,7 @@ struct ContentView: View {
             open(category)
         }
         .fullScreenCover(isPresented: $showPaywall) {
-            PaywallView(contextCategory: paywallCategory)
+            PaywallView(contextCategory: paywallCategory, source: "gate")
         }
     }
 
@@ -91,8 +91,14 @@ struct ContentView: View {
         }
     }
 
-    @ViewBuilder
     private func destinationView(for category: CalculationCategory) -> some View {
+        calculatorView(for: category)
+            .environment(\.analyticsTool, category.rawValue)
+            .onAppear { Analytics.capture("tool_open", ["tool": category.rawValue]) }
+    }
+
+    @ViewBuilder
+    private func calculatorView(for category: CalculationCategory) -> some View {
         switch category {
         case .ohmLaw:           OhmLawView()
         case .power:            PowerView()

@@ -59,7 +59,7 @@ struct OnboardingView: View {
             .padding(.vertical, AppTheme.Spacing.extraLarge)
         }
         .fullScreenCover(isPresented: $viewModel.showPaywall) {
-            PaywallView()
+            PaywallView(source: "onboarding")
         }
         .preferredColorScheme(.dark)
     }

@@ -8,6 +8,7 @@ struct CalculateButton: View {
     let action: () -> Void
 
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.analyticsTool) private var analyticsTool
     @State private var successfulCalculationCount = 0
 
     var body: some View {
@@ -52,6 +53,7 @@ struct CalculateButton: View {
         let defaults = UserDefaults.standard
         let count = defaults.integer(forKey: Self.calcCountKey) + 1
         defaults.set(count, forKey: Self.calcCountKey)
+        Analytics.capture("calculation_success", ["tool": analyticsTool, "is_first": count == 1])
 
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
         guard count >= 5, defaults.string(forKey: Self.promptedVersionKey) != version else { return }

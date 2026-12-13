@@ -309,6 +309,7 @@ struct CircuitReportSheet: View {
             try PDFReportRenderer.render(report).write(to: url, options: .atomic)
             fileURL = url
             failed = false
+            Analytics.capture("pdf_export", ["tool": CalculationCategory.circuitVerification.rawValue])
         } catch {
             failed = true
         }
