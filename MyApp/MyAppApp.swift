@@ -1,5 +1,8 @@
 import SwiftUI
 import SwiftData
+#if DEBUG
+import PDFKit
+#endif
 
 @main
 struct MyAppApp: App {
@@ -81,6 +84,8 @@ private enum ScreenshotScene: String {
     case breakerSelection
     case shortCircuit
     case circuitVerification
+    case circuitReport
+    case formulaReference
     case history
     case settings
     case paywall
@@ -120,6 +125,10 @@ private struct ScreenshotRootView: View {
                 ContentView(pendingCategory: $pendingCategory, initialPath: [.shortCircuit])
             case .circuitVerification:
                 NavigationStack { CircuitVerificationView(showsSample: true) }
+            case .circuitReport:
+                ScreenshotReportView()
+            case .formulaReference:
+                ContentView(pendingCategory: $pendingCategory, initialPath: [.formulaReference])
             case .history:
                 ContentView(pendingCategory: $pendingCategory, initialTab: 1)
             case .settings:
@@ -134,7 +143,7 @@ private struct ScreenshotRootView: View {
     }
 
     private func seedModelContext() {
-        guard scene != .circuitVerification else { return }
+        guard scene != .circuitVerification, scene != .circuitReport else { return }
         try? modelContext.delete(model: CalculationRecord.self)
         guard scene == .history || scene == .home else { return }
 
@@ -157,6 +166,59 @@ private struct ScreenshotRootView: View {
         }
         try? modelContext.save()
     }
+}
+
+/// Örnek devre doğrulama raporunu PDF olarak üretip tam sayfa gösterir (paylaşım önizlemesindeki görüntü).
+/// Proje/firma/hazırlayan: --report-project, --report-company, --report-preparer argümanları.
+private struct ScreenshotReportView: View {
+    private func argument(_ name: String, default value: String) -> String {
+        let arguments = ProcessInfo.processInfo.arguments
+        if let index = arguments.firstIndex(of: name), arguments.indices.contains(index + 1) {
+            return arguments[index + 1]
+        }
+        return value
+    }
+
+    private var pdfData: Data? {
+        let model = CircuitVerificationViewModel()
+        model.loadScreenshotSample()
+        guard let result = model.result else { return nil }
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
+        let report = CircuitVerificationReport(
+            form: model.form, result: result,
+            metadata: .init(
+                project: argument("--report-project", default: "Workshop B – Compressor feeder"),
+                company: argument("--report-company", default: "Northline Electrical"),
+                preparedBy: argument("--report-preparer", default: "J. Martin"),
+                date: .now, appVersion: "\(version) (\(build))"
+            )
+        )
+        return PDFReportRenderer.render(report)
+    }
+
+    var body: some View {
+        if let pdfData {
+            ScreenshotPDFView(data: pdfData)
+                .ignoresSafeArea(edges: .bottom)
+                .background(Color(.systemGray5))
+        }
+    }
+}
+
+private struct ScreenshotPDFView: UIViewRepresentable {
+    let data: Data
+
+    func makeUIView(context: Context) -> PDFView {
+        let view = PDFView()
+        view.document = PDFDocument(data: data)
+        view.autoScales = true
+        view.displayMode = .singlePage
+        view.backgroundColor = .systemGray5
+        return view
+    }
+
+    func updateUIView(_ uiView: PDFView, context: Context) {}
 }
 
 private struct ScreenshotPaywallView: View {

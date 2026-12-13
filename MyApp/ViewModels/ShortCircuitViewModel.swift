@@ -84,7 +84,9 @@ final class ShortCircuitViewModel {
             tolerance = .plus6
             deviceChoice = .mcbC
             ratingText = "63"
-            breakingCapacityText = "10"
+            breakingCapacityText = "25"
+            verifiedMaximumText = "18"
+            letThroughText = "120000"
             calculate()
         }
 #endif

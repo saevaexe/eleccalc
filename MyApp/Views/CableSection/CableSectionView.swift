@@ -6,6 +6,7 @@ struct CableSectionView: View {
     @State private var viewModel = CableSectionViewModel()
 
     var body: some View {
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(spacing: AppTheme.Spacing.extraLarge) {
                 UnitPickerView(
@@ -104,6 +105,7 @@ struct CableSectionView: View {
                             unit: "mm²",
                             formula: resultFormula(sizing)
                         )
+                        .id("cableResult")
                     } else {
                         WarningNoteView(text: String(localized: "cable.warning.outOfRange"))
                     }
@@ -114,6 +116,16 @@ struct CableSectionView: View {
             .padding()
             .frame(maxWidth: 600)
             .frame(maxWidth: .infinity)
+        }
+#if DEBUG
+        .task {
+            // Ekran görüntüsü: sonuç kartına kaydır
+            if ProcessInfo.processInfo.arguments.contains("scrollToResults") {
+                try? await Task.sleep(for: .seconds(1))
+                proxy.scrollTo("cableResult", anchor: .bottom)
+            }
+        }
+#endif
         }
         .hideKeyboardOnTap()
         .navigationTitle(String(localized: "category.cableSection"))
