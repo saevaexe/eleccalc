@@ -313,15 +313,15 @@ struct ShortCircuitView: View {
 
     /// Kararın dayandığı akım kartta görünsün: doğrulanmış değer girildiyse o, yoksa yalnız tahmin (ELC-034)
     private func breakingDetail(_ protection: ProtectionCheckResult, capacity: Double) -> String {
-        let estimateKA = protection.originIk3Max / 1000
-        let estimate = estimateKA.formatted(maxFractionDigits: Double.fractionDigits(
-            preserving: estimateKA, capacity / 1000, from: Double.kADigits(estimateKA)))
-        guard let verified = protection.verifiedMaximum else {
-            return String(format: String(localized: "sc.check.breaking.detail"), (capacity / 1000).formatted2, estimate)
+        let texts = CircuitVerificationReport.breakingTexts(
+            capacity: capacity / 1000, verified: protection.verifiedMaximum.map { $0 / 1000 },
+            estimate: protection.originIk3Max / 1000)
+        guard let verified = texts.verified else {
+            return String(format: String(localized: "sc.check.breaking.detail"), texts.capacity, texts.estimate)
         }
         return String(
             format: String(localized: "sc.check.breaking.detailVerified"),
-            (capacity / 1000).formatted2, (verified / 1000).formatted2, estimate
+            texts.capacity, verified, texts.estimate
         )
     }
 

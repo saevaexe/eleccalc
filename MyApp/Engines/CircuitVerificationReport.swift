@@ -70,7 +70,6 @@ struct CircuitVerificationReport {
 
     private static func orderedChecks(form: CircuitVerificationViewModel.Form,
                                       result: CircuitVerificationResult) -> [Condition] {
-        let rating = (number(form.rating) ?? 0).formatted2
         let overloadFactor = 1.45.formatted2
         // Karar veren karşılaştırmalar ekranda kararla çelişmesin: tüm satır aynı, sırayı koruyan ondalıkla (ELC-117)
         let inValue = number(form.rating) ?? 0
@@ -78,13 +77,14 @@ struct CircuitVerificationReport {
         let overloadDigits = [(ib, inValue), (inValue, iz), (ib, iz), (i2, limitIz)]
             .map { Double.fractionDigits(preserving: $0.0, $0.1, from: 2) }.max() ?? 2
         func amps(_ value: Double) -> String { value.formatted(maxFractionDigits: overloadDigits) }
+        let rating = inValue.decimalString(maxFractionDigits: Double.inputDigits(overloadDigits))
         let overload = """
         IEC 60364-4-43 §433.1
         Ib ≤ In ≤ Iz · I₂ ≤ \(overloadFactor) × Iz
         Ib \(amps(ib)) A · In \(rating) A · Iz \(amps(iz)) A
         I₂ \(amps(i2)) A · \(overloadFactor) × Iz \(amps(limitIz)) A
         """
-        let dropTexts = Double.formattedPercentPair(result.voltageDropPercent, number(form.dropLimit) ?? 0)
+        let dropTexts = Double.formattedPercentPair(result.voltageDropPercent, limit: number(form.dropLimit) ?? 0)
         let drop = "IEC 60364-5-52 · " + String(localized: "circuit.annexG") + "\n"
             + String(format: String(localized: "cable.result.voltageDrop"), dropTexts.0, dropTexts.1)
         let estimateMark = result.fault.minimumBasis == .estimated ? "≈" : "="
@@ -120,7 +120,11 @@ struct CircuitVerificationReport {
             thermalResult.withstandPE.formatted(maxFractionDigits: withstandDigits(thermalResult.withstandPE)),
             thermalResult.kPE.formatted2
         )
-        if let i2t = letThrough { thermal += "\nI²t \(i2t.formatted2) A²s" }
+        if let i2t = letThrough {
+            let digits = Double.inputDigits(max(withstandDigits(thermalResult.withstandPhase),
+                                                withstandDigits(thermalResult.withstandPE)))
+            thermal += "\nI²t \(i2t.decimalString(maxFractionDigits: digits)) A²s"
+        }
         return [
             Condition(title: String(localized: "circuit.check.overload"), verdict: result.overload,
                       satisfiedKey: "sc.verdict.satisfiedModel", detail: overload, note: nil),
@@ -136,6 +140,18 @@ struct CircuitVerificationReport {
         ]
     }
 
+    /// Kesme kapasitesi satırı (kA): kapasite ile doğrulanmış değer (iki girdi) ortak ondalıkla,
+    /// tahmin ile kapasite sırası korunarak; girdiler en az 4 ondalık (ELC-117/132).
+    static func breakingTexts(capacity: Double, verified: Double?, estimate: Double)
+        -> (capacity: String, verified: String?, estimate: String) {
+        let estimateDigits = Double.fractionDigits(preserving: estimate, capacity, from: Double.kADigits(estimate))
+        let pairDigits = verified.map { Double.fractionDigits(preserving: capacity, $0, from: 4) } ?? 4
+        let inputDigits = Double.inputDigits(max(estimateDigits, pairDigits))
+        return (capacity.decimalString(maxFractionDigits: inputDigits),
+                verified?.decimalString(maxFractionDigits: inputDigits),
+                estimate.formatted(maxFractionDigits: estimateDigits))
+    }
+
     private static func breakingDetail(form: CircuitVerificationViewModel.Form,
                                        result: CircuitVerificationResult) -> String {
         let estimateKA = result.originIk3Max / 1000
@@ -143,13 +159,13 @@ struct CircuitVerificationReport {
         let comparison: String
         if let capacity = number(form.breakingCapacity) {
             // Doğrulanmış değer yokken karar tahmin ile kapasite arasında: sıra ekranda korunur (ELC-117)
-            estimate = estimateKA.formatted(maxFractionDigits: Double.fractionDigits(
-                preserving: estimateKA, capacity, from: Double.kADigits(estimateKA)))
-            if let verified = number(form.verifiedMaximum) {
+            let texts = breakingTexts(capacity: capacity, verified: number(form.verifiedMaximum), estimate: estimateKA)
+            estimate = texts.estimate
+            if let verified = texts.verified {
                 comparison = String(format: String(localized: "sc.check.breaking.detailVerified"),
-                                    capacity.formatted2, verified.formatted2, estimate)
+                                    texts.capacity, verified, estimate)
             } else {
-                comparison = String(format: String(localized: "sc.check.breaking.detail"), capacity.formatted2, estimate)
+                comparison = String(format: String(localized: "sc.check.breaking.detail"), texts.capacity, estimate)
             }
         } else {
             comparison = String(format: String(localized: "circuit.breaking.estimate"), estimate)

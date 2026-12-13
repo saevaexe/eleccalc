@@ -98,11 +98,15 @@ extension Double {
         formattedPair(a, b, maxFractionDigits: kADigits(a, b))
     }
 
-    /// Yüzde çifti (ör. düşüm ve sınırı): sıra korunarak, iki ondalıktan başlar.
-    static func formattedPercentPair(_ a: Double, _ b: Double, locale: Locale = .current) -> (String, String) {
-        let digits = fractionDigits(a, b, from: 2) { $0.formattedPercent(locale: locale, maxFractionDigits: $1) }
-        return (a.formattedPercent(locale: locale, maxFractionDigits: digits),
-                b.formattedPercent(locale: locale, maxFractionDigits: digits))
+    /// Kullanıcı girdisi en az eski hassasiyetiyle (4 ondalık), karşılaştırma daha fazlasını gerektiriyorsa onunla (ELC-132).
+    static func inputDigits(_ digits: Int) -> Int { max(4, digits) }
+
+    /// Yüzde çifti, hesaplanan sonuç ve girilen sınır (ör. düşüm ve sınırı): sonuç iki ondalıktan başlar,
+    /// sınır en az 4 ondalık; seçilen hassasiyet iki tarafa da uygulanır.
+    static func formattedPercentPair(_ result: Double, limit: Double, locale: Locale = .current) -> (String, String) {
+        let digits = fractionDigits(result, limit, from: 2) { $0.formattedPercent(locale: locale, maxFractionDigits: $1) }
+        return (result.formattedPercent(locale: locale, maxFractionDigits: digits),
+                limit.formattedPercent(locale: locale, maxFractionDigits: inputDigits(digits)))
     }
 
     var formattedEngineering: String {

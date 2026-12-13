@@ -182,7 +182,7 @@ final class CircuitVerificationReportTests: XCTestCase {
     }
 
     func testPercentPairKeepsDropAboveLimit() {
-        let pair = Double.formattedPercentPair(4.004, 4)
+        let pair = Double.formattedPercentPair(4.004, limit: 4)
         XCTAssertNotEqual(pair.0, pair.1)
         XCTAssertTrue(pair.0.contains(localized("4.004")), pair.0)
     }
@@ -204,7 +204,7 @@ final class CircuitVerificationReportTests: XCTestCase {
     func testPairUsesFormatterRounding() {
         let ka = Double.formattedKAPair(1.255, 1.26)
         XCTAssertNotEqual(ka.0, ka.1, "\(ka)")
-        let percent = Double.formattedPercentPair(0.545, 0.54)
+        let percent = Double.formattedPercentPair(0.545, limit: 0.54)
         XCTAssertNotEqual(percent.0, percent.1, "\(percent)")
     }
 
@@ -227,5 +227,39 @@ final class CircuitVerificationReportTests: XCTestCase {
         XCTAssertTrue(card.exportText.contains(localized("3.4872")), card.exportText)
         // Kart daha uzun gösteriyorsa (çift kuralı) paylaşım onu kısaltmaz
         XCTAssertEqual(ShortCircuitView.exportKA(0.3999999, shown: localized("0.3999999")), localized("0.3999999"))
+    }
+
+    // MARK: - ELC-132: girdiler de seçilen hassasiyetle
+
+    func testReportOverloadLineShowsRatingDistinctFromIb() throws {
+        // Codex vakası: Ib = 40 A, In = 39,99999 A → Ib > In, ikisi de "40" basılmamalı
+        var form = caseAForm()
+        form.inputMode = .current
+        form.current = "40"
+        form.rating = "39,99999"
+        let model = CircuitVerificationViewModel()
+        model.form = form
+        model.calculate()
+        let result = try XCTUnwrap(model.result)
+        let report = Report(form: form, result: result,
+                            metadata: .init(project: "", company: "", preparedBy: "", date: .now, appVersion: "1"))
+        let overload = try XCTUnwrap(report.conditions.first { $0.title == String(localized: "circuit.check.overload") }).detail
+        XCTAssertTrue(overload.contains("In \(localized("39.99999")) A"), overload)
+        XCTAssertTrue(overload.contains("Ib 40 A"), overload)
+    }
+
+    func testBreakingTextsKeepCapacityAndVerifiedApart() {
+        let texts = CircuitVerificationReport.breakingTexts(capacity: 25, verified: 25.00001, estimate: 23.69)
+        XCTAssertEqual(texts.capacity, "25")
+        XCTAssertEqual(texts.verified, localized("25.00001"))
+        XCTAssertEqual(texts.estimate, localized("23.7"))
+        let unverified = CircuitVerificationReport.breakingTexts(capacity: 10, verified: nil, estimate: 10.00004)
+        XCTAssertNotEqual(unverified.capacity, unverified.estimate)
+    }
+
+    func testPercentLimitKeepsInputPrecision() {
+        let pair = Double.formattedPercentPair(1.7734, limit: 3.125)
+        XCTAssertTrue(pair.0.contains(localized("1.77")), pair.0)
+        XCTAssertTrue(pair.1.contains(localized("3.125")), pair.1)
     }
 }
