@@ -678,6 +678,14 @@
 				en,
 				Base,
 				tr,
+				de,
+				fr,
+				es,
+				it,
+				"pt-BR",
+				ja,
+				"zh-Hans",
+				ko,
 			);
 			mainGroup = A1B2C3D400000040;
 			productRefGroup = A1B2C3D400000042 /* Products */;
