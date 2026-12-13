@@ -43,36 +43,46 @@ extension Double {
         return formatter.string(from: NSNumber(value: self)) ?? "\(self)"
     }
 
+    /// `digits` ondalığa kadar düz ondalık metin (yuvarlama NumberFormatter'ın kendi kuralıyla).
+    func decimalString(maxFractionDigits digits: Int) -> String {
+        let formatter = NumberFormatter()
+        formatter.minimumFractionDigits = 0
+        formatter.maximumFractionDigits = digits
+        formatter.numberStyle = .decimal
+        return formatter.string(from: NSNumber(value: self)) ?? "\(self)"
+    }
+
     /// Sonuç satırları için en fazla `digits` ondalık (ör. akım 37,36 A).
     /// Sıfırdan farklı değer hiçbir zaman "0" basılmaz: gerekirse ondalık artar (3 A → 0,003 kA).
     func formatted(maxFractionDigits digits: Int) -> String {
-        let formatter = NumberFormatter()
-        formatter.minimumFractionDigits = 0
-        formatter.maximumFractionDigits = Double.fractionDigits(preserving: self, self, from: digits)
-        formatter.roundingMode = .halfEven
-        formatter.numberStyle = .decimal
-        return formatter.string(from: NSNumber(value: self)) ?? "\(self)"
+        decimalString(maxFractionDigits: Double.fractionDigits(preserving: self, self, from: digits))
     }
 
     /// kA sonuçları: 10 kA ve üstü bir, altı iki ondalık (23,7 kA · 2,37 kA).
     var formattedKA: String { formatted(maxFractionDigits: Double.kADigits(self)) }
 
-    /// `base`'den başlayıp iki değerin sırası (<, =, >) ve sıfır olmayan değerlerin sıfırdan farkı
-    /// yuvarlamadan sonra da korunana kadar ondalık sayısını artırır (en çok `limit`).
-    /// Karar veren karşılaştırmalar ekranda kararla çelişmesin diye (ELC-117).
-    static func fractionDigits(preserving a: Double, _ b: Double, from base: Int, limit: Int = 6) -> Int {
-        func round(_ x: Double, _ d: Int) -> Double {
-            let scale = pow(10, Double(d))
-            return (x * scale).rounded(.toNearestOrEven) / scale
+    /// Ondalık sayısı, son biçimlenmiş metinlere bakılarak seçilir (ELC-117/123):
+    /// `base`'den başlayıp farklı iki değer farklı, sıfırdan farklı değer "0"dan farklı görünene kadar artar.
+    /// Yuvarlama monoton olduğundan metinler farklıysa sıra da korunur.
+    static let fractionDigitLimit = 15
+
+    static func fractionDigits(_ a: Double, _ b: Double, from base: Int,
+                               format: (Double, Int) -> String) -> Int {
+        guard a.isFinite, b.isFinite else { return max(base, 0) }
+        let start = max(base, 0)
+        guard start < fractionDigitLimit else { return start }
+        for digits in start...fractionDigitLimit {
+            let zero = format(0, digits)
+            let ta = format(a, digits), tb = format(b, digits)
+            let distinct = a == b || ta != tb
+            let nonZero = (a == 0 || ta != zero) && (b == 0 || tb != zero)
+            if distinct && nonZero { return digits }
         }
-        guard base < limit, a.isFinite, b.isFinite else { return max(base, 0) }
-        for digits in base...limit {
-            let ra = round(a, digits), rb = round(b, digits)
-            let orderKept = (a < b) == (ra < rb) && (a > b) == (ra > rb)
-            let nonZeroKept = (a == 0 || ra != 0) && (b == 0 || rb != 0)
-            if orderKept && nonZeroKept { return digits }
-        }
-        return limit
+        return fractionDigitLimit
+    }
+
+    static func fractionDigits(preserving a: Double, _ b: Double, from base: Int) -> Int {
+        fractionDigits(a, b, from: base) { $0.decimalString(maxFractionDigits: $1) }
     }
 
     static func kADigits(_ values: Double...) -> Int { values.allSatisfy { abs($0) >= 10 } ? 1 : 2 }
@@ -80,7 +90,7 @@ extension Double {
     /// Karşılaştırılan iki sonuç aynı ondalıkla, sıraları korunarak.
     static func formattedPair(_ a: Double, _ b: Double, maxFractionDigits base: Int) -> (String, String) {
         let digits = fractionDigits(preserving: a, b, from: base)
-        return (a.formatted(maxFractionDigits: digits), b.formatted(maxFractionDigits: digits))
+        return (a.decimalString(maxFractionDigits: digits), b.decimalString(maxFractionDigits: digits))
     }
 
     /// kA çifti: ikisi de ≥ 10 kA ise bir, değilse iki ondalıktan başlar.
@@ -90,7 +100,7 @@ extension Double {
 
     /// Yüzde çifti (ör. düşüm ve sınırı): sıra korunarak, iki ondalıktan başlar.
     static func formattedPercentPair(_ a: Double, _ b: Double, locale: Locale = .current) -> (String, String) {
-        let digits = fractionDigits(preserving: a, b, from: 2)
+        let digits = fractionDigits(a, b, from: 2) { $0.formattedPercent(locale: locale, maxFractionDigits: $1) }
         return (a.formattedPercent(locale: locale, maxFractionDigits: digits),
                 b.formattedPercent(locale: locale, maxFractionDigits: digits))
     }

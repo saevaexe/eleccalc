@@ -192,13 +192,15 @@ struct ShortCircuitView: View {
                         title: String(localized: "sc.result.ik3max"),
                         value: (result.ik3Max / 1000).formattedKA,
                         unit: "kA",
-                        formula: "Ik3 = c_max × U / (√3 × |Zk|)\nc_max \(result.cMax.formatted2) · K_T \(result.transformerCorrection.formatted2) · |Zk| \((result.impedance3Max.magnitude * 1000).formatted2) mΩ"
+                        formula: "Ik3 = c_max × U / (√3 × |Zk|)\nc_max \(result.cMax.formatted2) · K_T \(result.transformerCorrection.formatted2) · |Zk| \((result.impedance3Max.magnitude * 1000).formatted2) mΩ",
+                        exportValue: Self.exportKA(result.ik3Max / 1000, shown: (result.ik3Max / 1000).formattedKA)
                     )
                     ResultCardView(
                         title: String(localized: "sc.result.peak3"),
                         value: (result.peak / 1000).formattedKA,
                         unit: "kA",
-                        formula: "ip = κ × √2 × Ik3,  κ = \(1.02.formatted2) + \(0.98.formatted2)·e^(−3R/X) = \(result.kappa.formatted2)"
+                        formula: "ip = κ × √2 × Ik3,  κ = \(1.02.formatted2) + \(0.98.formatted2)·e^(−3R/X) = \(result.kappa.formatted2)",
+                        exportValue: Self.exportKA(result.peak / 1000, shown: (result.peak / 1000).formattedKA)
                     )
                     // Nominal ρ20/S ile tahmin: doğrulanmış üst sınır değil (ELC-021)
                     WarningNoteView(text: String(localized: "sc.warning.maxEstimate"))
@@ -206,13 +208,15 @@ struct ShortCircuitView: View {
                         title: String(localized: "sc.result.ik1max"),
                         value: (result.ik1Max / 1000).formattedKA,
                         unit: "kA",
-                        formula: "Ik1 = c_max × U0 / |⅔ZQ + K_T·ZT + Zf + ZPE|"
+                        formula: "Ik1 = c_max × U0 / |⅔ZQ + K_T·ZT + Zf + ZPE|",
+                        exportValue: Self.exportKA(result.ik1Max / 1000, shown: (result.ik1Max / 1000).formattedKA)
                     )
                     ResultCardView(
                         title: String(localized: "sc.result.ik1min"),
                         value: ik1MinTexts(result).ik1,
                         unit: "kA",
-                        formula: ik1MinFormula(result)
+                        formula: ik1MinFormula(result),
+                        exportValue: Self.exportKA(result.ik1Min / 1000, shown: ik1MinTexts(result).ik1)
                     )
                     .id("ik1min")
                     if result.minimumBasis == .estimated {
@@ -274,6 +278,12 @@ struct ShortCircuitView: View {
                 Button(String(localized: "action.clear"), action: viewModel.clear)
             }
         }
+    }
+
+    /// Paylaşılan kA değeri en az geçmiş kaydı (formatted2) kadar hassas; kart daha uzun gösteriyorsa o (ELC-124)
+    static func exportKA(_ value: Double, shown: String) -> String {
+        let history = value.formatted2
+        return shown.count > history.count ? shown : history
     }
 
     /// Ik1 min ve Ia aynı ondalıkla, sıraları korunarak: kart ile karar satırı çelişmesin (ELC-117)

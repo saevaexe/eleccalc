@@ -6,12 +6,14 @@ struct ResultCardView: View {
     let value: String
     let unit: String
     let formula: String
+    /// Kopyala/paylaş için değer; kart kısa gösterirken geçmiş hassasiyeti korunur (ELC-124). Nil ise `value`.
+    var exportValue: String? = nil
 
     @State private var didCopy = false
     @State private var copyFeedbackTrigger = 0
 
-    private var exportText: String {
-        "\(title): \(value) \(unit)\n\(formula)"
+    var exportText: String {
+        "\(title): \(exportValue ?? value) \(unit)\n\(formula)"
     }
 
     var body: some View {

@@ -198,4 +198,34 @@ final class CircuitVerificationReportTests: XCTestCase {
         // Ib 40,004 A ile In 40 A: Ib "40" basılmamalı
         XCTAssertEqual(Double.fractionDigits(preserving: 40.004, 40, from: 2), 3)
     }
+
+    // MARK: - ELC-123: karar gerçek biçimlenmiş metinden
+
+    func testPairUsesFormatterRounding() {
+        let ka = Double.formattedKAPair(1.255, 1.26)
+        XCTAssertNotEqual(ka.0, ka.1, "\(ka)")
+        let percent = Double.formattedPercentPair(0.545, 0.54)
+        XCTAssertNotEqual(percent.0, percent.1, "\(percent)")
+    }
+
+    func testTinyAndVeryCloseValuesStayDistinct() {
+        XCTAssertNotEqual(0.0000004.formattedKA, "0")
+        XCTAssertNotEqual(0.0000004.formattedKA, 0.0.formattedKA)
+        let close = Double.formattedKAPair(0.3999999, 0.4)
+        XCTAssertNotEqual(close.0, close.1, "\(close)")
+    }
+
+    // MARK: - ELC-124: paylaşım metni kısa gösterimden bağımsız
+
+    func testShareTextKeepsHistoryPrecision() {
+        let value = 3.4872
+        let shown = value.formattedKA
+        XCTAssertEqual(shown, localized("3.49"))
+        let card = ResultCardView(title: "Ik1 min", value: shown, unit: "kA", formula: "f",
+                                  exportValue: ShortCircuitView.exportKA(value, shown: shown))
+        XCTAssertTrue(card.exportText.contains(value.formatted2), card.exportText)
+        XCTAssertTrue(card.exportText.contains(localized("3.4872")), card.exportText)
+        // Kart daha uzun gösteriyorsa (çift kuralı) paylaşım onu kısaltmaz
+        XCTAssertEqual(ShortCircuitView.exportKA(0.3999999, shown: localized("0.3999999")), localized("0.3999999"))
+    }
 }
