@@ -72,20 +72,27 @@ struct CircuitVerificationReport {
                                       result: CircuitVerificationResult) -> [Condition] {
         let rating = (number(form.rating) ?? 0).formatted2
         let overloadFactor = 1.45.formatted2
+        // Karar veren karşılaştırmalar ekranda kararla çelişmesin: tüm satır aynı, sırayı koruyan ondalıkla (ELC-117)
+        let inValue = number(form.rating) ?? 0
+        let ib = result.loadCurrent, iz = result.ampacity, i2 = result.conventionalTripCurrent, limitIz = 1.45 * result.ampacity
+        let overloadDigits = [(ib, inValue), (inValue, iz), (ib, iz), (i2, limitIz)]
+            .map { Double.fractionDigits(preserving: $0.0, $0.1, from: 2) }.max() ?? 2
+        func amps(_ value: Double) -> String { value.formatted(maxFractionDigits: overloadDigits) }
         let overload = """
         IEC 60364-4-43 §433.1
         Ib ≤ In ≤ Iz · I₂ ≤ \(overloadFactor) × Iz
-        Ib \(result.loadCurrent.formatted(maxFractionDigits: 2)) A · In \(rating) A · Iz \(result.ampacity.formatted(maxFractionDigits: 2)) A
-        I₂ \(result.conventionalTripCurrent.formatted(maxFractionDigits: 2)) A · \(overloadFactor) × Iz \((1.45 * result.ampacity).formatted(maxFractionDigits: 2)) A
+        Ib \(amps(ib)) A · In \(rating) A · Iz \(amps(iz)) A
+        I₂ \(amps(i2)) A · \(overloadFactor) × Iz \(amps(limitIz)) A
         """
-        let dropLimit = (number(form.dropLimit) ?? 0).formattedPercent()
+        let dropTexts = Double.formattedPercentPair(result.voltageDropPercent, number(form.dropLimit) ?? 0)
         let drop = "IEC 60364-5-52 · " + String(localized: "circuit.annexG") + "\n"
-            + String(format: String(localized: "cable.result.voltageDrop"),
-                     result.voltageDropPercent.formattedPercent(maxFractionDigits: 2), dropLimit)
+            + String(format: String(localized: "cable.result.voltageDrop"), dropTexts.0, dropTexts.1)
         let estimateMark = result.fault.minimumBasis == .estimated ? "≈" : "="
-        var trip = "IEC 60364-4-41 §411.4.4\nIk1 min \(estimateMark) \(result.fault.ik1Min.formatted(maxFractionDigits: 2)) A"
+        let tripTexts = Double.formattedPair(result.fault.ik1Min, result.instantaneousTripCurrent ?? result.fault.ik1Min,
+                                             maxFractionDigits: 2)
+        var trip = "IEC 60364-4-41 §411.4.4\nIk1 min \(estimateMark) \(tripTexts.0) A"
         if let threshold = result.instantaneousTripCurrent {
-            trip += " · Ia \(threshold.formatted(maxFractionDigits: 2)) A\nIa ≤ Ik1 min"
+            trip += " · Ia \(tripTexts.1) A\nIa ≤ Ik1 min"
             if form.device == .mcbD, let rating = number(form.rating) {
                 trip += " · Ia = \((threshold / rating).formatted2) × In"
             }
@@ -102,12 +109,18 @@ struct CircuitVerificationReport {
             tripNote = nil
         }
         let thermalResult = result.thermal
+        let letThrough = number(form.letThrough)
+        func withstandDigits(_ withstand: Double) -> Int {
+            letThrough.map { Double.fractionDigits(preserving: withstand, $0, from: 0) } ?? 0
+        }
         var thermal = "IEC 60364-4-43 §434.5.2\nk²S² ≥ I²t\n" + String(
             format: String(localized: "sc.check.thermal.detail"),
-            thermalResult.withstandPhase.formatted(maxFractionDigits: 0), thermalResult.kPhase.formatted2,
-            thermalResult.withstandPE.formatted(maxFractionDigits: 0), thermalResult.kPE.formatted2
+            thermalResult.withstandPhase.formatted(maxFractionDigits: withstandDigits(thermalResult.withstandPhase)),
+            thermalResult.kPhase.formatted2,
+            thermalResult.withstandPE.formatted(maxFractionDigits: withstandDigits(thermalResult.withstandPE)),
+            thermalResult.kPE.formatted2
         )
-        if let i2t = number(form.letThrough) { thermal += "\nI²t \(i2t.formatted2) A²s" }
+        if let i2t = letThrough { thermal += "\nI²t \(i2t.formatted2) A²s" }
         return [
             Condition(title: String(localized: "circuit.check.overload"), verdict: result.overload,
                       satisfiedKey: "sc.verdict.satisfiedModel", detail: overload, note: nil),
@@ -125,9 +138,13 @@ struct CircuitVerificationReport {
 
     private static func breakingDetail(form: CircuitVerificationViewModel.Form,
                                        result: CircuitVerificationResult) -> String {
-        let estimate = (result.originIk3Max / 1000).formattedKA
+        let estimateKA = result.originIk3Max / 1000
+        var estimate = estimateKA.formattedKA
         let comparison: String
         if let capacity = number(form.breakingCapacity) {
+            // Doğrulanmış değer yokken karar tahmin ile kapasite arasında: sıra ekranda korunur (ELC-117)
+            estimate = estimateKA.formatted(maxFractionDigits: Double.fractionDigits(
+                preserving: estimateKA, capacity, from: Double.kADigits(estimateKA)))
             if let verified = number(form.verifiedMaximum) {
                 comparison = String(format: String(localized: "sc.check.breaking.detailVerified"),
                                     capacity.formatted2, verified.formatted2, estimate)

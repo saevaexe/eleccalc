@@ -160,4 +160,42 @@ final class CircuitVerificationReportTests: XCTestCase {
         model.form.length = "61"
         XCTAssertNil(model.result)
     }
+
+    // MARK: - ELC-117: yuvarlama kararla çelişmemeli
+
+    private func localized(_ text: String) -> String {
+        text.replacingOccurrences(of: ".", with: Locale.current.decimalSeparator ?? ".")
+    }
+
+    func testPairKeepsOrderNearThreshold() {
+        // Ia 400 A, Ik1 min 399 A: iki değer "0,4 kA" görünmemeli
+        let pair = Double.formattedKAPair(0.399, 0.4)
+        XCTAssertEqual(pair.0, localized("0.399"))
+        XCTAssertEqual(pair.1, localized("0.4"))
+        XCTAssertNotEqual(pair.0, pair.1)
+    }
+
+    func testPositiveValueNeverShowsZero() {
+        XCTAssertEqual(0.003.formattedKA, localized("0.003"))
+        XCTAssertEqual(0.0004.formatted(maxFractionDigits: 2), localized("0.0004"))
+        XCTAssertEqual(0.0.formattedKA, "0")
+    }
+
+    func testPercentPairKeepsDropAboveLimit() {
+        let pair = Double.formattedPercentPair(4.004, 4)
+        XCTAssertNotEqual(pair.0, pair.1)
+        XCTAssertTrue(pair.0.contains(localized("4.004")), pair.0)
+    }
+
+    func testPairKeepsBaseDigitsWhenOrderIsClear() {
+        XCTAssertEqual(Double.fractionDigits(preserving: 37.358, 40, from: 2), 2)
+        XCTAssertEqual(Double.fractionDigits(preserving: 40, 40, from: 2), 2)
+        XCTAssertEqual(Double.formattedKAPair(23.69, 25).0, localized("23.7"))
+        XCTAssertEqual(Double.formattedKAPair(24.96, 25).0, localized("24.96"))
+    }
+
+    func testReportOverloadLineKeepsOrderAgainstRating() {
+        // Ib 40,004 A ile In 40 A: Ib "40" basılmamalı
+        XCTAssertEqual(Double.fractionDigits(preserving: 40.004, 40, from: 2), 3)
+    }
 }

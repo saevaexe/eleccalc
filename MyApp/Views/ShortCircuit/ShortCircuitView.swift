@@ -210,7 +210,7 @@ struct ShortCircuitView: View {
                     )
                     ResultCardView(
                         title: String(localized: "sc.result.ik1min"),
-                        value: (result.ik1Min / 1000).formattedKA,
+                        value: ik1MinTexts(result).ik1,
                         unit: "kA",
                         formula: ik1MinFormula(result)
                     )
@@ -276,8 +276,17 @@ struct ShortCircuitView: View {
         }
     }
 
+    /// Ik1 min ve Ia aynı ondalıkla, sıraları korunarak: kart ile karar satırı çelişmesin (ELC-117)
+    private func ik1MinTexts(_ result: ShortCircuitResult) -> (ik1: String, ia: String?) {
+        let ik1 = result.ik1Min / 1000
+        guard let ia = viewModel.protection?.tripCurrent.map({ $0 / 1000 }) else { return (ik1.formattedKA, nil) }
+        let pair = Double.formattedKAPair(ik1, ia)
+        return (pair.0, pair.1)
+    }
+
     private func disconnectionDetail(_ protection: ProtectionCheckResult, result: ShortCircuitResult) -> String {
-        let ik1 = "Ik1 min \((result.ik1Min / 1000).formattedKA) kA"
+        let texts = ik1MinTexts(result)
+        let ik1 = "Ik1 min \(texts.ik1) kA"
         if protection.device == .mcbD, protection.tripCurrent == nil, protection.disconnection != .unverifiable(.outsideMcbScope) {
             return BreakerSelectionEngine.dTripBandText(rating: protection.rating) + "\n" + ik1
         }
@@ -289,12 +298,14 @@ struct ShortCircuitView: View {
         case .mcbD: rule = "Ia = \((ia / protection.rating).formatted2) × In ≤ Ik1 min (t < \(0.1.formatted2) s)"
         default:    rule = "Ia ≤ Ik1 min (t < \(0.1.formatted2) s)"
         }
-        return "\(rule)\nIa \((ia / 1000).formattedKA) kA · \(ik1)"
+        return "\(rule)\nIa \(texts.ia ?? (ia / 1000).formattedKA) kA · \(ik1)"
     }
 
     /// Kararın dayandığı akım kartta görünsün: doğrulanmış değer girildiyse o, yoksa yalnız tahmin (ELC-034)
     private func breakingDetail(_ protection: ProtectionCheckResult, capacity: Double) -> String {
-        let estimate = (protection.originIk3Max / 1000).formattedKA
+        let estimateKA = protection.originIk3Max / 1000
+        let estimate = estimateKA.formatted(maxFractionDigits: Double.fractionDigits(
+            preserving: estimateKA, capacity / 1000, from: Double.kADigits(estimateKA)))
         guard let verified = protection.verifiedMaximum else {
             return String(format: String(localized: "sc.check.breaking.detail"), (capacity / 1000).formatted2, estimate)
         }
