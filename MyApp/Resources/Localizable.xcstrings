@@ -20780,7 +20780,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "IEC 60364準拠の計算"
+            "value" : "IEC 60364に基づく計算"
           }
         },
         "pt-BR" : {
@@ -20815,61 +20815,61 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Professioneller IEC-basierter Berechnungsablauf — jedes Ergebnis mit Formel."
+            "value" : "Professioneller IEC-basierter Berechnungsablauf — Formeln und Annahmen, wo sie zutreffen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "IEC-based professional calculation flow — every result with its formula."
+            "value" : "IEC-based professional calculation flow — formulas and assumptions shown where they apply."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Flujo de cálculo profesional basado en IEC — cada resultado con su fórmula."
+            "value" : "Flujo de cálculo profesional basado en IEC — fórmulas e hipótesis donde corresponden."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Flux de calcul professionnel basé sur l’IEC — chaque résultat avec sa formule."
+            "value" : "Flux de calcul professionnel basé sur l’IEC — formules et hypothèses affichées lorsque c’est pertinent."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Flusso di calcolo professionale basato su IEC — ogni risultato con la sua formula."
+            "value" : "Flusso di calcolo professionale basato su IEC — formule e ipotesi dove pertinenti."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "IEC準拠のプロフェッショナルな計算フロー — すべての結果に公式を表示。"
+            "value" : "IECに基づくプロ向けの計算フロー — 該当する計算では公式と前提を表示します。"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fluxo de cálculo profissional baseado na IEC — cada resultado com sua fórmula."
+            "value" : "Fluxo de cálculo profissional baseado na IEC — fórmulas e premissas quando se aplicam."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "IEC tabanlı profesyonel hesap akışı — her sonuç formülüyle birlikte."
+            "value" : "IEC tabanlı profesyonel hesap akışı — ilgili hesaplarda formül ve varsayımlar gösterilir."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "基于 IEC 的专业计算流程——每个结果都附有公式。"
+            "value" : "基于 IEC 的专业计算流程——相关计算会显示公式和假设。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "IEC 기반 전문 계산 흐름 — 모든 결과에 공식이 함께 표시됩니다."
+            "value" : "IEC 기반 전문 계산 흐름 — 해당 계산에서는 공식과 가정을 함께 표시합니다."
           }
         }
       }
