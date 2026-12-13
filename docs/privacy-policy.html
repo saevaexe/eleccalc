@@ -22,50 +22,44 @@
     <div class="container">
         <span class="badge">ElecCalc</span>
         <h1>Privacy Policy</h1>
-        <p class="date">Effective date: February 8, 2026</p>
+        <p class="date">Updated December 13, 2026 · Applies to ElecCalc 1.4.1</p>
 
         <p>ElecCalc ("the App") is developed by Osman Seven. This Privacy Policy explains how we handle your information when you use our iOS application.</p>
 
-        <h2>1. Information We Collect</h2>
-        <p><strong>We do not collect any personal data.</strong> ElecCalc is designed to work entirely on your device. Specifically:</p>
+        <h2>1. Usage analytics and your choice</h2>
+        <p>ElecCalc works without an account. Usage analytics are <strong>on by default</strong> and may start when you first open the app. To stop new usage events, turn off <strong>Settings → Privacy → Anonymous usage data</strong> in ElecCalc. You can change this at any time without affecting any calculator or subscription feature.</p>
+        <p>We use the PostHog iOS SDK to understand which tools people use and where they encounter problems. We collect the following information for this purpose.</p>
         <ul>
-            <li>No account registration is required.</li>
-            <li>No personal information (name, email, phone number) is collected.</li>
-            <li>No location data is accessed.</li>
-            <li>No analytics or tracking tools are used.</li>
-            <li>No cookies or similar technologies are employed.</li>
+            <li>When onboarding appears, which calculator opens, whether a calculation succeeds, whether it is the first successful calculation, and when a PDF is generated.</li>
+            <li>When a numeric field becomes invalid, we record the calculator and whether the entry could not be read as a number or was outside the allowed range. We exclude the field name and the value you entered.</li>
+            <li>Where you opened the subscription screen, whether products loaded, introductory offer eligibility, Pro status, subscription product, store environment and the outcome of trial or purchase attempts, including pending, cancelled and failed attempts.</li>
+            <li>Event times, random installation and session identifiers, app version and language, App Store country or region, device model, operating system, screen size, time zone, locale and network type.</li>
         </ul>
+        <p>The random identifier lets us associate events from the same installation over time. We do not attach your name, email address, Apple ID or advertising identifier to these events. PostHog receives your IP address when the app connects. ElecCalc disables IP-based geolocation for analytics events. The store country or region comes from the App Store. ElecCalc does not request GPS access.</p>
+        <p><strong>Analytics exclude calculation inputs and results, project and company names, text you enter, and PDF contents.</strong> We disable automatic screen and interaction capture, app lifecycle events and session replay.</p>
 
-        <h2>2. Data Stored on Your Device</h2>
-        <p>The App stores the following data <strong>locally on your device only</strong>:</p>
-        <ul>
-            <li><strong>Calculation History:</strong> Your past calculations are saved using Apple's SwiftData framework so you can review them later.</li>
-            <li><strong>Favorites:</strong> Calculations you mark as favorites are stored locally.</li>
-            <li><strong>App Preferences:</strong> Settings such as onboarding completion status are stored via UserDefaults.</li>
-        </ul>
-        <p>This data never leaves your device and is not transmitted to any server.</p>
+        <h2>2. Data stored on your device</h2>
+        <p>ElecCalc stores calculation history, favorites and preferences locally. If you share an exported report, the app or recipient you choose receives its contents.</p>
+        <p>The SDK stores a random identifier and a queue of events awaiting delivery on your device. Events queued before you turn analytics off may still be delivered.</p>
 
         <h2>3. Subscriptions</h2>
-        <p>ElecCalc offers optional in-app subscriptions (monthly and yearly) managed entirely through Apple's App Store. Payment processing is handled by Apple. We do not have access to your payment information.</p>
+        <p>Apple handles monthly and yearly subscriptions and payments through the App Store. ElecCalc uses StoreKit to check access. We do not receive your payment card details.</p>
 
-        <h2>4. Third-Party Services</h2>
-        <p>The App does not integrate any third-party analytics, advertising, or tracking services. The only external service used is Apple's StoreKit for subscription management.</p>
+        <h2>4. Third-party services</h2>
+        <p>We use PostHog’s EU cloud to process usage events on our behalf. See <a href="https://posthog.com/privacy">PostHog’s privacy policy</a> for more information. We do not use these events for advertising or to track you across other companies’ apps or websites.</p>
 
-        <h2>5. Children's Privacy</h2>
-        <p>The App does not knowingly collect information from children under 13. The App is rated 4+ and contains no objectionable content.</p>
+        <h2>5. Children’s privacy</h2>
+        <p>ElecCalc is a general-purpose calculator. If you believe a child has shared personal information with us, please contact us so we can investigate and address it.</p>
 
-        <h2>6. Data Deletion</h2>
-        <p>Since all data is stored locally on your device, you can delete all app data by:</p>
-        <ul>
-            <li>Using the "Delete All" option in the History tab within the App.</li>
-            <li>Uninstalling the App from your device.</li>
-        </ul>
+        <h2>6. Retention and deletion</h2>
+        <p>Use Delete All in History to clear saved calculations. Deleting the app removes its local data, including the SDK identifier and pending events. Copies of reports you shared or saved elsewhere remain there.</p>
+        <p>Events already received remain subject to the retention settings of our PostHog project. Turning off analytics or deleting the app does not remove those events. To request access or deletion, contact us below. Because events use a random identifier, we may be unable to locate them from your email address alone.</p>
 
         <h2>7. Changes to This Policy</h2>
-        <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated effective date.</p>
+        <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with a revised date.</p>
 
         <h2>8. Contact Us</h2>
-        <p>If you have any questions about this Privacy Policy, please contact us at:</p>
+        <p>If you have any questions about this Privacy Policy, please use the email address below.</p>
         <p><a href="mailto:osman.seven97@icloud.com">osman.seven97@icloud.com</a></p>
     </div>
 </body>
