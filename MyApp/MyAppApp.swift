@@ -65,8 +65,9 @@ struct MyAppApp: App {
             // Onboarding, splash fade'i bittikten sonra sunulmalı — cover splash'in üstüne binmesin
             try? await Task.sleep(for: .seconds(0.35))
             showOnboarding = !UserDefaults.standard.bool(forKey: OnboardingViewModel.hasCompletedKey)
-            // İlk açılış = tanıtımın gösterildiği açılış; analitik için ayrı bir bayrak yazılmaz.
-            if showOnboarding { Analytics.capture("first_open") }
+            // Tanıtım her gösterildiğinde (tamamlanana kadar her açılışta) gönderilir; kurulum sayısı
+            // değildir, kurulumlar ASC'den okunur.
+            if showOnboarding { Analytics.capture("onboarding_view") }
         }
     }
 }

@@ -9,6 +9,8 @@ final class SubscriptionManager {
     var products: [Product] = []
     var purchasedProductIDs: Set<String> = []
     var isLoading: Bool = false
+    /// Haklar en az bir kez okundu mu (analitik `pro_status` "unknown" ayrımı için).
+    private(set) var entitlementsLoaded = false
 
     var isSubscribed: Bool { !purchasedProductIDs.isEmpty }
     var hasFullAccess: Bool { isSubscribed }
@@ -114,6 +116,7 @@ final class SubscriptionManager {
         }
 
         purchasedProductIDs = activeIDs
+        entitlementsLoaded = true
     }
 
     // MARK: - Helpers

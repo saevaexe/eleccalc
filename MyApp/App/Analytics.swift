@@ -10,6 +10,7 @@ import SwiftUI
 /// - Kimlik bağlanmaz (identify yok), kişi profili oluşmaz (`identifiedOnly`). SDK cihazda rastgele bir
 ///   anonim kimlik ve gönderilmeyi bekleyen olay kuyruğu tutar.
 /// - Ekran, dokunma, yaşam döngüsü yakalama ve oturum kaydı kapalı.
+/// - GeoIP kapalı (disableGeoIp); ülke bilgisi mağaza ülkesinden gelir.
 /// - Elektrik girdileri, sonuçlar, proje/firma adı ve serbest metin gönderilmez.
 /// - Kullanıcı Ayarlar › Anonim kullanım verisi ile kapatabilir (SDK optOut).
 /// - Yalnız Release derlemesinde ve anahtar varsa (Secrets.xcconfig) açılır; Debug ve testlerde boştur.
@@ -23,8 +24,8 @@ enum Analytics {
     /// Yalnız kullanıcı tercihi için; testler ayrı suite verir.
     static var defaults: UserDefaults = .standard
     static let optOutKey = "analytics.optOut"
-    /// Mağaza ülkesi (StoreKit), açılışta bir kez okunur.
-    static var storefront = ""
+    /// Mağaza ülkesi (StoreKit), açılışta bir kez okunur; okunana kadar "unknown".
+    static var storefront = "unknown"
 
     static var isOptedOut: Bool {
         get { defaults.bool(forKey: optOutKey) }
@@ -49,6 +50,8 @@ enum Analytics {
         config.captureElementInteractions = false
         config.sessionReplay = false
         config.personProfiles = .identifiedOnly
+        // Konum IP'den çıkarılmaz; ülke için mağaza ülkesi (storefront) yeterli.
+        config.disableGeoIp = true
         config.optOut = isOptedOut
         PostHogSDK.shared.setup(config)
         isSDKConfigured = true
@@ -71,12 +74,15 @@ enum Analytics {
         props["app_version"] = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
         props["app_language"] = Bundle.main.preferredLocalizations.first ?? ""
         props["storefront"] = storefront
-        props["is_pro"] = SubscriptionManager.shared.hasFullAccess
+        let subscriptions = SubscriptionManager.shared
+        props["pro_status"] = subscriptions.entitlementsLoaded
+            ? (subscriptions.hasFullAccess ? "pro" : "free")
+            : "unknown"
         return props
     }
 
     static func loadStorefront() async {
-        storefront = await Storefront.current?.countryCode ?? ""
+        storefront = await Storefront.current?.countryCode ?? "unknown"
     }
 
     // MARK: - Satın alma
@@ -84,7 +90,9 @@ enum Analytics {
     /// Ücretsiz deneme mi? Ücretli giriş teklifi (pay-as-you-go / pay-up-front) deneme sayılmaz.
     nonisolated static func isFreeTrial(isIntroductory: Bool, isFreeTrialPaymentMode: Bool?) -> Bool {
         guard isIntroductory else { return false }
-        // iOS < 17.2'de ödeme modu okunamaz; ElecCalc'ın tek giriş teklifi 7 gün ücretsiz denemedir.
+        // iOS 17.0–17.1'de ödeme modu okunamaz. Varsayım: ElecCalc'ın ASC'deki tek giriş teklifi
+        // 7 gün ücretsiz denemedir (aylık + yıllık). ASC'ye ücretli giriş teklifi eklenirse bu varsayım
+        // bozulur; o zaman nil için false dönün veya iOS 17.2 altını "intro_unknown" diye ayırın.
         return isFreeTrialPaymentMode ?? true
     }
 

@@ -50,7 +50,16 @@ final class AnalyticsTests: XCTestCase {
         Analytics.capture("pdf_export", ["tool": "circuitVerification"])
         let keys = Set(properties().keys)
         XCTAssertEqual(keys, ["tool", "app", "platform", "app_platform", "app_version",
-                              "app_language", "storefront", "is_pro"])
+                              "app_language", "storefront", "pro_status"])
+    }
+
+    func testUnknownValuesBeforeLoading() {
+        // Haklar ve mağaza ülkesi henüz okunmadıysa yanlış "free"/boş değil "unknown" gider.
+        Analytics.storefront = "unknown"
+        Analytics.capture("onboarding_view")
+        XCTAssertEqual(properties()["storefront"] as? String, "unknown")
+        let status = properties()["pro_status"] as? String
+        XCTAssertEqual(status, SubscriptionManager.shared.entitlementsLoaded ? "free" : "unknown")
     }
 
     func testOptOutBlocksEverything() {
