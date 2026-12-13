@@ -53,7 +53,7 @@ final class SubscriptionManager {
         case .success(let verification):
             let transaction = try checkVerified(verification)
             purchasedProductIDs.insert(transaction.productID)
-            Analytics.capturePurchase(transaction)
+            Analytics.capturePurchase(transaction, via: "purchase")
             await transaction.finish()
             return true
         case .userCancelled:
@@ -82,6 +82,11 @@ final class SubscriptionManager {
                 let transaction = try checkVerified(result)
                 if transaction.revocationDate == nil {
                     purchasedProductIDs.insert(transaction.productID)
+                    // Onay bekleyen (Ask to Buy, SCA) işlemin sonradan tamamlanması. Yenilemeler
+                    // (id != originalID) sayılmaz; onlar ASC'den okunur.
+                    if transaction.id == transaction.originalID {
+                        Analytics.capturePurchase(transaction, via: "update")
+                    }
                 } else {
                     purchasedProductIDs.remove(transaction.productID)
                 }

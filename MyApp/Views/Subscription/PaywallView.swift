@@ -49,18 +49,18 @@ struct PaywallView: View {
             } message: {
                 if let msg = errorMessage { Text(msg) }
             }
-            .onAppear {
-                Analytics.capture("paywall_view", [
-                    "source": source,
-                    "context": contextCategory?.rawValue ?? "general"
-                ])
-            }
             .task {
                 if subscriptionManager.products.isEmpty {
                     await subscriptionManager.loadProducts()
                 }
                 autoSelectProductIfNeeded()
                 await checkIntroEligibility()
+                Analytics.capture("paywall_view", [
+                    "source": source,
+                    "context": contextCategory?.rawValue ?? "general",
+                    "products_loaded": !subscriptionManager.products.isEmpty,
+                    "intro_eligible": introEligible
+                ])
             }
             .onChange(of: subscriptionManager.products.map(\.id)) { _, _ in
                 autoSelectProductIfNeeded()

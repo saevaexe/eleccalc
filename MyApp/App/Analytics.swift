@@ -1,82 +1,109 @@
 import Foundation
+import PostHog
 import StoreKit
 import SwiftUI
 
-/// Anonim ürün ölçümü (PostHog, portföy projesi). SDK yok: olaylar tek tek HTTP ile gider.
-/// Elektrik girdileri, proje/firma adı ve serbest metin GÖNDERİLMEZ — yalnız olay adı,
-/// araç kimliği ve aşağıdaki sabit etiketler. Anahtar boşsa (Secrets.xcconfig yok) kapalıdır.
+/// Anonim ürün ölçümü: PostHog SDK, portföyün tek EU projesi (Çeyizim ve Ödeme Takvimi ile aynı model).
+///
+/// - Olaylar `app` / `platform` / `app_platform` etiketiyle ayrılır; etiketler çağıranın özelliklerinden
+///   sonra yazılır, ezilemez.
+/// - Kimlik bağlanmaz (identify yok), kişi profili oluşmaz (`identifiedOnly`). SDK cihazda rastgele bir
+///   anonim kimlik ve gönderilmeyi bekleyen olay kuyruğu tutar.
+/// - Ekran, dokunma, yaşam döngüsü yakalama ve oturum kaydı kapalı.
+/// - Elektrik girdileri, sonuçlar, proje/firma adı ve serbest metin gönderilmez.
+/// - Kullanıcı Ayarlar › Anonim kullanım verisi ile kapatabilir (SDK optOut).
+/// - Yalnız Release derlemesinde ve anahtar varsa (Secrets.xcconfig) açılır; Debug ve testlerde boştur.
+/// - İlk ödeme ve yenileme istemcide sayılmaz; doğrulanmış sayılar ASC'den okunur.
 @MainActor
 enum Analytics {
-    private static let apiKey = Bundle.main.object(forInfoDictionaryKey: "PostHogAPIKey") as? String ?? ""
-    private static let endpoint = URL(string: "https://eu.i.posthog.com/i/v0/e/")!
-    private static let distinctIDKey = "analytics.distinctID"
-    private static let firstOpenKey = "analytics.firstOpenSent"
+    typealias Transport = (_ event: String, _ properties: [String: Any]) -> Void
 
-    private static var isEnabled: Bool {
+    /// nil = kapalı. `configure()` gerçek taşıyıcıyı kurar; testler kaydedici verir.
+    static var transport: Transport?
+    /// Yalnız kullanıcı tercihi için; testler ayrı suite verir.
+    static var defaults: UserDefaults = .standard
+    static let optOutKey = "analytics.optOut"
+    /// Mağaza ülkesi (StoreKit), açılışta bir kez okunur.
+    static var storefront = ""
+
+    static var isOptedOut: Bool {
+        get { defaults.bool(forKey: optOutKey) }
+        set {
+            defaults.set(newValue, forKey: optOutKey)
+            guard transport != nil, isSDKConfigured else { return }
+            if newValue { PostHogSDK.shared.optOut() } else { PostHogSDK.shared.optIn() }
+        }
+    }
+
+    private static var isSDKConfigured = false
+
+    static func configure(bundle: Bundle = .main) {
         #if DEBUG
-        return false
+        return
         #else
-        return !apiKey.isEmpty && !apiKey.hasPrefix("$(")
+        let key = bundle.object(forInfoDictionaryKey: "PostHogAPIKey") as? String ?? ""
+        guard !key.isEmpty, !key.hasPrefix("$(") else { return }
+        let config = PostHogConfig(apiKey: key, host: "https://eu.i.posthog.com")
+        config.captureApplicationLifecycleEvents = false
+        config.captureScreenViews = false
+        config.captureElementInteractions = false
+        config.sessionReplay = false
+        config.personProfiles = .identifiedOnly
+        config.optOut = isOptedOut
+        PostHogSDK.shared.setup(config)
+        isSDKConfigured = true
+        transport = { event, properties in
+            PostHogSDK.shared.capture(event, properties: properties)
+        }
         #endif
     }
 
-    private static var distinctID: String {
-        let defaults = UserDefaults.standard
-        if let id = defaults.string(forKey: distinctIDKey) { return id }
-        let id = UUID().uuidString
-        defaults.set(id, forKey: distinctIDKey)
-        return id
+    static func capture(_ event: String, _ properties: [String: Any] = [:]) {
+        guard let transport, !isOptedOut else { return }
+        transport(event, eventProperties(properties))
     }
 
-    static func capture(_ event: String, _ properties: [String: Any] = [:]) {
-        guard isEnabled else { return }
+    static func eventProperties(_ properties: [String: Any]) -> [String: Any] {
         var props = properties
-        // Portföy etiketleri en son yazılır, çağıranın özellikleriyle ezilemez.
         props["app"] = "eleccalc"
         props["platform"] = "ios"
         props["app_platform"] = "eleccalc_ios"
         props["app_version"] = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
         props["app_language"] = Bundle.main.preferredLocalizations.first ?? ""
-        props["region"] = Locale.current.region?.identifier ?? ""
+        props["storefront"] = storefront
         props["is_pro"] = SubscriptionManager.shared.hasFullAccess
-        props["$lib"] = "eleccalc-ios"
-        props["$process_person_profile"] = false
-
-        let body: [String: Any] = [
-            "api_key": apiKey,
-            "event": event,
-            "distinct_id": distinctID,
-            "properties": props,
-            "timestamp": ISO8601DateFormatter().string(from: Date())
-        ]
-        guard let data = try? JSONSerialization.data(withJSONObject: body) else { return }
-        var request = URLRequest(url: endpoint)
-        request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = data
-        URLSession.shared.dataTask(with: request).resume()
+        return props
     }
 
-    /// Kurulum başına bir kez. 1.4.1'e güncelleyen mevcut kullanıcılar da bir kez gönderir;
-    /// `existing_user` onları yeni kurulumlardan ayırır.
-    static func captureFirstOpenIfNeeded() {
-        let defaults = UserDefaults.standard
-        guard isEnabled, !defaults.bool(forKey: firstOpenKey) else { return }
-        defaults.set(true, forKey: firstOpenKey)
-        capture("first_open", ["existing_user": defaults.bool(forKey: OnboardingViewModel.hasCompletedKey)])
+    static func loadStorefront() async {
+        storefront = await Storefront.current?.countryCode ?? ""
     }
 
-    /// Doğrulanmış işlemden; deneme tıklamadan değil, işlemin teklif tipinden sayılır.
-    static func capturePurchase(_ transaction: StoreKit.Transaction) {
-        let isTrial: Bool
+    // MARK: - Satın alma
+
+    /// Ücretsiz deneme mi? Ücretli giriş teklifi (pay-as-you-go / pay-up-front) deneme sayılmaz.
+    nonisolated static func isFreeTrial(isIntroductory: Bool, isFreeTrialPaymentMode: Bool?) -> Bool {
+        guard isIntroductory else { return false }
+        // iOS < 17.2'de ödeme modu okunamaz; ElecCalc'ın tek giriş teklifi 7 gün ücretsiz denemedir.
+        return isFreeTrialPaymentMode ?? true
+    }
+
+    /// Doğrulanmış işlemden; deneme tıklamadan değil, işlemin teklifinden sayılır.
+    /// `via`: "purchase" (satın alma çağrısı) | "update" (onay bekleyen işlemin sonradan gelmesi).
+    static func capturePurchase(_ transaction: StoreKit.Transaction, via: String) {
+        let trial: Bool
         if #available(iOS 17.2, *) {
-            isTrial = transaction.offer?.type == .introductory
+            trial = isFreeTrial(
+                isIntroductory: transaction.offer?.type == .introductory,
+                isFreeTrialPaymentMode: transaction.offer.map { $0.paymentMode == .freeTrial }
+            )
         } else {
-            isTrial = transaction.offerType == .introductory
+            trial = isFreeTrial(isIntroductory: transaction.offerType == .introductory, isFreeTrialPaymentMode: nil)
         }
-        capture(isTrial ? "trial_start" : "purchase_success", [
+        capture(trial ? "trial_start" : "purchase_success", [
             "product_id": transaction.productID,
-            "store_environment": transaction.environment.rawValue
+            "store_environment": transaction.environment.rawValue,
+            "via": via
         ])
     }
 }

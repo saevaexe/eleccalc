@@ -5,6 +5,7 @@ struct SettingsView: View {
     @State private var showPaywall = false
     @AppStorage(CircuitVerificationReport.companyKey) private var reportCompany = ""
     @AppStorage(CircuitVerificationReport.preparedByKey) private var reportPreparedBy = ""
+    @AppStorage(Analytics.optOutKey) private var analyticsOptOut = false
 
     private var appVersion: String {
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
@@ -44,6 +45,21 @@ struct SettingsView: View {
                         color: AppTheme.Brand.amber,
                         destination: URL(string: "https://apps.apple.com/app/id6758902534?action=write-review")!
                     )
+                }
+
+                settingsGroup(String(localized: "settings.privacy")) {
+                    VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
+                        Toggle(String(localized: "settings.analytics"), isOn: Binding(
+                            get: { !analyticsOptOut },
+                            set: { Analytics.isOptedOut = !$0; analyticsOptOut = !$0 }
+                        ))
+                        .font(.subheadline.weight(.semibold))
+                        Text(String(localized: "settings.analytics.footer"))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .padding(.vertical, AppTheme.Spacing.regular)
                 }
 
                 settingsGroup(String(localized: "settings.legal")) {

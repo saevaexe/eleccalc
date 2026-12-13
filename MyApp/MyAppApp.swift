@@ -9,6 +9,10 @@ struct MyAppApp: App {
     @State private var pendingCategory: CalculationCategory?
     @State private var subscriptionManager = SubscriptionManager.shared
 
+    init() {
+        Analytics.configure()
+    }
+
     var body: some Scene {
         WindowGroup {
 #if DEBUG
@@ -52,7 +56,7 @@ struct MyAppApp: App {
             }
         }
         .task {
-            Analytics.captureFirstOpenIfNeeded()
+            Task { await Analytics.loadStorefront() }
             SpotlightIndexer.indexAll()
             try? await Task.sleep(for: .seconds(0.9))
             withAnimation(.easeOut(duration: 0.3)) {
@@ -61,6 +65,8 @@ struct MyAppApp: App {
             // Onboarding, splash fade'i bittikten sonra sunulmalı — cover splash'in üstüne binmesin
             try? await Task.sleep(for: .seconds(0.35))
             showOnboarding = !UserDefaults.standard.bool(forKey: OnboardingViewModel.hasCompletedKey)
+            // İlk açılış = tanıtımın gösterildiği açılış; analitik için ayrı bir bayrak yazılmaz.
+            if showOnboarding { Analytics.capture("first_open") }
         }
     }
 }

@@ -29578,6 +29578,201 @@
           }
         }
       }
+    },
+    "settings.privacy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gizlilik"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutz"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confidentialité"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidad"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidade"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プライバシー"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐私"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개인정보 보호"
+          }
+        }
+      }
+    },
+    "settings.analytics" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anonymous usage data"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anonim kullanım verisi"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anonyme Nutzungsdaten"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données d’utilisation anonymes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos de uso anónimos"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dati di utilizzo anonimi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dados de uso anônimos"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匿名の利用データ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "匿名使用数据"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "익명 사용 데이터"
+          }
+        }
+      }
+    },
+    "settings.analytics.footer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Helps us improve ElecCalc. Sends anonymous events such as which calculator was opened, with a random identifier that is not linked to you. Your inputs, results and project names are never sent."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ElecCalc'ı geliştirmemize yardım eder. Hangi hesaplayıcının açıldığı gibi anonim olaylar, sizinle ilişkilendirilmeyen rastgele bir kimlikle gönderilir. Girdileriniz, sonuçlarınız ve proje adlarınız asla gönderilmez."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilft uns, ElecCalc zu verbessern. Gesendet werden anonyme Ereignisse, etwa welcher Rechner geöffnet wurde, mit einer zufälligen Kennung, die nicht mit Ihnen verknüpft ist. Ihre Eingaben, Ergebnisse und Projektnamen werden nie übertragen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nous aide à améliorer ElecCalc. Envoie des événements anonymes, par exemple le calculateur ouvert, avec un identifiant aléatoire qui n’est pas lié à vous. Vos saisies, résultats et noms de projet ne sont jamais envoyés."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nos ayuda a mejorar ElecCalc. Envía eventos anónimos, como qué calculadora se abrió, con un identificador aleatorio que no está vinculado a usted. Sus datos, resultados y nombres de proyecto nunca se envían."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ci aiuta a migliorare ElecCalc. Invia eventi anonimi, ad esempio quale calcolatore è stato aperto, con un identificativo casuale non collegato a te. I tuoi dati, i risultati e i nomi dei progetti non vengono mai inviati."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajuda a melhorar o ElecCalc. Envia eventos anônimos, como qual calculadora foi aberta, com um identificador aleatório que não está vinculado a você. Seus dados, resultados e nomes de projeto nunca são enviados."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ElecCalcの改善に役立ちます。どの計算ツールを開いたかなどの匿名イベントを、あなたと結び付かないランダムな識別子とともに送信します。入力値、結果、プロジェクト名は送信されません。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "帮助我们改进 ElecCalc。会发送匿名事件，例如打开了哪个计算器，并附带一个与你无关联的随机标识符。你的输入、结果和项目名称绝不会被发送。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ElecCalc 개선에 도움이 됩니다. 어떤 계산기를 열었는지 같은 익명 이벤트를 사용자와 연결되지 않은 무작위 식별자와 함께 보냅니다. 입력값, 결과, 프로젝트 이름은 절대 전송되지 않습니다."
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

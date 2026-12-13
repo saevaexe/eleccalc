@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F1000001 /* PostHog in Frameworks */ = {isa = PBXBuildFile; productRef = F1000003 /* PostHog */; };
+		E1000006 /* AnalyticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1000007 /* AnalyticsTests.swift */; };
 		E1000001 /* Analytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1000002 /* Analytics.swift */; };
 		A1B2C3D400000001 /* MyAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D400000010 /* MyAppApp.swift */; };
 		A1B2C3D400000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D400000011 /* ContentView.swift */; };
@@ -115,6 +117,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		E1000007 /* AnalyticsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsTests.swift; sourceTree = "<group>"; };
 		E1000002 /* Analytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analytics.swift; sourceTree = "<group>"; };
 		E1000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		E1000004 /* ElecCalc.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = ElecCalc.xcconfig; sourceTree = "<group>"; };
@@ -222,6 +225,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F1000001 /* PostHog in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -593,6 +597,7 @@
 		T1000020 /* MyAppTests */ = {
 			isa = PBXGroup;
 			children = (
+				E1000007 /* AnalyticsTests.swift */,
 				C1000030 /* OhmLawEngineTests.swift */,
 				C1000031 /* PowerEngineTests.swift */,
 				C1000032 /* CableSectionEngineTests.swift */,
@@ -629,6 +634,9 @@
 			dependencies = (
 			);
 			name = ElecCalc;
+			packageProductDependencies = (
+				F1000003 /* PostHog */,
+			);
 			productName = MyApp;
 			productReference = A1B2C3D400000020 /* ElecCalc.app */;
 			productType = "com.apple.product-type.application";
@@ -674,6 +682,9 @@
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
+			packageReferences = (
+				F1000002 /* XCRemoteSwiftPackageReference "posthog-ios" */,
+			);
 			knownRegions = (
 				en,
 				Base,
@@ -806,6 +817,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E1000006 /* AnalyticsTests.swift in Sources */,
 				B1000030 /* OhmLawEngineTests.swift in Sources */,
 				B1000031 /* PowerEngineTests.swift in Sources */,
 				B1000032 /* CableSectionEngineTests.swift in Sources */,
@@ -1096,6 +1108,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		F1000002 /* XCRemoteSwiftPackageReference "posthog-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/PostHog/posthog-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.50.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		F1000003 /* PostHog */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F1000002 /* XCRemoteSwiftPackageReference "posthog-ios" */;
+			productName = PostHog;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A1B2C3D400000080 /* Project object */;
 }
