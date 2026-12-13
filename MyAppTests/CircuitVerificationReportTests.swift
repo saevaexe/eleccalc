@@ -84,6 +84,20 @@ final class CircuitVerificationReportTests: XCTestCase {
         XCTAssertTrue(string.contains("Volt SPRL"))
     }
 
+    /// zh-Hans/ko (1.4.1): CJK proje ve firma adları PDF'e glif olarak gömülür ve geri okunabilir.
+    @MainActor
+    func testCJKProjectAndCompanyNamesRenderAsText() throws {
+        let form = caseAForm()
+        let project = "上海配电改造项目 2026"
+        let company = "서울전기 주식회사"
+        let report = Report(form: form, result: try result(for: form),
+                            metadata: metadata(project: project, company: company))
+        let (string, pages) = try text(of: PDFReportRenderer.render(report))
+        XCTAssertGreaterThanOrEqual(pages, 1)
+        XCTAssertTrue(string.contains("上海配电改造项目"), "Çince proje adı PDF metninde yok")
+        XCTAssertTrue(string.contains("서울전기"), "Korece firma adı PDF metninde yok")
+    }
+
     @MainActor
     func testR2CaseBFailingConditionsComeFirst() throws {
         let form = caseBForm()
