@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B10000FA /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = C10000FA /* AppIcon.icon */; };
 		F1000001 /* PostHog in Frameworks */ = {isa = PBXBuildFile; productRef = F1000003 /* PostHog */; };
 		E1000006 /* AnalyticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1000007 /* AnalyticsTests.swift */; };
 		E1000001 /* Analytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1000002 /* Analytics.swift */; };
@@ -117,6 +118,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		C10000FA /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		E1000007 /* AnalyticsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsTests.swift; sourceTree = "<group>"; };
 		E1000002 /* Analytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analytics.swift; sourceTree = "<group>"; };
 		E1000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -273,6 +275,7 @@
 				D100000E /* Resources */,
 				C100006D /* ElecCalcProducts.storekit */,
 				A1B2C3D400000012 /* Assets.xcassets */,
+				C10000FA /* AppIcon.icon */,
 				A1B2C3D400000043 /* Preview Content */,
 			);
 			path = MyApp;
@@ -716,6 +719,7 @@
 			files = (
 				A1B2C3D400000004 /* Preview Assets.xcassets in Resources */,
 				A1B2C3D400000003 /* Assets.xcassets in Resources */,
+				B10000FA /* AppIcon.icon in Resources */,
 				B100001E /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -980,10 +984,12 @@
 			baseConfigurationReference = E1000004 /* ElecCalc.xcconfig */;
 			buildSettings = {
 				INFOPLIST_FILE = MyApp/Info.plist;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = Classic;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 17;
+				CURRENT_PROJECT_VERSION = 18;
 				DEVELOPMENT_ASSET_PATHS = "\"MyApp/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -1013,10 +1019,12 @@
 			baseConfigurationReference = E1000004 /* ElecCalc.xcconfig */;
 			buildSettings = {
 				INFOPLIST_FILE = MyApp/Info.plist;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = Classic;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 17;
+				CURRENT_PROJECT_VERSION = 18;
 				DEVELOPMENT_ASSET_PATHS = "\"MyApp/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;

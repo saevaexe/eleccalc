@@ -1,0 +1,83 @@
+{
+  "fill": {
+    "automatic-gradient": "extended-srgb:0.01,0.08,0.18,1"
+  },
+  "groups": [
+    {
+      "name": "mark",
+      "layers": [
+        {
+          "fill": "automatic",
+          "name": "mark",
+          "image-name": "mark.png",
+          "glass": false,
+          "hidden": false,
+          "opacity": 1,
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      }
+    },
+    {
+      "name": "detail",
+      "layers": [
+        {
+          "fill": "automatic",
+          "name": "detail",
+          "image-name": "detail.png",
+          "glass": false,
+          "hidden": false,
+          "opacity": 1,
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      }
+    },
+    {
+      "name": "background",
+      "layers": [
+        {
+          "fill": "automatic",
+          "name": "background",
+          "image-name": "background.png",
+          "glass": false,
+          "hidden": false,
+          "opacity": 1,
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "translucency": {
+        "enabled": false,
+        "value": 0
+      }
+    }
+  ],
+  "supported-platforms": {
+    "circles": [],
+    "squares": "shared"
+  }
+}
